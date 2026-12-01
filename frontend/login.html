@@ -1,0 +1,1400 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101025">
+<meta name="description" content="Sign in to PathPilot and continue your personal career development journey.">
+<title>Sign In | PathPilot</title>
+
+<style>
+:root {
+    --primary:lightgreen;
+    --primary:rgb(191, 238, 144);
+    --secondary: rgb(144, 169, 238);
+    --dark: rgb(51, 128, 0);
+    --dark-2:rgb(0, 153, 255);
+    --text: rgb(178, 238, 144);
+    --muted: black;
+    -moz-background-inline-policy: #ffffff;
+    --border :var--green
+    --bg: #f8f8fd;
+    --shadow: 0 25px 70px rgba(28, 24, 86, .09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+::selection {
+    background: var(--primary);
+    color: white;
+}
+
+:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 4px;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    position: relative;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.191);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blue;(20px);
+}
+
+.nav-container {
+    max-width: 1440px;
+    margin: auto;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    white-space: nowrap;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    color: black;
+    font-size: 21px;
+    font-weight: 800;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #9386ff, #5845db);
+    box-shadow: 0 8px 20px rgba(117,101,245,.25);
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    position: relative;
+    color: #77768d;
+    font-size: 13px;
+    font-weight: 650;
+    transition: color .3s;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    height: 2px;
+    width: 0;
+    background: var(--primary);
+    transition: width .3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-register {
+    padding: 11px 19px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: white;
+    font-size: 12px;
+    font-weight: 750;
+    transition: .3s;
+}
+
+.nav-register:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(117,101,245,.25);
+}
+
+/* AUTHENTICATION LAYOUT */
+
+.auth-layout {
+    max-width: 1440px;
+    min-height: calc(100vh - 77px);
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.03fr .97fr;
+    padding: 20px;
+    gap: 20px;
+}
+
+/* LEFT SHOWCASE */
+
+.showcase {
+    position: relative;
+    min-height: 740px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 27px;
+    padding: 50px;
+    isolation: isolate;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(132,113,255,.32), transparent 35%),
+        radial-gradient(circle at 10% 80%, rgba(50,216,192,.13), transparent 40%),
+        linear-gradient(145deg, #121229, #222047 70%, #30265f);
+    color: white;
+}
+
+.showcase::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: .2;
+    background-image:
+        linear-gradient(rgba(255,255,255,.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.09) 1px, transparent 1px);
+    background-size: 50px 50px;
+    mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+.showcase::after {
+    content: "";
+    position: absolute;
+    width: 440px;
+    height: 440px;
+    top: -210px;
+    right: -190px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 45px rgba(255,255,255,.025),
+        0 0 0 90px rgba(255,255,255,.02);
+    animation: orbit 28s linear infinite;
+}
+
+.showcase-top,
+.showcase-bottom {
+    position: relative;
+    z-index: 5;
+}
+
+.showcase-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    border: 1px solid rgba(255,255,255,.16);
+    background: rgba(255,255,255,.07);
+    backdrop-filter: blur(12px);
+    border-radius: 50px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #d5ceff;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: #44e6ca;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #44e6ca;
+    animation: pulse 2s infinite;
+}
+
+.showcase h1 {
+    margin-top: 30px;
+    max-width: 560px;
+    font-size: clamp(36px, 4vw, 57px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+}
+
+.showcase h1 span {
+    background: linear-gradient(90deg, #a79bff, #6cebd7);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.showcase-description {
+    max-width: 450px;
+    margin-top: 22px;
+    color: #b9b7d5;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* VISUAL DASHBOARD */
+
+.dashboard-scene {
+    position: relative;
+    z-index: 2;
+    min-height: 280px;
+    display: grid;
+    place-items: center;
+    margin: 35px 0 15px;
+    perspective: 900px;
+}
+
+.dashboard-card {
+    width: min(100%, 385px);
+    padding: 24px;
+    border: 1px solid rgba(255,255,255,.19);
+    border-radius: 22px;
+    background: rgba(255,255,255,.09);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 25px 65px rgba(0,0,0,.25);
+    animation: floatCard 6s ease-in-out infinite;
+    transition: transform .5s, box-shadow .5s;
+}
+
+.dashboard-card:hover {
+    animation-play-state: paused;
+    transform: rotateX(0) rotateY(0) translateY(-8px);
+    box-shadow: 0 35px 75px rgba(0,0,0,.32);
+}
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 23px;
+}
+
+.dashboard-header small {
+    color: #bbb8d9;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.dashboard-badge {
+    padding: 7px 11px;
+    border-radius: 30px;
+    background: rgba(50,216,192,.14);
+    color: #75f1dc;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.dashboard-card h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.dashboard-card p {
+    font-size: 11px;
+    color: #b9b7d4;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    color: #d1cee9;
+    font-size: 10px;
+}
+
+.progress-track {
+    height: 8px;
+    margin-top: 12px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(255,255,255,.13);
+}
+
+.progress-fill {
+    width: 72%;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #8474ff, #48e0c9);
+    animation: fillProgress 2s ease both;
+}
+
+.dashboard-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.metric {
+    padding: 12px 8px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 11px;
+    background: rgba(255,255,255,.05);
+}
+
+.metric strong {
+    display: block;
+    font-size: 18px;
+}
+
+.metric span {
+    display: block;
+    margin-top: 5px;
+    color: #b6b3d2;
+    font-size: 9px;
+}
+
+.floating-chip {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 15px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 13px;
+    background: rgba(255,255,255,.14);
+    backdrop-filter: blur(15px);
+    color: white;
+    font-size: 11px;
+    font-weight: 750;
+    box-shadow: 0 12px 30px rgba(0,0,0,.16);
+}
+
+.chip-one {
+    top: 5%;
+    right: 0;
+    animation: chipFloat 4s ease-in-out infinite;
+}
+
+.chip-two {
+    bottom: 5%;
+    left: 0;
+    animation: chipFloat 5s ease-in-out infinite reverse;
+}
+
+.chip-icon {
+    width: 25px;
+    height: 25px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: rgba(117,101,245,.55);
+}
+
+.showcase-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255,255,255,.14);
+}
+
+.showcase-bottom p {
+    color: #b9b7d5;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.showcase-bottom strong {
+    color: white;
+}
+
+.showcase-counter {
+    color: #a89cff;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* RIGHT LOGIN FORM */
+
+.form-panel {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 55px 45px;
+    border: 1px solid #f0eff8;
+    border-radius: 27px;
+    background: white;
+    overflow: hidden;
+}
+
+.form-panel::before {
+    content: "";
+    position: absolute;
+    top: -150px;
+    right: -150px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(117,101,245,.08), transparent 70%);
+    pointer-events: none;
+}
+
+.form-content {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    animation: fadeUp .9s ease both;
+}
+
+.form-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 30px;
+    background: #f1efff;
+    color: #6654dd;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+}
+
+.form-title {
+    margin-top: 23px;
+    font-size: clamp(30px, 3.2vw, 39px);
+    font-weight: 800;
+    letter-spacing: -1.4px;
+}
+
+.form-subtitle {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.form-subtitle a,
+.register-line a {
+    color: var(--primary);
+    font-weight: 800;
+}
+
+.form-subtitle a:hover,
+.register-line a:hover {
+    text-decoration: underline;
+}
+
+.auth-form {
+    margin-top: 37px;
+}
+
+.form-group {
+    margin-bottom: 23px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 750;
+    color: #3c3b55;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper input {
+    width: 100%;
+    height: 54px;
+    padding: 0 45px 0 46px;
+    outline: none;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: #fbfbfe;
+    color: var(--text);
+    font-size: 13px;
+    transition:
+        border-color .3s,
+        box-shadow .3s,
+        background .3s,
+        transform .3s;
+}
+
+.input-wrapper input::placeholder {
+    color: #aaa9bc;
+}
+
+.input-wrapper input:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(117,101,245,.1);
+    transform: translateY(-2px);
+}
+
+.input-icon {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    width: 19px;
+    height: 19px;
+    transform: translateY(-50%);
+    color: #9997b0;
+    pointer-events: none;
+    transition: color .3s;
+}
+
+.input-wrapper:focus-within .input-icon {
+    color: var(--primary);
+}
+
+.input-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.password-help {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.password-help small {
+    color: #aaa9bc;
+    font-size: 10px;
+}
+
+.password-help a {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.password-help a:hover {
+    text-decoration: underline;
+}
+
+.form-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 3px 0 26px;
+    gap: 15px;
+}
+
+.remember-me {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    color: #66657e;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.remember-me input {
+    appearance: none;
+    width: 17px;
+    height: 17px;
+    border: 1.5px solid #d5d2e9;
+    border-radius: 5px;
+    background: white;
+    cursor: pointer;
+    position: relative;
+    transition: .3s;
+}
+
+.remember-me input:checked {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.remember-me input:checked::after {
+    content: "✓";
+    position: absolute;
+    top: -2px;
+    left: 3px;
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.secure-note {
+    color: #9a98b0;
+    font-size: 10px;
+}
+
+.login-button {
+    width: 100%;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #8575ff, #6150df);
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 12px 25px rgba(117,101,245,.22);
+    transition: transform .3s, box-shadow .3s, filter .3s;
+}
+
+.login-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 17px 30px rgba(117,101,245,.35);
+    filter: brightness(1.05);
+}
+
+.login-button:active {
+    transform: translateY(0) scale(.99);
+}
+
+.login-button span {
+    font-size: 20px;
+    transition: transform .3s;
+}
+
+.login-button:hover span {
+    transform: translateX(5px);
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 30px 0;
+    color: #aaa9bc;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: #ecebf4;
+}
+
+.social-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.social-button {
+    height: 49px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: white;
+    color: #46445e;
+    font-size: 12px;
+    font-weight: 750;
+    transition: .3s;
+}
+
+.social-button:hover {
+    border-color: var(--primary);
+    background: #f8f7ff;
+    transform: translateY(-3px);
+}
+
+.social-button svg {
+    width: 19px;
+    height: 19px;
+}
+
+.social-button:disabled {
+    cursor: not-allowed;
+    opacity: .65;
+}
+
+.social-button:disabled:hover {
+    transform: none;
+    border-color: var(--border);
+    background: white;
+}
+
+.register-line {
+    margin-top: 32px;
+    text-align: center;
+    color: #77768e;
+    font-size: 12px;
+}
+
+.security-strip {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+    padding-top: 23px;
+    border-top: 1px solid #f0eff7;
+    color: #9695aa;
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.security-strip span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.security-strip b {
+    color: #24bca5;
+}
+
+/* FOOTER */
+
+.page-footer {
+    max-width: 1440px;
+    margin: auto;
+    padding: 15px 5% 30px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    color: #9694aa;
+    font-size: 11px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    transition: color .3s;
+}
+
+.footer-links a:hover {
+    color: var(--primary);
+}
+
+/* KEYFRAME ANIMATIONS */
+
+@keyframes floatCard {
+    0%, 100% {
+        transform: translateY(0) rotateY(-6deg) rotateX(3deg);
+    }
+    50% {
+        transform: translateY(-14px) rotateY(2deg) rotateX(-2deg);
+    }
+}
+
+@keyframes chipFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 12px #44e6ca;
+    }
+    50% {
+        opacity: .55;
+        box-shadow: 0 0 3px #44e6ca;
+    }
+}
+
+@keyframes fillProgress {
+    from { width: 0; }
+    to { width: 72%; }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes orbit {
+    from { transform: rotate(0); }
+    to { transform: rotate(360deg); }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1150px) {
+    .nav-links {
+        gap: 15px;
+    }
+
+    .showcase {
+        padding: 35px;
+    }
+
+    .form-panel {
+        padding: 40px 30px;
+    }
+
+    .floating-chip {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 920px) {
+    .auth-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .showcase {
+        min-height: 490px;
+    }
+
+    .showcase h1 {
+        max-width: 650px;
+    }
+
+    .dashboard-scene {
+        margin: 20px 0;
+    }
+
+    .form-panel {
+        padding: 65px 30px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .nav-container {
+        padding: 14px 20px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .logo-icon {
+        width: 35px;
+        height: 35px;
+    }
+
+    .auth-layout {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .showcase {
+        min-height: auto;
+        padding: 35px 25px;
+        border-radius: 20px;
+    }
+
+    .showcase h1 {
+        font-size: 34px;
+        letter-spacing: -1.4px;
+    }
+
+    .showcase-description {
+        font-size: 12px;
+    }
+
+    .dashboard-scene {
+        min-height: 260px;
+    }
+
+    .dashboard-card {
+        padding: 20px;
+    }
+
+    .floating-chip {
+        display: none;
+    }
+
+    .showcase-bottom {
+        flex-wrap: wrap;
+    }
+
+    .form-panel {
+        padding: 45px 22px;
+        border-radius: 20px;
+    }
+
+    .form-title {
+        font-size: 32px;
+    }
+
+    .social-buttons {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .page-footer {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+@media (max-width: 380px) {
+    .nav-register {
+        padding: 9px 12px;
+        font-size: 10px;
+    }
+
+    .form-panel {
+        padding: 40px 15px;
+    }
+
+    .social-buttons {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="navbar">
+    <div class="nav-container">
+
+        <a href="index.html" class="logo">
+            <div class="logo-icon">P</div>
+            Path<span>Pilot.</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="careers.html">Careers</a>
+            <a href="assessment.html">Assessment</a>
+            <a href="roadmap.html">Roadmap</a>
+            <a href="resources.html">Resources</a>
+            <a href="career-comparison.html">Compare</a></li>
+            <a href="skill-gap.html">Skill Gap</a></li>
+            <a href="learning-planner.html">Planner</a></li>
+            <a href="project-builder.html">Projects</a></li>
+        </nav>
+
+        <a href="register.html" class="nav-register">
+            Create Account ↗
+        </a>
+
+    </div>
+</header>
+
+
+<main class="auth-layout">
+
+    <!-- LEFT BRAND SHOWCASE -->
+
+    <section class="showcase">
+
+        <div class="showcase-top">
+
+            <div class="showcase-label">
+                <span class="status-dot"></span>
+                YOUR CAREER DEVELOPMENT SPACE
+            </div>
+
+            <h1>
+                Your future is
+                <span>built one step at a time.</span>
+            </h1>
+
+            <p class="showcase-description">
+                Continue exploring career opportunities, building
+                valuable skills and following your personal roadmap
+                toward professional success.
+            </p>
+
+        </div>
+
+
+        <!-- ANIMATED DASHBOARD PREVIEW -->
+
+        <div class="dashboard-scene">
+
+            <div class="floating-chip chip-one">
+                <span class="chip-icon">✦</span>
+                Skill Growth
+            </div>
+
+            <div class="dashboard-card">
+
+                <div class="dashboard-header">
+                    <small>PATHPILOT / OVERVIEW</small>
+                    <span class="dashboard-badge">
+                        Preview
+                    </span>
+                </div>
+
+                <h3>Your Career Journey</h3>
+
+                <p>Software Engineering Learning Path</p>
+
+                <div class="progress-info">
+                    <span>Illustrative Progress</span>
+                    <strong>72%</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill"></div>
+                </div>
+
+                <div class="dashboard-metrics">
+
+                    <div class="metric">
+                        <strong>12</strong>
+                        <span>Skills</span>
+                    </div>
+
+                    <div class="metric">
+                        <strong>08</strong>
+                        <span>Milestones</span>
+                    </div>
+
+                    <div class="metric">
+                        <strong>04</strong>
+                        <span>Projects</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="floating-chip chip-two">
+                <span class="chip-icon">↗</span>
+                Career Roadmap
+            </div>
+
+        </div>
+
+
+        <div class="showcase-bottom">
+
+            <p>
+                <strong>Explore. Learn. Advance.</strong>
+                <br>
+                Your career journey starts with direction.
+            </p>
+
+            <span class="showcase-counter">
+                PATHPILOT / 2026
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT LOGIN FORM -->
+
+    <section class="form-panel" aria-labelledby="login-title">
+
+        <div class="form-content">
+
+            <div class="form-eyebrow">
+                ✦ Welcome Back
+            </div>
+
+            <h2 class="form-title" id="login-title">
+                Sign in to PathPilot
+            </h2>
+
+            <p class="form-subtitle">
+                New to PathPilot?
+                <a href="register.html">
+                    Create your account
+                </a>
+                and start building your future.
+            </p>
+
+
+            <!--
+                FRONTEND DEMO ONLY
+
+                Connect this form to your backend authentication
+                endpoint before deploying a working login system.
+
+                Do not process or store passwords using HTML/CSS.
+            -->
+
+            <form class="auth-form" action="#" method="get">
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="5"
+                                      width="18" height="14"
+                                      rx="2"></rect>
+                                <path d="m3 7 9 6 9-6"></path>
+                            </svg>
+                        </span>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="5" y="10"
+                                      width="14" height="11"
+                                      rx="2"></rect>
+                                <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                                <path d="M12 14v3"></path>
+                            </svg>
+                        </span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            minlength="8"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="password-help">
+
+                        <small>
+                            Minimum 8 characters
+                        </small>
+
+                        <a href="forgot-password.html">
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- REMEMBER ME -->
+
+                <div class="form-options">
+
+                    <label class="remember-me">
+                        <input type="checkbox" id="remember">
+                        Remember me
+                    </label>
+
+                    <span class="secure-note">
+                        Account access
+                    </span>
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button class="login-button" type="submit"
+                        title="Demo only: backend authentication is not connected">
+
+                    Sign In to Your Account
+                    <span>→</span>
+
+                </button>
+
+            </form>
+
+
+            <!-- SOCIAL LOGIN PREVIEW -->
+
+            <div class="divider">
+                Social sign-in integration
+            </div>
+
+            <div class="social-buttons">
+
+                <button class="social-button" type="button" disabled
+                        title="Google OAuth integration required">
+
+                    <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <path fill="#EA4335"
+                              d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                        <path fill="#4285F4"
+                              d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6C44.4 38.03 46.98 31.89 46.98 24.55z"/>
+                        <path fill="#FBBC05"
+                              d="M10.53 28.59A14.41 14.41 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.2A23.88 23.88 0 0 0 0 24c0 3.87.93 7.51 2.56 10.78l7.97-6.19z"/>
+                        <path fill="#34A853"
+                              d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6C30.03 37.64 27.27 38.5 24 38.5c-6.26 0-11.57-4.22-13.47-9.91l-7.97 6.19C6.51 42.62 14.62 48 24 48z"/>
+                    </svg>
+
+                    Google
+
+                </button>
+
+
+                <button class="social-button" type="button" disabled
+                        title="GitHub OAuth integration required">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="currentColor" aria-hidden="true">
+
+                        <path d="M12 .8a11.2 11.2 0 0 0-3.54 21.82c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.76 2.42 3.27 1.73.1-.73.39-1.23.71-1.51-2.5-.28-5.12-1.25-5.12-5.57 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.16A10.7 10.7 0 0 1 12 6.89c.95 0 1.9.13 2.79.38 2.13-1.46 3.08-1.16 3.08-1.16.61 1.55.23 2.7.11 2.98.72.79 1.16 1.8 1.16 3.03 0 4.33-2.63 5.28-5.14 5.56.4.35.76 1.02.76 2.06v3.05c0 .3.21.65.78.54A11.2 11.2 0 0 0 12 .8z"/>
+
+                    </svg>
+
+                    GitHub
+
+                </button>
+
+            </div>
+
+
+            <p class="register-line">
+                Don't have an account?
+                <a href="register.html">
+                    Register for free →
+                </a>
+            </p>
+
+
+            <div class="security-strip">
+
+                <span>
+                    <b>✓</b>
+                    Responsive Interface
+                </span>
+
+                <span>
+                    <b>✓</b>
+                    Accessible Form
+                </span>
+
+                <span>
+                    <b>✓</b>
+                    CSS-Only Design
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="page-footer">
+
+    <p>
+        © 2026 PathPilot. All rights reserved.
+    </p>
+
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="careers.html">Careers</a>
+        <a href="assessment.html">Assessment</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="resources.html">Resources</a>
+    </div>
+
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/auth-forms.js"></script>
+</body>
+</html>

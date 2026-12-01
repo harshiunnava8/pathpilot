@@ -1,0 +1,3130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1020">
+    <meta name="description" content="PathPilot Learning Planner — turn career goals into focused weekly learning sprints and measurable milestones.">
+    <title>Learning Planner | PathPilot</title>
+
+    <style>
+        /* =========================================================
+           PATHPILOT — PERSONAL LEARNING PLANNER
+           Standalone HTML page with embedded CSS.
+           CSS-only interactions. No JavaScript or external framework.
+           ========================================================= */
+
+        /* =========================================================
+           01. DESIGN SYSTEM — TOKENS
+           ========================================================= */
+
+        :root {
+            color-scheme: light;
+
+            --ink: #141a2d;
+            --ink-soft: #303a55;
+            --muted: #778198;
+            --muted-light: #9aa4b8;
+            --paper: #f5f7fc;
+            --surface: #ffffff;
+            --surface-soft: #f9faff;
+            --line: #e7eaf2;
+            --line-strong: #d9deea;
+
+            --navy: #0b1020;
+            --navy-2: #111a32;
+            --navy-3: #20264a;
+
+            --purple: #7565f5;
+            --purple-dark: #5749d4;
+            --purple-soft: #efedff;
+
+            --cyan: #43d7ce;
+            --cyan-dark: #168f88;
+            --cyan-soft: #e8fbf8;
+
+            --blue: #6ea8ff;
+            --blue-soft: #edf5ff;
+
+            --green: #35bd91;
+            --green-dark: #188a67;
+            --green-soft: #e9faf4;
+
+            --amber: #f3b75f;
+            --amber-dark: #a66c19;
+            --amber-soft: #fff6e8;
+
+            --rose: #ed7895;
+            --rose-soft: #fff0f4;
+
+            --shadow-xs: 0 4px 14px rgba(24, 34, 68, .045);
+            --shadow-sm: 0 8px 24px rgba(24, 34, 68, .06);
+            --shadow-md: 0 18px 48px rgba(24, 34, 68, .10);
+            --shadow-lg: 0 28px 80px rgba(14, 22, 49, .16);
+
+            --radius-xs: 9px;
+            --radius-sm: 13px;
+            --radius-md: 18px;
+            --radius-lg: 25px;
+            --radius-xl: 32px;
+
+            --ease: cubic-bezier(.2, .75, .25, 1);
+            --max-width: 1200px;
+        }
+
+        /* =========================================================
+           02. RESET AND GLOBAL FOUNDATIONS
+           ========================================================= */
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            min-width: 320px;
+            margin: 0;
+            overflow-x: hidden;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            line-height: 1.65;
+        }
+
+        body,
+        button,
+        input,
+        select,
+        textarea {
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        button,
+        a,
+        label,
+        summary {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        img,
+        svg {
+            max-width: 100%;
+        }
+
+        ::selection {
+            background: #dcd7ff;
+            color: #221a68;
+        }
+
+        :focus-visible {
+            outline: 3px solid rgba(117, 101, 245, .55);
+            outline-offset: 4px;
+        }
+
+        /* =========================================================
+           03. LAYOUT UTILITIES
+           ========================================================= */
+
+        .container {
+            width: min(var(--max-width), calc(100% - 56px));
+            margin-inline: auto;
+        }
+
+        .section {
+            padding-block: 76px;
+        }
+
+        .section--compact {
+            padding-block: 48px;
+        }
+
+        .section--tight {
+            padding-block: 32px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 25px;
+            margin-bottom: 28px;
+        }
+
+        .section-heading__main {
+            max-width: 760px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--purple-dark);
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1.7px;
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            width: 22px;
+            height: 2px;
+            border-radius: 99px;
+            background: currentColor;
+            content: "";
+        }
+
+        .section-title {
+            margin: 12px 0 12px;
+            color: var(--ink);
+            font-size: clamp(29px, 4vw, 43px);
+            font-weight: 900;
+            letter-spacing: -1.8px;
+            line-height: 1.13;
+        }
+
+        .section-copy {
+            max-width: 700px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .gradient-text {
+            background: linear-gradient(100deg, #b7adff 0%, #72e8dd 88%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .muted-note {
+            color: var(--muted-light);
+            font-size: 9px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 11px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: white;
+            color: var(--muted);
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+        }
+
+        .pill--purple {
+            border-color: #e3dfff;
+            background: var(--purple-soft);
+            color: var(--purple-dark);
+        }
+
+        .pill--green {
+            border-color: #d4f3e7;
+            background: var(--green-soft);
+            color: var(--green-dark);
+        }
+
+        .pill--cyan {
+            border-color: #d3f3ef;
+            background: var(--cyan-soft);
+            color: var(--cyan-dark);
+        }
+
+        .pill--amber {
+            border-color: #f8e7c8;
+            background: var(--amber-soft);
+            color: var(--amber-dark);
+        }
+
+        .button {
+            display: inline-flex;
+            min-height: 44px;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 12px 18px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            background: linear-gradient(110deg, var(--purple), #568ff8);
+            box-shadow: 0 11px 28px rgba(103, 91, 230, .25);
+            color: white;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 900;
+            transition:
+                transform .3s var(--ease),
+                box-shadow .3s var(--ease),
+                filter .3s ease;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 17px 36px rgba(103, 91, 230, .34);
+            filter: saturate(1.12);
+        }
+
+        .button:active {
+            transform: translateY(-1px) scale(.99);
+        }
+
+        .button--dark {
+            background: var(--navy-3);
+            box-shadow: 0 10px 25px rgba(15, 24, 52, .18);
+        }
+
+        .button--light {
+            border-color: rgba(255, 255, 255, .22);
+            background: rgba(255, 255, 255, .08);
+            box-shadow: none;
+            color: #f4f5ff;
+            backdrop-filter: blur(12px);
+        }
+
+        .button--outline {
+            border-color: var(--line-strong);
+            background: white;
+            box-shadow: none;
+            color: var(--ink-soft);
+        }
+
+        .button--outline:hover {
+            border-color: #c8c1ff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* =========================================================
+           04. ACCESSIBILITY HELPERS
+           ========================================================= */
+
+        .skip-link {
+            position: absolute;
+            top: 12px;
+            left: -9999px;
+            z-index: 1000;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: white;
+            color: var(--ink);
+            box-shadow: var(--shadow-md);
+        }
+
+        .skip-link:focus {
+            left: 12px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* =========================================================
+           05. HEADER AND NAVIGATION
+           ========================================================= */
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+            background: rgba(10, 15, 31, .89);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .nav {
+            display: flex;
+            min-height: 72px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 22px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            color: white;
+            font-size: 19px;
+            font-weight: 950;
+            letter-spacing: -.8px;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 37px;
+            height: 37px;
+            place-items: center;
+            border-radius: 13px;
+            background: linear-gradient(135deg, var(--purple), var(--cyan));
+            box-shadow: 0 8px 24px rgba(117, 101, 245, .35);
+            color: white;
+            font-size: 17px;
+            font-weight: 950;
+        }
+
+        .brand-copy {
+            display: block;
+            margin-top: -4px;
+            color: #9ba7c0;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1.9px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: #b6c0d5;
+            font-size: 10px;
+            font-weight: 850;
+        }
+
+        .nav-links a {
+            position: relative;
+            padding-block: 9px;
+            transition: color .25s ease;
+        }
+
+        .nav-links a::after {
+            position: absolute;
+            right: 0;
+            bottom: 2px;
+            left: 0;
+            height: 2px;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--purple), var(--cyan));
+            content: "";
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .3s var(--ease);
+        }
+
+        .nav-links a:hover,
+        .nav-links a[aria-current="page"] {
+            color: white;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a[aria-current="page"]::after {
+            transform: scaleX(1);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .nav-actions .button {
+            min-height: 37px;
+            padding: 9px 14px;
+            font-size: 10px;
+        }
+
+        /* =========================================================
+           06. HERO SECTION
+           ========================================================= */
+
+        .hero {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            padding: 78px 0 88px;
+            background:
+                radial-gradient(ellipse at 82% 12%, rgba(107, 91, 235, .32), transparent 35%),
+                radial-gradient(ellipse at 8% 95%, rgba(39, 189, 183, .20), transparent 34%),
+                linear-gradient(128deg, #0b1020 0%, #121b35 58%, #19183e 100%);
+            color: white;
+        }
+
+        .hero::before,
+        .hero::after {
+            position: absolute;
+            z-index: -1;
+            border: 1px solid rgba(170, 163, 255, .13);
+            border-radius: 50%;
+            content: "";
+            pointer-events: none;
+        }
+
+        .hero::before {
+            top: -300px;
+            right: -130px;
+            width: 650px;
+            height: 650px;
+            animation: orbit 42s linear infinite;
+        }
+
+        .hero::after {
+            top: -360px;
+            right: -190px;
+            width: 770px;
+            height: 770px;
+            border-color: rgba(67, 215, 206, .10);
+            animation: orbit 58s linear infinite reverse;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.04fr) minmax(360px, .96fr);
+            align-items: center;
+            gap: 52px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 12px;
+            border: 1px solid rgba(255, 255, 255, .17);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .06);
+            color: #d4d2ff;
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            backdrop-filter: blur(12px);
+        }
+
+        .hero-badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 0 5px rgba(67, 215, 206, .13);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .hero h1 {
+            max-width: 700px;
+            margin: 23px 0 18px;
+            font-size: clamp(42px, 5.7vw, 70px);
+            font-weight: 950;
+            letter-spacing: -3.4px;
+            line-height: 1.04;
+        }
+
+        .hero-description {
+            max-width: 600px;
+            margin: 0;
+            color: #aeb9d0;
+            font-size: 14px;
+            line-height: 1.95;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 11px;
+            margin-top: 29px;
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 36px;
+        }
+
+        .hero-stat strong {
+            display: block;
+            color: white;
+            font-size: 20px;
+            font-weight: 950;
+            letter-spacing: -.5px;
+        }
+
+        .hero-stat span {
+            display: block;
+            color: #8f9bb5;
+            font-size: 9px;
+            font-weight: 850;
+            letter-spacing: .9px;
+            text-transform: uppercase;
+        }
+
+        /* =========================================================
+           07. HERO VISUAL — FLOATING PLANNER
+           ========================================================= */
+
+        .hero-visual {
+            position: relative;
+            display: grid;
+            min-height: 430px;
+            place-items: center;
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(117, 101, 245, .35);
+            filter: blur(75px);
+            animation: breathe 5s ease-in-out infinite;
+        }
+
+        .hero-orbit {
+            position: absolute;
+            width: 365px;
+            height: 365px;
+            border: 1px solid rgba(255, 255, 255, .15);
+            border-radius: 50%;
+            animation: orbit 32s linear infinite;
+        }
+
+        .hero-orbit--inner {
+            width: 275px;
+            height: 275px;
+            border-style: dashed;
+            border-color: rgba(67, 215, 206, .23);
+            animation-direction: reverse;
+            animation-duration: 26s;
+        }
+
+        .hero-orbit-dot {
+            position: absolute;
+            top: 52px;
+            left: 75px;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 20px var(--cyan);
+        }
+
+        .hero-core {
+            position: relative;
+            display: grid;
+            width: 175px;
+            height: 175px;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, .30);
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 22%, #c0baff, #7565f5 42%, #29275f 78%);
+            box-shadow:
+                0 0 0 15px rgba(117, 101, 245, .12),
+                0 0 70px rgba(117, 101, 245, .55),
+                inset 0 2px 24px rgba(255, 255, 255, .35);
+            animation: breathe 4.4s ease-in-out infinite;
+        }
+
+        .hero-core span {
+            color: white;
+            font-size: 37px;
+            font-weight: 950;
+            letter-spacing: -2.8px;
+        }
+
+        .floating-card {
+            position: absolute;
+            width: 174px;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, .18);
+            border-radius: 17px;
+            background: rgba(255, 255, 255, .09);
+            box-shadow: 0 18px 55px rgba(0, 0, 0, .24);
+            backdrop-filter: blur(20px);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-card--top {
+            top: 18px;
+            left: 0;
+        }
+
+        .floating-card--right {
+            right: -2px;
+            bottom: 43px;
+            width: 190px;
+            animation-delay: -2s;
+        }
+
+        .floating-card--bottom {
+            bottom: 0;
+            left: 20px;
+            width: 155px;
+            animation-delay: -4s;
+        }
+
+        .floating-label {
+            color: #aab6cf;
+            font-size: 8px;
+            font-weight: 900;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .floating-value {
+            margin: 5px 0 2px;
+            color: white;
+            font-size: 19px;
+            font-weight: 950;
+        }
+
+        .floating-sub {
+            color: #93a0ba;
+            font-size: 9px;
+        }
+
+        .floating-bars {
+            display: flex;
+            height: 34px;
+            align-items: end;
+            gap: 5px;
+            margin-top: 9px;
+        }
+
+        .floating-bars i {
+            display: block;
+            width: 12px;
+            border-radius: 4px 4px 1px 1px;
+            background: linear-gradient(var(--cyan), var(--purple));
+        }
+
+        /* =========================================================
+           08. PLANNER SUMMARY
+           ========================================================= */
+
+        .summary-strip {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            margin-top: -27px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 19px;
+            background: var(--line);
+            box-shadow: var(--shadow-md);
+        }
+
+        .summary-item {
+            padding: 20px 22px;
+            background: white;
+        }
+
+        .summary-item strong {
+            display: block;
+            color: var(--ink);
+            font-size: 20px;
+            font-weight: 950;
+        }
+
+        .summary-item span {
+            color: var(--muted);
+            font-size: 9px;
+            font-weight: 850;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+        }
+
+        /* =========================================================
+           09. PLANNER WORKSPACE
+           ========================================================= */
+
+        .workspace {
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(280px, .8fr);
+            align-items: start;
+            gap: 20px;
+            margin-top: 31px;
+        }
+
+        .panel {
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            background: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 22px 23px 17px;
+            border-bottom: 1px solid #eef0f5;
+        }
+
+        .panel-title {
+            margin: 0;
+            color: var(--ink);
+            font-size: 15px;
+            font-weight: 950;
+            letter-spacing: -.3px;
+        }
+
+        .panel-subtitle {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 9px;
+        }
+
+        .panel-body {
+            padding: 22px 23px 24px;
+        }
+
+        .goal-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .field {
+            display: grid;
+            gap: 7px;
+        }
+
+        .field--full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            color: #4c5871;
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            min-height: 43px;
+            padding: 10px 12px;
+            border: 1px solid var(--line-strong);
+            border-radius: 11px;
+            outline: none;
+            background: #fbfcff;
+            color: var(--ink);
+            font-size: 10px;
+            transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: #a9a0ff;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(117, 101, 245, .10);
+        }
+
+        .field-help {
+            color: #9aa4b8;
+            font-size: 8px;
+        }
+
+        .goal-form .button {
+            grid-column: 1 / -1;
+            justify-self: start;
+        }
+
+        .focus-card {
+            position: relative;
+            overflow: hidden;
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            background:
+                radial-gradient(circle at 100% 0%, rgba(67, 215, 206, .18), transparent 40%),
+                linear-gradient(145deg, #17172f, #22264c);
+            color: white;
+        }
+
+        .focus-card::after {
+            position: absolute;
+            right: -70px;
+            bottom: -85px;
+            width: 220px;
+            height: 220px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 50%;
+            box-shadow: 0 0 0 25px rgba(255, 255, 255, .035), 0 0 0 55px rgba(255, 255, 255, .025);
+            content: "";
+        }
+
+        .focus-label {
+            color: #aeb8d0;
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+        }
+
+        .focus-time {
+            margin: 13px 0 5px;
+            color: white;
+            font-size: 43px;
+            font-weight: 950;
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+
+        .focus-time small {
+            color: #aab5cd;
+            font-size: 14px;
+            letter-spacing: 0;
+        }
+
+        .focus-copy {
+            max-width: 220px;
+            margin: 0;
+            color: #aab6cf;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        .focus-track {
+            height: 8px;
+            margin: 19px 0 9px;
+            overflow: hidden;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, .13);
+        }
+
+        .focus-track span {
+            display: block;
+            width: 68%;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--purple), var(--cyan));
+            animation: grow 1.5s var(--ease) both;
+        }
+
+        .focus-foot {
+            display: flex;
+            justify-content: space-between;
+            color: #9da9c3;
+            font-size: 8px;
+            font-weight: 850;
+            text-transform: uppercase;
+        }
+
+        .focus-tasks {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            gap: 9px;
+            margin-top: 18px;
+        }
+
+        .focus-task {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, .10);
+            border-radius: 11px;
+            background: rgba(255, 255, 255, .055);
+        }
+
+        .focus-task-mark {
+            display: grid;
+            width: 21px;
+            height: 21px;
+            flex: 0 0 21px;
+            place-items: center;
+            border-radius: 7px;
+            background: rgba(117, 101, 245, .25);
+            color: #d9d5ff;
+            font-size: 9px;
+            font-weight: 900;
+        }
+
+        .focus-task strong {
+            display: block;
+            color: white;
+            font-size: 8px;
+        }
+
+        .focus-task span {
+            display: block;
+            color: #9da9c3;
+            font-size: 7px;
+        }
+
+        /* =========================================================
+           10. WEEKLY VIEW CONTROLS
+           ========================================================= */
+
+        .week-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .week-controls h3 {
+            margin: 0;
+            color: var(--ink);
+            font-size: 15px;
+            font-weight: 950;
+        }
+
+        .week-controls p {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: 9px;
+        }
+
+        .week-actions {
+            display: flex;
+            gap: 7px;
+        }
+
+        .week-actions a {
+            display: inline-flex;
+            min-height: 33px;
+            align-items: center;
+            justify-content: center;
+            padding: 7px 11px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            background: white;
+            color: #65708a;
+            font-size: 8px;
+            font-weight: 900;
+            transition: border-color .2s ease, color .2s ease, transform .2s ease;
+        }
+
+        .week-actions a:hover {
+            transform: translateY(-2px);
+            border-color: #c8c1ff;
+            color: var(--purple-dark);
+        }
+
+        /* =========================================================
+           11. WEEKLY SCHEDULE GRID
+           ========================================================= */
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 9px;
+        }
+
+        .day-column {
+            min-height: 235px;
+            padding: 11px 9px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: white;
+            transition: transform .28s var(--ease), border-color .28s ease, box-shadow .28s ease;
+        }
+
+        .day-column:hover {
+            transform: translateY(-5px);
+            border-color: #cec8ff;
+            box-shadow: var(--shadow-md);
+        }
+
+        .day-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+
+        .day-heading strong {
+            color: var(--ink);
+            font-size: 9px;
+            font-weight: 950;
+        }
+
+        .day-heading span {
+            display: grid;
+            width: 20px;
+            height: 20px;
+            place-items: center;
+            border-radius: 7px;
+            background: var(--purple-soft);
+            color: var(--purple-dark);
+            font-size: 7px;
+            font-weight: 900;
+        }
+
+        .schedule-event {
+            display: block;
+            margin-bottom: 7px;
+            padding: 8px 7px;
+            border-left: 3px solid var(--purple);
+            border-radius: 7px;
+            background: #f2f0ff;
+            transition: transform .2s ease;
+        }
+
+        .schedule-event:hover {
+            transform: translateX(3px);
+        }
+
+        .schedule-event--cyan {
+            border-color: var(--cyan);
+            background: var(--cyan-soft);
+        }
+
+        .schedule-event--blue {
+            border-color: var(--blue);
+            background: var(--blue-soft);
+        }
+
+        .schedule-event--amber {
+            border-color: var(--amber);
+            background: var(--amber-soft);
+        }
+
+        .schedule-event strong {
+            display: block;
+            color: #414b65;
+            font-size: 7px;
+            font-weight: 900;
+            line-height: 1.45;
+        }
+
+        .schedule-event span {
+            display: block;
+            margin-top: 3px;
+            color: #8b95a9;
+            font-size: 6px;
+        }
+
+        .day-empty {
+            padding: 8px 5px;
+            color: #b0b8c8;
+            font-size: 7px;
+            text-align: center;
+        }
+
+        /* =========================================================
+           12. TASK CHECKLIST
+           ========================================================= */
+
+        .task-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr);
+            gap: 18px;
+            margin-top: 22px;
+        }
+
+        .task-list {
+            display: grid;
+            gap: 9px;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            padding: 13px;
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            background: white;
+            transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+        }
+
+        .task-item:hover {
+            transform: translateY(-2px);
+            border-color: #d3ceff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .task-item input {
+            width: 15px;
+            height: 15px;
+            flex: 0 0 15px;
+            margin: 2px 0 0;
+            accent-color: var(--purple);
+            cursor: pointer;
+        }
+
+        .task-item label {
+            flex: 1;
+            color: #4b5670;
+            cursor: pointer;
+            font-size: 9px;
+            font-weight: 800;
+            line-height: 1.6;
+        }
+
+        .task-item label span {
+            display: block;
+            color: #9aa4b8;
+            font-size: 8px;
+            font-weight: 600;
+        }
+
+        .task-item input:checked + label {
+            color: #9aa4b8;
+            text-decoration: line-through;
+        }
+
+        .task-time {
+            color: #8b95a9;
+            font-size: 8px;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .reflection-card {
+            padding: 21px;
+            border: 1px solid var(--line);
+            border-radius: 17px;
+            background: linear-gradient(140deg, white, #f2f1ff);
+        }
+
+        .reflection-card h3 {
+            margin: 0 0 7px;
+            color: var(--ink);
+            font-size: 13px;
+            font-weight: 950;
+        }
+
+        .reflection-card p {
+            margin: 0 0 14px;
+            color: var(--muted);
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        .reflection-card textarea {
+            width: 100%;
+            min-height: 100px;
+            resize: vertical;
+            padding: 11px;
+            border: 1px solid var(--line-strong);
+            border-radius: 10px;
+            outline: none;
+            background: rgba(255, 255, 255, .8);
+            color: var(--ink);
+            font: inherit;
+            font-size: 9px;
+            transition: border-color .25s ease, box-shadow .25s ease;
+        }
+
+        .reflection-card textarea:focus {
+            border-color: #a9a0ff;
+            box-shadow: 0 0 0 4px rgba(117, 101, 245, .10);
+        }
+
+        /* =========================================================
+           13. FOCUS SESSION CARDS
+           ========================================================= */
+
+        .focus-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 25px;
+        }
+
+        .focus-session {
+            position: relative;
+            overflow: hidden;
+            padding: 20px;
+            border: 1px solid var(--line);
+            border-radius: 17px;
+            background: white;
+            box-shadow: var(--shadow-sm);
+            transition: transform .3s var(--ease), box-shadow .3s ease;
+        }
+
+        .focus-session:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .focus-session::after {
+            position: absolute;
+            right: -35px;
+            bottom: -45px;
+            width: 105px;
+            height: 105px;
+            border-radius: 50%;
+            background: var(--purple-soft);
+            content: "";
+            opacity: .8;
+        }
+
+        .session-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 31px;
+            height: 31px;
+            margin-bottom: 14px;
+            border-radius: 10px;
+            background: var(--purple-soft);
+            color: var(--purple-dark);
+            font-size: 10px;
+            font-weight: 950;
+        }
+
+        .focus-session h3 {
+            margin: 0 0 7px;
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 950;
+        }
+
+        .focus-session p {
+            min-height: 46px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        .session-meta {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 1px solid #eef0f5;
+            color: #8994a9;
+            font-size: 8px;
+            font-weight: 850;
+        }
+
+        /* =========================================================
+           14. MILESTONE TIMELINE
+           ========================================================= */
+
+        .milestone-track {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 31px;
+        }
+
+        .milestone-track::before {
+            position: absolute;
+            top: 18px;
+            right: 9%;
+            left: 9%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--purple), var(--cyan));
+            content: "";
+            opacity: .35;
+        }
+
+        .milestone {
+            position: relative;
+            padding-top: 48px;
+        }
+
+        .milestone-dot {
+            position: absolute;
+            top: 7px;
+            left: 17px;
+            z-index: 1;
+            width: 23px;
+            height: 23px;
+            border: 5px solid var(--paper);
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--purple), var(--cyan));
+            box-shadow: 0 0 0 1px rgba(117, 101, 245, .25);
+        }
+
+        .milestone-card {
+            min-height: 145px;
+            padding: 16px;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            background: white;
+            box-shadow: var(--shadow-sm);
+            transition: transform .28s var(--ease), box-shadow .28s ease;
+        }
+
+        .milestone-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .milestone-card span {
+            color: var(--purple-dark);
+            font-size: 8px;
+            font-weight: 950;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+        }
+
+        .milestone-card h3 {
+            margin: 7px 0 5px;
+            color: var(--ink);
+            font-size: 11px;
+            font-weight: 950;
+        }
+
+        .milestone-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 8px;
+            line-height: 1.8;
+        }
+
+        /* =========================================================
+           15. HABIT TRACKER
+           ========================================================= */
+
+        .habit-panel {
+            padding: 23px;
+            border: 1px solid var(--line);
+            border-radius: 21px;
+            background: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .habit-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .habit-header h3 {
+            margin: 0;
+            color: var(--ink);
+            font-size: 14px;
+            font-weight: 950;
+        }
+
+        .habit-header p {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: 8px;
+        }
+
+        .habit-grid {
+            display: grid;
+            grid-template-columns: 1.5fr repeat(7, 35px);
+            align-items: center;
+            gap: 9px;
+        }
+
+        .habit-grid__day {
+            color: #929cb0;
+            font-size: 7px;
+            font-weight: 900;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .habit-name {
+            color: #4d5872;
+            font-size: 9px;
+            font-weight: 850;
+        }
+
+        .habit-cell {
+            display: grid;
+            width: 30px;
+            height: 30px;
+            place-items: center;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            background: #fafbfe;
+            transition: transform .2s ease, background .2s ease, border-color .2s ease;
+        }
+
+        .habit-cell:hover {
+            transform: scale(1.08);
+            border-color: #c7c0ff;
+        }
+
+        .habit-cell input {
+            width: 13px;
+            height: 13px;
+            accent-color: var(--purple);
+            cursor: pointer;
+        }
+
+        /* =========================================================
+           16. RESOURCE SHORTCUTS
+           ========================================================= */
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 13px;
+            margin-top: 25px;
+        }
+
+        .resource-card {
+            display: block;
+            padding: 17px;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            background: white;
+            box-shadow: var(--shadow-xs);
+            transition: transform .28s var(--ease), border-color .28s ease, box-shadow .28s ease;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            border-color: #d0caff;
+            box-shadow: var(--shadow-md);
+        }
+
+        .resource-card strong {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--ink);
+            font-size: 10px;
+            font-weight: 950;
+        }
+
+        .resource-card span {
+            display: block;
+            color: var(--muted);
+            font-size: 8px;
+            line-height: 1.7;
+        }
+
+        .resource-card em {
+            display: inline-flex;
+            margin-top: 12px;
+            color: var(--purple-dark);
+            font-size: 8px;
+            font-style: normal;
+            font-weight: 950;
+        }
+
+        /* =========================================================
+           17. PLANNING PRINCIPLES
+           ========================================================= */
+
+        .principle-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 25px;
+        }
+
+        .principle-card {
+            padding: 20px;
+            border: 1px solid var(--line);
+            border-radius: 17px;
+            background: linear-gradient(145deg, white, #fafaff);
+            transition: transform .3s var(--ease), box-shadow .3s ease;
+        }
+
+        .principle-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .principle-card b {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--ink);
+            font-size: 11px;
+            font-weight: 950;
+        }
+
+        .principle-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        /* =========================================================
+           18. GUIDANCE CALLOUT
+           ========================================================= */
+
+        .guidance {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 22px;
+            margin-top: 26px;
+            padding: 25px 27px;
+            border: 1px solid #e0dcff;
+            border-radius: 20px;
+            background:
+                radial-gradient(circle at 100% 0%, rgba(117, 101, 245, .10), transparent 38%),
+                linear-gradient(120deg, #f3f1ff, #effbfa);
+        }
+
+        .guidance h3 {
+            margin: 0 0 7px;
+            color: #27254e;
+            font-size: 15px;
+            font-weight: 950;
+        }
+
+        .guidance p {
+            max-width: 720px;
+            margin: 0;
+            color: #6d7191;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        /* =========================================================
+           19. FAQ ACCORDION
+           ========================================================= */
+
+        .faq-list {
+            display: grid;
+            max-width: 850px;
+            gap: 10px;
+            margin-top: 28px;
+        }
+
+        .faq-item {
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 5px 16px rgba(20, 31, 65, .035);
+        }
+
+        .faq-item summary {
+            position: relative;
+            padding: 17px 48px 17px 19px;
+            color: var(--ink);
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 950;
+            list-style: none;
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item summary::after {
+            position: absolute;
+            top: 50%;
+            right: 18px;
+            display: grid;
+            width: 23px;
+            height: 23px;
+            place-items: center;
+            border-radius: 8px;
+            background: var(--purple-soft);
+            color: var(--purple-dark);
+            content: "+";
+            font-size: 15px;
+            transform: translateY(-50%);
+            transition: transform .25s ease;
+        }
+
+        .faq-item[open] summary::after {
+            content: "−";
+            transform: translateY(-50%) rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 19px 18px;
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.9;
+        }
+
+        /* =========================================================
+           20. FINAL CALL TO ACTION
+           ========================================================= */
+
+        .cta {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            padding: 37px 40px;
+            border-radius: 27px;
+            background: linear-gradient(112deg, #6557e8, #363b9b 62%, #167f8d);
+            color: white;
+        }
+
+        .cta::before,
+        .cta::after {
+            position: absolute;
+            z-index: -1;
+            border: 1px solid rgba(255, 255, 255, .18);
+            border-radius: 50%;
+            content: "";
+        }
+
+        .cta::before {
+            top: -180px;
+            right: 17%;
+            width: 300px;
+            height: 300px;
+            box-shadow: 0 0 0 35px rgba(255, 255, 255, .035);
+        }
+
+        .cta::after {
+            right: -100px;
+            bottom: -230px;
+            width: 390px;
+            height: 390px;
+            box-shadow: 0 0 0 40px rgba(255, 255, 255, .025);
+        }
+
+        .cta h2 {
+            position: relative;
+            z-index: 1;
+            margin: 0 0 8px;
+            font-size: 25px;
+            font-weight: 950;
+            letter-spacing: -.8px;
+        }
+
+        .cta p {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0;
+            color: #e0e2ff;
+            font-size: 10px;
+        }
+
+        .cta .button {
+            position: relative;
+            z-index: 1;
+            flex: 0 0 auto;
+            background: white;
+            box-shadow: none;
+            color: #423ba5;
+        }
+
+        /* =========================================================
+           21. FOOTER
+           ========================================================= */
+
+        .site-footer {
+            margin-top: 78px;
+            padding: 48px 0 24px;
+            background: #0b1020;
+            color: #a8b3ca;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr repeat(3, 1fr);
+            gap: 35px;
+            padding-bottom: 34px;
+            border-bottom: 1px solid rgba(255, 255, 255, .10);
+        }
+
+        .footer-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 14px;
+            color: white;
+            font-size: 18px;
+            font-weight: 950;
+        }
+
+        .footer-brand-mark {
+            display: grid;
+            width: 32px;
+            height: 32px;
+            place-items: center;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--purple), var(--cyan));
+            color: white;
+        }
+
+        .footer-description {
+            max-width: 250px;
+            margin: 0;
+            color: #8996b0;
+            font-size: 9px;
+            line-height: 1.9;
+        }
+
+        .footer-column h3 {
+            margin: 4px 0 14px;
+            color: white;
+            font-size: 10px;
+            font-weight: 950;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+        }
+
+        .footer-column a {
+            display: block;
+            width: fit-content;
+            margin: 9px 0;
+            color: #9ba7c0;
+            font-size: 9px;
+            transition: color .2s ease, transform .2s ease;
+        }
+
+        .footer-column a:hover {
+            color: white;
+            transform: translateX(4px);
+        }
+
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding-top: 20px;
+            color: #74819b;
+            font-size: 8px;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-bottom a:hover {
+            color: white;
+        }
+
+        /* =========================================================
+           22. MOTION SYSTEM
+           ========================================================= */
+
+        @keyframes orbit {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        @keyframes breathe {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.07);
+            }
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                box-shadow: 0 0 0 5px rgba(67, 215, 206, .13);
+            }
+
+            50% {
+                box-shadow: 0 0 0 9px rgba(67, 215, 206, .035);
+            }
+        }
+
+        @keyframes grow {
+            from {
+                transform: scaleX(0);
+            }
+
+            to {
+                transform: scaleX(1);
+            }
+        }
+
+        @keyframes reveal-up {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            animation: reveal-up .75s var(--ease) both;
+        }
+
+        .delay-1 {
+            animation-delay: .10s;
+        }
+
+        .delay-2 {
+            animation-delay: .20s;
+        }
+
+        .delay-3 {
+            animation-delay: .30s;
+        }
+
+        /* =========================================================
+           23. RESPONSIVE — TABLET
+           ========================================================= */
+
+        @media (max-width: 1050px) {
+            .nav-links {
+                gap: 12px;
+            }
+
+            .hero-grid {
+                gap: 25px;
+            }
+
+            .workspace {
+                grid-template-columns: minmax(0, 1.2fr) minmax(250px, .8fr);
+            }
+
+            .schedule-grid {
+                gap: 6px;
+            }
+
+            .day-column {
+                padding-inline: 7px;
+            }
+
+            .resource-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* =========================================================
+           24. RESPONSIVE — SMALL TABLET
+           ========================================================= */
+
+        @media (max-width: 850px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-visual {
+                max-width: 560px;
+                width: 100%;
+                margin-inline: auto;
+            }
+
+            .workspace,
+            .task-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .focus-grid,
+            .principle-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .schedule-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+
+            .milestone-track {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .milestone-track::before {
+                display: none;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* =========================================================
+           25. RESPONSIVE — MOBILE
+           ========================================================= */
+
+        @media (max-width: 600px) {
+            .container {
+                width: min(100% - 36px, var(--max-width));
+            }
+
+            .section {
+                padding-block: 56px;
+            }
+
+            .hero {
+                padding: 58px 0 72px;
+            }
+
+            .hero h1 {
+                font-size: clamp(39px, 12vw, 55px);
+                letter-spacing: -2.5px;
+            }
+
+            .hero-visual {
+                min-height: 320px;
+            }
+
+            .hero-orbit {
+                width: 285px;
+                height: 285px;
+            }
+
+            .hero-orbit--inner {
+                width: 220px;
+                height: 220px;
+            }
+
+            .hero-core {
+                width: 145px;
+                height: 145px;
+            }
+
+            .hero-core span {
+                font-size: 32px;
+            }
+
+            .floating-card {
+                width: 145px;
+                padding: 12px;
+            }
+
+            .floating-card--right {
+                width: 155px;
+            }
+
+            .floating-card--bottom {
+                width: 140px;
+            }
+
+            .summary-item {
+                padding: 16px;
+            }
+
+            .summary-item strong {
+                font-size: 18px;
+            }
+
+            .goal-form {
+                grid-template-columns: 1fr;
+            }
+
+            .field--full {
+                grid-column: auto;
+            }
+
+            .schedule-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .focus-grid,
+            .principle-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .milestone-track {
+                grid-template-columns: 1fr;
+                gap: 9px;
+            }
+
+            .milestone {
+                padding-top: 42px;
+            }
+
+            .milestone-dot {
+                top: 3px;
+            }
+
+            .habit-panel {
+                overflow-x: auto;
+            }
+
+            .habit-grid {
+                min-width: 410px;
+            }
+
+            .resource-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .guidance {
+                grid-template-columns: 1fr;
+            }
+
+            .cta {
+                display: block;
+                padding: 28px;
+            }
+
+            .cta .button {
+                margin-top: 19px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 25px 18px;
+            }
+
+            .footer-bottom {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        /* =========================================================
+           26. REDUCED MOTION ACCESSIBILITY
+           ========================================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- =========================================================
+         HEADER
+         ========================================================= -->
+
+    <header class="site-header">
+        <div class="container nav">
+            <a class="brand" href="index.html" aria-label="PathPilot home">
+                <span class="brand-mark">P</span>
+                <span>
+                    PathPilot
+                    <span class="brand-copy">Career intelligence platform</span>
+                </span>
+            </a>
+
+            <nav class="nav-links" aria-label="Primary navigation">
+                <a href="index.html">Overview</a>
+                <a href="careers.html">Careers</a>
+                <a href="assessment.html">Assessment</a>
+                <a href="career-comparison.html">Compare</a>
+                <a href="skill-gap.html">Skill gap</a>
+                <a href="roadmap.html">Roadmap</a>
+            </nav>
+
+            <div class="nav-actions">
+                <span id="nav-welcome" style="display:none;"></span>
+<a class="button button--light" id="nav-login" href="login.html">Sign in</a>
+<a class="button button--light" id="nav-logout" href="#" style="display:none;">Log out</a>
+                <a class="button" href="#weekly-plan">My week <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <!-- =====================================================
+             HERO SECTION
+             ===================================================== -->
+
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="reveal">
+                    <div class="hero-badge">
+                        <span class="hero-badge-dot"></span>
+                        PathPilot / Learning operations
+                    </div>
+
+                    <h1>
+                        Make every learning hour
+                        <span class="gradient-text">move you forward.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Turn career ambitions into a practical weekly system.
+                        Organize learning sessions, protect deep-work time,
+                        track milestones and build consistent momentum without
+                        losing sight of the bigger professional goal.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a class="button" href="#weekly-plan">Explore weekly planner <span aria-hidden="true">→</span></a>
+                        <a class="button button--light" href="skill-gap.html">Review skill gaps ↗</a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <strong>07</strong>
+                            <span>Days planned</span>
+                        </div>
+
+                        <div class="hero-stat">
+                            <strong>12</strong>
+                            <span>Week horizon</span>
+                        </div>
+
+                        <div class="hero-stat">
+                            <strong>04</strong>
+                            <span>Milestones</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual" aria-label="Decorative animated learning planner illustration">
+                    <div class="hero-glow"></div>
+                    <div class="hero-orbit">
+                        <span class="hero-orbit-dot"></span>
+                    </div>
+                    <div class="hero-orbit hero-orbit--inner"></div>
+
+                    <div class="hero-core">
+                        <span>Focus.</span>
+                    </div>
+
+                    <div class="floating-card floating-card--top">
+                        <div class="floating-label">Weekly focus</div>
+                        <div class="floating-value">12.5 hrs</div>
+                        <div class="floating-sub">Sample learning commitment</div>
+                        <div class="floating-bars" aria-hidden="true">
+                            <i style="height: 35%"></i>
+                            <i style="height: 55%"></i>
+                            <i style="height: 43%"></i>
+                            <i style="height: 78%"></i>
+                            <i style="height: 65%"></i>
+                            <i style="height: 95%"></i>
+                        </div>
+                    </div>
+
+                    <div class="floating-card floating-card--right">
+                        <div class="floating-label">Next milestone</div>
+                        <div class="floating-value">Build</div>
+                        <div class="floating-sub">Turn concepts into practical work</div>
+                    </div>
+
+                    <div class="floating-card floating-card--bottom">
+                        <div class="floating-label">Planning method</div>
+                        <div class="floating-value">Learn → Apply</div>
+                        <div class="floating-sub">Review and repeat</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SUMMARY STRIP
+             ===================================================== -->
+
+        <div class="container summary-strip" aria-label="Learning plan summary">
+            <div class="summary-item">
+                <strong>12.5 hrs</strong>
+                <span>Sample weekly focus</span>
+            </div>
+
+            <div class="summary-item">
+                <strong>07</strong>
+                <span>Daily planning slots</span>
+            </div>
+
+            <div class="summary-item">
+                <strong>04</strong>
+                <span>Learning milestones</span>
+            </div>
+
+            <div class="summary-item">
+                <strong>90 days</strong>
+                <span>Sample plan horizon</span>
+            </div>
+        </div>
+
+        <!-- =====================================================
+             LEARNING GOAL WORKSPACE
+             ===================================================== -->
+
+        <section class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <div class="section-heading__main">
+                        <div class="eyebrow">01 / Learning objective</div>
+                        <h2 class="section-title">Start with an outcome worth working toward.</h2>
+                        <p class="section-copy">
+                            A strong learning plan begins with a specific target.
+                            Define the role, the capability you want to strengthen,
+                            the time you can realistically commit and the evidence
+                            that will prove your progress.
+                        </p>
+                    </div>
+
+                    <span class="pill pill--purple">Planning workspace</span>
+                </div>
+
+                <div class="workspace">
+                    <article class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3 class="panel-title">Learning objective setup</h3>
+                                <p class="panel-subtitle">A visual form layout for your planning workflow</p>
+                            </div>
+
+                            <span class="pill">Sample fields</span>
+                        </div>
+
+                        <div class="panel-body">
+                            <form class="goal-form" action="#" method="get">
+                                <div class="field field--full">
+                                    <label for="learning-goal">Primary learning goal</label>
+                                    <input
+                                        id="learning-goal"
+                                        name="learning-goal"
+                                        type="text"
+                                        placeholder="e.g. Become confident with data structures and algorithms"
+                                    >
+                                    <span class="field-help">Describe a measurable outcome rather than a broad topic.</span>
+                                </div>
+
+                                <div class="field">
+                                    <label for="target-role">Target career</label>
+                                    <select id="target-role" name="target-role">
+                                        <option value="">Select a career path</option>
+                                        <option>Software Engineer</option>
+                                        <option>AI / ML Engineer</option>
+                                        <option>Cybersecurity Analyst</option>
+                                        <option>Data Engineer</option>
+                                        <option>Cloud Engineer</option>
+                                    </select>
+                                </div>
+
+                                <div class="field">
+                                    <label for="focus-area">Learning focus</label>
+                                    <select id="focus-area" name="focus-area">
+                                        <option value="">Choose a skill area</option>
+                                        <option>Programming fundamentals</option>
+                                        <option>Data structures and algorithms</option>
+                                        <option>Database systems</option>
+                                        <option>Web development</option>
+                                        <option>System design</option>
+                                        <option>Professional communication</option>
+                                    </select>
+                                </div>
+
+                                <div class="field">
+                                    <label for="weekly-hours">Weekly availability</label>
+                                    <select id="weekly-hours" name="weekly-hours">
+                                        <option>3–5 hours</option>
+                                        <option selected>6–10 hours</option>
+                                        <option>11–15 hours</option>
+                                        <option>16–20 hours</option>
+                                        <option>20+ hours</option>
+                                    </select>
+                                </div>
+
+                                <div class="field">
+                                    <label for="plan-duration">Planning horizon</label>
+                                    <select id="plan-duration" name="plan-duration">
+                                        <option>4 weeks</option>
+                                        <option>8 weeks</option>
+                                        <option selected>12 weeks</option>
+                                        <option>16 weeks</option>
+                                        <option>24 weeks</option>
+                                    </select>
+                                </div>
+
+                                <div class="field field--full">
+                                    <label for="success-evidence">How will you prove progress?</label>
+                                    <input
+                                        id="success-evidence"
+                                        name="success-evidence"
+                                        type="text"
+                                        placeholder="e.g. Solve 30 problems and publish one documented project"
+                                    >
+                                </div>
+
+                                <button class="button" type="submit">
+                                    Preview planning inputs <span aria-hidden="true">→</span>
+                                </button>
+                            </form>
+                        </div>
+                    </article>
+
+                    <aside class="focus-card">
+                        <div class="focus-label">Illustrative weekly commitment</div>
+                        <div class="focus-time">12.5<small> hrs</small></div>
+                        <p class="focus-copy">
+                            A sample balance of concept learning,
+                            deliberate practice and practical implementation.
+                        </p>
+
+                        <div class="focus-track">
+                            <span></span>
+                        </div>
+
+                        <div class="focus-foot">
+                            <span>Sample allocation</span>
+                            <span>68% focus target</span>
+                        </div>
+
+                        <div class="focus-tasks">
+                            <div class="focus-task">
+                                <span class="focus-task-mark">01</span>
+                                <div>
+                                    <strong>Concept study</strong>
+                                    <span>Build understanding before practice</span>
+                                </div>
+                            </div>
+
+                            <div class="focus-task">
+                                <span class="focus-task-mark">02</span>
+                                <div>
+                                    <strong>Problem solving</strong>
+                                    <span>Apply concepts independently</span>
+                                </div>
+                            </div>
+
+                            <div class="focus-task">
+                                <span class="focus-task-mark">03</span>
+                                <div>
+                                    <strong>Project implementation</strong>
+                                    <span>Convert learning into evidence</span>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             WEEKLY PLANNER
+             ===================================================== -->
+
+        <section class="section" id="weekly-plan">
+            <div class="container">
+                <div class="section-heading">
+                    <div class="section-heading__main">
+                        <div class="eyebrow">02 / Weekly execution</div>
+                        <h2 class="section-title">Design a week that makes room for deep work.</h2>
+                        <p class="section-copy">
+                            Use a repeatable rhythm to distribute learning effort.
+                            The sample schedule combines theory, problem solving,
+                            implementation and reflection across seven days.
+                        </p>
+                    </div>
+
+                    <span class="pill pill--green">Sample weekly schedule</span>
+                </div>
+
+                <div class="week-controls">
+                    <div>
+                        <h3>Weekly learning calendar</h3>
+                        <p>Example schedule · Adapt sessions to your own availability</p>
+                    </div>
+
+                    <div class="week-actions">
+                        <a href="#task-checklist">Task list ↓</a>
+                        <a href="#milestones">Milestones ↓</a>
+                    </div>
+                </div>
+
+                <div class="schedule-grid">
+                    <article class="day-column">
+                        <div class="day-heading">
+                            <strong>Monday</strong>
+                            <span>01</span>
+                        </div>
+
+                        <div class="schedule-event">
+                            <strong>Core concept study</strong>
+                            <span>60 min · Learn</span>
+                        </div>
+
+                        <div class="schedule-event schedule-event--cyan">
+                            <strong>Revision notes</strong>
+                            <span>30 min · Review</span>
+                        </div>
+                    </article>
+
+                    <article class="day-column">
+                        <div class="day-heading">
+                            <strong>Tuesday</strong>
+                            <span>02</span>
+                        </div>
+
+                        <div class="schedule-event schedule-event--blue">
+                            <strong>Problem solving</strong>
+                            <span>75 min · Practise</span>
+                        </div>
+
+                        <div class="schedule-event">
+                            <strong>Complexity review</strong>
+                            <span>30 min · Analyse</span>
+                        </div>
+                    </article>
+
+                    <article class="day-column">
+                        <div class="day-heading">
+                            <strong>Wednesday</strong>
+                            <span>03</span>
+                        </div>
+
+                        <div class="schedule-event schedule-event--cyan">
+                            <strong>Implementation lab</strong>
+                            <span>75 min · Build</span>
+                        </div>
+
+                        <div class="schedule-event schedule-event--amber">
+                            <strong>Debugging practice</strong>
+                            <span>30 min · Improve</span>
+                        </div>
+                    </article>
+
+                    <article class="day-column">
+                        <div class="day-heading">
+                            <strong>Thursday</strong>
+                            <span>04</span>
+                        </div>
+
+                        <div class="schedule-event">
+                            <strong>Advanced concept</strong>
+                            <span>60 min · Deepen</span>
+                        </div>
+
+                        <div class="schedule-event schedule-event--blue">
+                            <strong>Explain the topic</strong>
+                            <span>30 min · Recall</span>
+                        </div>
+                    </article>
+
+                    <article class="day-column">
+                        <div class="day-heading">
+                            <strong>Friday</strong>
+                            <span>05</span>
+                        </div>
+
+                        <div class="schedule-event schedule-event--cyan">
+                            <strong>Project integration</strong>
+                            <span>75 min · Integrate</span>
+                        </div>
+
+                        <div class="schedule-event">
+                            <strong>Git workflow</strong>
+                            <span>20 min · Document</span>
+                        </div>
+                    </article>
+
+                    <article class="day-column">
+                        <div class="day-heading">
+                            <strong>Saturday</strong>
+                            <span>06</span>
+                        </div>
+
+                        <div class="schedule-event schedule-event--amber">
+                            <strong>Portfolio session</strong>
+                            <span>90 min · Prove</span>
+                        </div>
+
+                        <div class="schedule-event schedule-event--blue">
+                            <strong>Code review</strong>
+                            <span>30 min · Refine</span>
+                        </div>
+                    </article>
+
+                    <article class="day-column">
+                        <div class="day-heading">
+                            <strong>Sunday</strong>
+                            <span>07</span>
+                        </div>
+
+                        <div class="schedule-event">
+                            <strong>Weekly review</strong>
+                            <span>30 min · Reflect</span>
+                        </div>
+
+                        <div class="schedule-event schedule-event--cyan">
+                            <strong>Next sprint setup</strong>
+                            <span>20 min · Plan</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TASK CHECKLIST AND REFLECTION
+             ===================================================== -->
+
+        <section class="section section--compact" id="task-checklist">
+            <div class="container">
+                <div class="section-heading">
+                    <div class="section-heading__main">
+                        <div class="eyebrow">03 / Daily actions</div>
+                        <h2 class="section-title">Make progress visible through small commitments.</h2>
+                        <p class="section-copy">
+                            A checklist turns a broad weekly goal into actions you can
+                            complete and review. These native checkboxes are interactive
+                            in the browser, but the page does not save them permanently.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="task-layout">
+                    <div class="task-list">
+                        <div class="task-item">
+                            <input id="task-one" type="checkbox">
+                            <label for="task-one">
+                                Review the week's target concepts
+                                <span>Write a short summary in your own words.</span>
+                            </label>
+                            <span class="task-time">30 min</span>
+                        </div>
+
+                        <div class="task-item">
+                            <input id="task-two" type="checkbox">
+                            <label for="task-two">
+                                Complete a focused problem set
+                                <span>Attempt independently before checking solutions.</span>
+                            </label>
+                            <span class="task-time">60 min</span>
+                        </div>
+
+                        <div class="task-item">
+                            <input id="task-three" type="checkbox">
+                            <label for="task-three">
+                                Implement one practical feature
+                                <span>Connect the concept to a working example.</span>
+                            </label>
+                            <span class="task-time">75 min</span>
+                        </div>
+
+                        <div class="task-item">
+                            <input id="task-four" type="checkbox">
+                            <label for="task-four">
+                                Test edge cases and review mistakes
+                                <span>Record what failed and why.</span>
+                            </label>
+                            <span class="task-time">30 min</span>
+                        </div>
+
+                        <div class="task-item">
+                            <input id="task-five" type="checkbox">
+                            <label for="task-five">
+                                Commit and document your work
+                                <span>Keep a readable history of your progress.</span>
+                            </label>
+                            <span class="task-time">20 min</span>
+                        </div>
+
+                        <div class="task-item">
+                            <input id="task-six" type="checkbox">
+                            <label for="task-six">
+                                Review the week and set the next target
+                                <span>Choose one improvement with a clear outcome.</span>
+                            </label>
+                            <span class="task-time">25 min</span>
+                        </div>
+                    </div>
+
+                    <aside class="reflection-card">
+                        <h3>Weekly reflection</h3>
+                        <p>
+                            Use this space to write a short review. It is a local,
+                            browser form field and is not stored by this static page.
+                        </p>
+
+                        <label class="sr-only" for="reflection">Write your weekly reflection</label>
+                        <textarea id="reflection" placeholder="What did I learn? What was difficult? What will I change next week?"></textarea>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             FOCUS SESSION DESIGN
+             ===================================================== -->
+
+        <section class="section">
+            <div class="container">
+                <div class="eyebrow">04 / Focus architecture</div>
+                <h2 class="section-title">Give every session a specific job.</h2>
+                <p class="section-copy">
+                    A productive learning block should have a clear start, a defined
+                    activity and an output you can inspect afterwards.
+                </p>
+
+                <div class="focus-grid">
+                    <article class="focus-session">
+                        <span class="session-number">01</span>
+                        <h3>Concept immersion</h3>
+                        <p>Read, watch or study one topic. Capture the main idea, assumptions and important examples.</p>
+                        <div class="session-meta">
+                            <span>45–60 MIN</span>
+                            <span>UNDERSTAND</span>
+                        </div>
+                    </article>
+
+                    <article class="focus-session">
+                        <span class="session-number">02</span>
+                        <h3>Deliberate practice</h3>
+                        <p>Solve problems or complete exercises without immediately looking at the answer.</p>
+                        <div class="session-meta">
+                            <span>45–75 MIN</span>
+                            <span>APPLY</span>
+                        </div>
+                    </article>
+
+                    <article class="focus-session">
+                        <span class="session-number">03</span>
+                        <h3>Build and explain</h3>
+                        <p>Implement a small feature and explain the reasoning behind your technical choices.</p>
+                        <div class="session-meta">
+                            <span>60–90 MIN</span>
+                            <span>DEMONSTRATE</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             MILESTONE TIMELINE
+             ===================================================== -->
+
+        <section class="section section--compact" id="milestones">
+            <div class="container">
+                <div class="eyebrow">05 / Milestone roadmap</div>
+                <h2 class="section-title">A sequence of outcomes, not just hours.</h2>
+                <p class="section-copy">
+                    Milestones help you evaluate whether learning is turning into
+                    capability. Adjust the sample sequence to the scope of your target role.
+                </p>
+
+                <div class="milestone-track">
+                    <article class="milestone">
+                        <span class="milestone-dot"></span>
+                        <div class="milestone-card">
+                            <span>Phase 01 · Weeks 01–03</span>
+                            <h3>Foundation checkpoint</h3>
+                            <p>Explain key concepts, implement basic patterns and identify weak areas.</p>
+                        </div>
+                    </article>
+
+                    <article class="milestone">
+                        <span class="milestone-dot"></span>
+                        <div class="milestone-card">
+                            <span>Phase 02 · Weeks 04–06</span>
+                            <h3>Practice checkpoint</h3>
+                            <p>Solve a structured set of exercises and review the quality of your solutions.</p>
+                        </div>
+                    </article>
+
+                    <article class="milestone">
+                        <span class="milestone-dot"></span>
+                        <div class="milestone-card">
+                            <span>Phase 03 · Weeks 07–09</span>
+                            <h3>Application checkpoint</h3>
+                            <p>Build a practical feature that combines multiple related concepts.</p>
+                        </div>
+                    </article>
+
+                    <article class="milestone">
+                        <span class="milestone-dot"></span>
+                        <div class="milestone-card">
+                            <span>Phase 04 · Weeks 10–12</span>
+                            <h3>Evidence checkpoint</h3>
+                            <p>Publish a documented project and explain the technical decisions.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             HABIT TRACKER
+             ===================================================== -->
+
+        <section class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <div class="section-heading__main">
+                        <div class="eyebrow">06 / Consistency system</div>
+                        <h2 class="section-title">Build a rhythm you can sustain.</h2>
+                        <p class="section-copy">
+                            Use the habit grid to mark activities you completed during the week.
+                            These checkboxes are interactive but are not persisted without storage logic.
+                        </p>
+                    </div>
+
+                    <span class="pill pill--cyan">Seven-day habit view</span>
+                </div>
+
+                <div class="habit-panel">
+                    <div class="habit-header">
+                        <div>
+                            <h3>Weekly consistency tracker</h3>
+                            <p>Check a cell when you complete the activity for that day.</p>
+                        </div>
+                        <span class="pill pill--purple">Manual tracking</span>
+                    </div>
+
+                    <div class="habit-grid">
+                        <span></span>
+                        <span class="habit-grid__day">M</span>
+                        <span class="habit-grid__day">T</span>
+                        <span class="habit-grid__day">W</span>
+                        <span class="habit-grid__day">T</span>
+                        <span class="habit-grid__day">F</span>
+                        <span class="habit-grid__day">S</span>
+                        <span class="habit-grid__day">S</span>
+
+                        <span class="habit-name">Concept study</span>
+                        <label class="habit-cell"><input type="checkbox" aria-label="Monday concept study"></label>
+                        <label class="habit-cell"><input type="checkbox" aria-label="Tuesday concept study"></label>
+                        <label class="habit-cell"><input type="checkbox" aria-label="Wednesday concept study"></label>
+                        <label class="habit-cell"><input type="checkbox" aria-label="Thursday concept study"></label>
+                        <label class="habit-cell"><input type="checkbox" aria-label="Friday concept study"></label>
+                        <label class="habit-cell"><input type="checkbox" aria-label="Saturday concept study"></label>
+                        <label class="habit-cell"><input type="checkbox" aria-label="Sunday concept study"></label>
+
+                        <span class="habit-name">Problem practice</span>
+                        <label class="habit-cell"><input type="checkbox" aria-label="Monday problem practice"></label>
+                        <label class="habit-cell"><input type="checkbox" aria-label="Tuesday problem practice"></label>
+                        <label class="habit-cell"><input type="checkbox" aria-label="Wednesday problem practice"></label>
+                        <label class="habit-cell"><input type="checkbox" aria-label="Thursday problem practice"></label>
+                        <label class="habit-cell"><input type="checkbox" aria-label="Friday problem practice"></label>
+                        <label class="habit-cell"><input type="checkbox" aria-label="Saturday problem practice"></label>
+                        <label class="habit-cell"><input type="checkbox" aria-label="Sunday problem practice"></label>
+
+                        <span class="habit-name">Project work</span>
+                        <label class="habit-cell"><input type="checkbox" aria-label="Monday project work"></label>
+                        <label class="habit-cell"><input type="checkbox" aria-label="Tuesday project work"></label>
+                        <label class="habit-cell"><input type="checkbox" aria-label="Wednesday project work"></label>
+                        <label class="habit-cell"><input type="checkbox" aria-label="Thursday project work"></label>
+                        <label class="habit-cell"><input type="checkbox" aria-label="Friday project work"></label>
+                        <label class="habit-cell"><input type="checkbox" aria-label="Saturday project work"></label>
+                        <label class="habit-cell"><input type="checkbox" aria-label="Sunday project work"></label>
+
+                        <span class="habit-name">Weekly review</span>
+                        <label class="habit-cell"><input type="checkbox" aria-label="Monday weekly review"></label>
+                        <label class="habit-cell"><input type="checkbox" aria-label="Tuesday weekly review"></label>
+                        <label class="habit-cell"><input type="checkbox" aria-label="Wednesday weekly review"></label>
+                        <label class="habit-cell"><input type="checkbox" aria-label="Thursday weekly review"></label>
+                        <label class="habit-cell"><input type="checkbox" aria-label="Friday weekly review"></label>
+                        <label class="habit-cell"><input type="checkbox" aria-label="Saturday weekly review"></label>
+                        <label class="habit-cell"><input type="checkbox" aria-label="Sunday weekly review"></label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             LEARNING RESOURCES
+             ===================================================== -->
+
+        <section class="section section--compact">
+            <div class="container">
+                <div class="eyebrow">07 / Learning resources</div>
+                <h2 class="section-title">Connect each plan to a useful learning source.</h2>
+                <p class="section-copy">
+                    Use high-quality documentation and structured practice material.
+                    Select resources that match the skill you are currently developing.
+                </p>
+
+                <div class="resource-grid">
+                    <a class="resource-card" href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">
+                        <strong>MDN Web Docs</strong>
+                        <span>Reference material for HTML, CSS and web platform concepts.</span>
+                        <em>Explore documentation ↗</em>
+                    </a>
+
+                    <a class="resource-card" href="https://www.learncpp.com/" target="_blank" rel="noopener noreferrer">
+                        <strong>LearnCpp</strong>
+                        <span>Structured C++ learning from fundamentals to advanced topics.</span>
+                        <em>Study C++ ↗</em>
+                    </a>
+
+                    <a class="resource-card" href="https://cp-algorithms.com/" target="_blank" rel="noopener noreferrer">
+                        <strong>CP-Algorithms</strong>
+                        <span>Algorithm explanations, data structures and implementation references.</span>
+                        <em>Explore algorithms ↗</em>
+                    </a>
+
+                    <a class="resource-card" href="https://www.freecodecamp.org/" target="_blank" rel="noopener noreferrer">
+                        <strong>freeCodeCamp</strong>
+                        <span>Hands-on learning paths and practical development exercises.</span>
+                        <em>Start practising ↗</em>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PLANNING PRINCIPLES
+             ===================================================== -->
+
+        <section class="section">
+            <div class="container">
+                <div class="eyebrow">08 / Operating principles</div>
+                <h2 class="section-title">Make the system useful, not complicated.</h2>
+                <p class="section-copy">
+                    The best learning plan is the one that helps you make steady progress
+                    while leaving enough flexibility to adapt when priorities change.
+                </p>
+
+                <div class="principle-grid">
+                    <article class="principle-card">
+                        <b>Protect deep-work blocks</b>
+                        <p>Set aside uninterrupted time for demanding tasks. Avoid filling every available minute with low-value activity.</p>
+                    </article>
+
+                    <article class="principle-card">
+                        <b>Measure outputs</b>
+                        <p>Track problems solved, features completed, concepts explained and projects shipped—not only time spent.</p>
+                    </article>
+
+                    <article class="principle-card">
+                        <b>Review and adapt</b>
+                        <p>Use weekly reflection to adjust workload, revisit weak concepts and choose the next highest-impact action.</p>
+                    </article>
+                </div>
+
+                <div class="guidance">
+                    <div>
+                        <h3>Connect your schedule to a real career outcome.</h3>
+                        <p>
+                            If you have not selected a target role yet, compare career paths first.
+                            Then use the skill gap analyzer to identify the most valuable capabilities
+                            to include in your weekly learning plan.
+                        </p>
+                    </div>
+
+                    <a class="button button--outline" href="career-comparison.html">Compare career paths ↗</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             FAQ
+             ===================================================== -->
+
+        <section class="section section--compact">
+            <div class="container">
+                <div class="eyebrow">09 / Frequently asked questions</div>
+                <h2 class="section-title">A few practical planning questions.</h2>
+                <p class="section-copy">
+                    Use these principles to keep your learning plan realistic,
+                    measurable and connected to your professional direction.
+                </p>
+
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>How many hours should I study every week?</summary>
+                        <div class="faq-answer">
+                            Choose a workload that fits your existing responsibilities.
+                            Consistency and deliberate practice are more useful than an
+                            ambitious schedule that cannot be maintained.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Should I study multiple subjects at the same time?</summary>
+                        <div class="faq-answer">
+                            You can maintain supporting subjects, but keep one or two
+                            primary priorities. Give difficult topics enough uninterrupted
+                            attention before adding more learning goals.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>How do I know whether I have learned a topic?</summary>
+                        <div class="faq-answer">
+                            Test yourself without notes, solve a new problem, explain the
+                            idea clearly and use it in a practical implementation. Recognition
+                            alone is not the same as independent capability.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>What should I do if I miss a planned session?</summary>
+                        <div class="faq-answer">
+                            Reschedule the most important task instead of trying to
+                            compensate by overloading the next day. Review why the plan
+                            failed and make the next version more realistic.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Does this page save my learning progress?</summary>
+                        <div class="faq-answer">
+                            No. This is a standalone HTML and CSS interface. Checkboxes
+                            and form controls work in the browser, but persistent accounts,
+                            saved schedules, reminders and automatic progress analytics
+                            require JavaScript and a backend or storage layer.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             FINAL CTA
+             ===================================================== -->
+
+        <section class="container section--compact">
+            <div class="cta">
+                <div>
+                    <h2>Plan the work. Build the capability.</h2>
+                    <p>Turn your career direction into focused practice, meaningful projects and visible progress.</p>
+                </div>
+
+                <a class="button" href="roadmap.html">Continue to career roadmap ↗</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a class="footer-brand" href="index.html">
+                        <span class="footer-brand-mark">P</span>
+                        PathPilot
+                    </a>
+
+                    <p class="footer-description">
+                        A structured career planning experience designed to connect
+                        self-discovery, capability building and practical professional growth.
+                    </p>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <a href="index.html">Overview</a>
+                    <a href="careers.html">Career library</a>
+                    <a href="career-comparison.html">Career comparison</a>
+                    <a href="assessment.html">Assessment</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Build</h3>
+                    <a href="skill-gap.html">Skill gap analyzer</a>
+                    <a href="learning-planner.html">Learning planner</a>
+                    <a href="project-builder.html">Project builder</a>
+                    <a href="roadmap.html">Career roadmap</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Account</h3>
+                    <a href="login.html">Sign in</a>
+                    <a href="register.html">Create account</a>
+                    <a href="resources.html">Learning resources</a>
+                    <a href="#main-content">Back to top ↑</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 PathPilot. Personal Career Roadmap Builder.</span>
+
+                <div class="footer-bottom-links">
+                    <a href="#main-content">Back to top</a>
+                    <a href="resources.html">Resources</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="js/api.js"></script>
+    <script src="js/learning-planner.js"></script>
+
+<script id="learning-planner-auth">
+document.addEventListener("DOMContentLoaded", async function () {
+    const loginLink = document.getElementById("nav-login");
+    const welcomeText = document.getElementById("nav-welcome");
+    const logoutLink = document.getElementById("nav-logout");
+
+    if (!loginLink || !welcomeText || !logoutLink || !window.PathPilotAPI) {
+        return;
+    }
+
+    function showLoggedOut() {
+        loginLink.style.display = "inline-block";
+        welcomeText.style.display = "none";
+        logoutLink.style.display = "none";
+    }
+
+    function showLoggedIn(user) {
+        const firstName = user.first_name ||
+                          user.firstName ||
+                          user.name ||
+                          "User";
+
+        loginLink.style.display = "none";
+        welcomeText.textContent = "Welcome, " + firstName;
+        welcomeText.style.display = "inline-block";
+        logoutLink.style.display = "inline-block";
+    }
+
+    if (!PathPilotAPI.isSignedIn()) {
+        showLoggedOut();
+        return;
+    }
+
+    try {
+        const response = await PathPilotAPI.me();
+        showLoggedIn(response.user || response);
+    } catch (error) {
+        showLoggedOut();
+    }
+
+    logoutLink.addEventListener("click", function (event) {
+        event.preventDefault();
+        PathPilotAPI.logout();
+    });
+});
+</script>
+</body>
+</html>

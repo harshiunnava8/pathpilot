@@ -1,0 +1,2775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PathPilot helps you discover career paths, assess skills, compare opportunities and build a structured personal career roadmap.">
+    <meta name="theme-color" content="#6657e8">
+    <title>PathPilot | Personal Career Roadmap Builder</title>
+    <style>
+:root {
+    --ink: orange;
+    --ink-soft: green;
+    --muted: #74748d;
+    --muted-light: #a4a2bb;
+    --purple:var(yellow)#;
+    --purple-dark: #5142cf;
+    --purple-light: #9185ff;
+    --lavender: #eeebff;
+    --teal: #2bcdb8;
+    --teal-dark: #159f91;
+    --blue: #6ca9ff;
+    --pink: #f29bc4;
+    --orange: #ffb56b;
+    --green: #48c9a5;
+    --red: #e97b91;
+    --paper: #ffffff;
+    --soft: #f8f7ff;
+    --soft-2: #f2f0ff;
+    --line: blue;
+    --line-strong: #dcd8ef;
+    --shadow-sm: 0 8px 24px rgba(36, 28, 91, .06);
+    --shadow-md: 0 18px 48px rgba(36, 28, 91, .10);
+    --shadow-lg: 0 28px 80px rgba(36, 28, 91, .14);
+    --radius-sm: 10px;
+    --radius-md: 18px;
+    --radius-lg: 26px;
+    --radius-xl: 34px;
+    --container: 1220px;
+    --ease: cubic-bezier(.2, .75, .25, 1);
+    --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+    background: var(--paper);
+    color-scheme: light;
+}
+
+body {
+    font-family: var(--font);
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.65;
+    overflow-x: hidden;
+    font-size: 15px;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+body::selection {
+    background: var(--blue));
+    color: white;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button, a, label {
+    -webkit-tap-highlight-color: goldenrod;
+}
+
+button {
+    cursor: pointer;
+}
+
+img, svg {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    width: min(var(--container), 91%);
+    margin-inline: auto;
+}
+
+.section {
+    position: relative;
+    padding: 104px 0;
+}
+
+.section--soft {
+    background: var(--soft);
+}
+
+.section--lavender {
+    background: linear-gradient(135deg, #f8f7ff, #f0edff);
+}
+
+.section--dark {
+    background: #17172e;
+    color: lightskyblue;
+}
+
+.section-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--purple);
+}
+
+.section-kicker::before {
+    content: '';
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--teal);
+}
+
+.section-heading {
+    max-width: 760px;
+    margin: 0 auto 48px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin: 15px 0 14px;
+    font-weight: 850;
+}
+
+.section-heading p {
+    max-width: 650px;
+    margin-inline: auto;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.gradient-text {
+    background: linear-gradient(100deg, var(--purple), #a18cff 48%, var(--teal));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: black;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 14px;
+    border: 1px solid rgba(102, 87, 232, .13);
+    border-radius: 999px;
+    background: rgba(255,255,255,.76);
+    color: var(--purple-light);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.eyebrow-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 0 5px rgba(43,205,184,.13);
+}
+
+@keyframes floatY {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes floatX {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(10px); }
+}
+
+@keyframes rotateSlow {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(102,87,232,.12); }
+    50% { box-shadow: 0 0 0 14px rgba(102,87,232,0); }
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+@keyframes progressFill {
+    from { width: 0; }
+    to { width: var(--progress, 72%); }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes revealLine {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+@keyframes orbitDot {
+    from { transform: rotate(0deg) translateX(125px) rotate(0deg); }
+    to { transform: rotate(360deg) translateX(125px) rotate(-360deg); }
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes bounceSoft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes scan {
+    0% { transform: translateY(-120%); }
+    100% { transform: translateY(420%); }
+}
+
+.animate-float {
+    animation: floatY 6s ease-in-out infinite;
+}
+
+.animate-float-delay {
+    animation: floatY 7s ease-in-out 1s infinite;
+}
+
+.reveal {
+    animation: fadeUp .8s var(--ease) both;
+}
+
+.reveal-delay-1 {
+    animation-delay: .12s;
+}
+
+.reveal-delay-2 {
+    animation-delay: .24s;
+}
+
+.reveal-delay-3 {
+    animation-delay: .36s;
+}
+
+.announcement {
+    background: #17172e;
+    color: #d9d7f2;
+    font-size: 11px;
+    padding: 8px 0;
+    text-align: center;
+}
+
+.announcement strong {
+    color: #a99cff;
+}
+
+.announcement a {
+    color: white;
+    font-weight: 800;
+    margin-left: 7px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,.88);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(233,231,244,.85);
+}
+
+.navbar {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -1.3px;
+    white-space: nowrap;
+}
+
+.brand-mark {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    color: white;
+    background: linear-gradient(135deg, var(--purple), #9b8cff);
+    box-shadow: 0 8px 20px rgba(102,87,232,.24);
+}
+
+.brand-name span {
+    color: var(--purple);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+    list-style: none;
+}
+
+.nav-links a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    transition: color .25s ease;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 5px;
+    height: 2px;
+    border-radius: 3px;
+    background: var(--purple);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s ease;
+}
+
+.nav-links a:hover {
+    color: var(--purple);
+}
+
+.nav-links a:hover::after {
+    transform: scaleX(1);
+}
+
+.nav-links a.active {
+    color: var(--purple);
+}
+
+.nav-links a.active::after {
+    transform: scaleX(1);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-login {
+    font-size: 11px;
+    font-weight: 850;
+    color: var(--ink);
+    padding: 10px 12px;
+    transition: color .2s ease;
+}
+
+.nav-login:hover {
+    color: var(--purple);
+}
+
+.nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border-radius: 11px;
+    background: var(--purple);
+    color: white;
+    font-size: 11px;
+    font-weight: 850;
+    box-shadow: 0 10px 24px rgba(102,87,232,.22);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.nav-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(102,87,232,.3);
+}
+
+.menu-toggle {
+    display: none;
+}
+
+.menu-button {
+    display: none;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 21px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 850;
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn-primary {
+    background: linear-gradient(120deg, var(--purple), #8273f4);
+    color: white;
+    box-shadow: 0 12px 28px rgba(102,87,232,.24);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 18px 36px rgba(102,87,232,.32);
+}
+
+.btn-outline {
+    background: rgba(255,255,255,.8);
+    border-color: var(--line-strong);
+    color: var(--ink);
+}
+
+.btn-outline:hover {
+    border-color: var(--purple);
+    color: var(--purple);
+}
+
+.btn-white {
+    background: white;
+    color: var(--ink);
+    box-shadow: 0 12px 30px rgba(0,0,0,.12);
+}
+
+.btn-small {
+    min-height: 40px;
+    padding-inline: 15px;
+    font-size: 11px;
+}
+
+.btn-arrow {
+    font-size: 17px;
+    line-height: 1;
+    transition: transform .25s ease;
+}
+
+.btn:hover .btn-arrow {
+    transform: translateX(4px);
+}
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 100px 0 88px;
+    background: radial-gradient(circle at 86% 12%, rgba(145,133,255,.22), transparent 26%), radial-gradient(circle at 8% 80%, rgba(43,205,184,.12), transparent 25%), linear-gradient(135deg,#fcfbff,#f2f0ff);
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    width: 620px;
+    height: 620px;
+    right: -280px;
+    top: -340px;
+    border: 1px solid rgba(102,87,232,.13);
+    border-radius: 50%;
+    animation: rotateSlow 35s linear infinite;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    width: 470px;
+    height: 470px;
+    right: -205px;
+    top: -260px;
+    border: 1px dashed rgba(102,87,232,.18);
+    border-radius: 50%;
+    animation: rotateSlow 28s linear infinite reverse;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.08fr .92fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.hero-copy {
+    max-width: 660px;
+}
+
+.hero h1 {
+    max-width: 760px;
+    font-size: clamp(43px, 5.4vw, 70px);
+    line-height: 1.035;
+    letter-spacing: -3.6px;
+    font-weight: 900;
+    margin: 24px 0 22px;
+}
+
+.hero-description {
+    max-width: 610px;
+    font-size: 15px;
+    line-height: 1.95;
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    flex-wrap: wrap;
+}
+
+.hero-proof {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 31px;
+}
+
+.avatar-stack {
+    display: flex;
+    align-items: center;
+}
+
+.avatar {
+    width: 29px;
+    height: 29px;
+    display: grid;
+    place-items: center;
+    margin-left: -7px;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: #e8e4ff;
+    color: var(--purple);
+    font-size: 9px;
+    font-weight: 900;
+}
+
+.avatar:first-child {
+    margin-left: 0;
+}
+
+.proof-copy {
+    font-size: 10px;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+.proof-copy strong {
+    display: block;
+    color: var(--ink);
+    font-size: 11px;
+}
+
+.hero-visual {
+    position: relative;
+    min-height: 480px;
+    display: grid;
+    place-items: center;
+}
+
+.hero-orbit {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border: 1px solid rgba(102,87,232,.13);
+    border-radius: 50%;
+    animation: rotateSlow 34s linear infinite;
+}
+
+.hero-orbit::before {
+    content: '';
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    top: 55px;
+    left: 52px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 0 8px rgba(43,205,184,.12);
+}
+
+.hero-orbit::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    right: 22px;
+    bottom: 115px;
+    border-radius: 50%;
+    background: var(--purple-light);
+}
+
+.dashboard-card {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 430px);
+    padding: 25px;
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 26px;
+    background: rgba(255,255,255,.84);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: var(--shadow-lg);
+    animation: floatY 7s ease-in-out infinite;
+}
+
+.dashboard-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 21px;
+}
+
+.dashboard-title {
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.status-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 9px;
+    border-radius: 99px;
+    background: #e8fbf5;
+    color: #168c77;
+    font-size: 9px;
+    font-weight: 900;
+}
+
+.status-live::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    animation: pulseGlow 2s infinite;
+}
+
+.profile-strip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 15px;
+    background: linear-gradient(110deg,#f5f3ff,#f0fbfa);
+}
+
+.profile-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: white;
+    font-size: 20px;
+}
+
+.profile-strip strong {
+    display: block;
+    font-size: 12px;
+}
+
+.profile-strip small {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 19px 0 8px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.progress-meta span:last-child {
+    color: var(--purple);
+}
+
+.progress-track {
+    height: 8px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: #eceaf7;
+}
+
+.progress-track span {
+    display: block;
+    width: var(--progress,72%);
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg,var(--purple),#a89cff,var(--teal));
+    background-size: 200% 100%;
+    animation: gradientShift 4s ease infinite;
+}
+
+.milestone-list {
+    margin-top: 17px;
+}
+
+.milestone {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.milestone:last-child {
+    border-bottom: 0;
+}
+
+.milestone-symbol {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: var(--lavender);
+    color: var(--purple);
+    font-size: 14px;
+}
+
+.milestone strong {
+    display: block;
+    font-size: 10px;
+}
+
+.milestone small {
+    display: block;
+    font-size: 9px;
+    color: var(--muted);
+}
+
+.floating-chip {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 14px;
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 13px;
+    background: rgba(255,255,255,.9);
+    box-shadow: var(--shadow-md);
+    font-size: 10px;
+    font-weight: 850;
+    animation: floatY 5s ease-in-out infinite;
+}
+
+.floating-chip--top {
+    top: 38px;
+    right: -5px;
+}
+
+.floating-chip--bottom {
+    bottom: 38px;
+    left: -18px;
+    animation-delay: 1.2s;
+}
+
+.floating-chip span {
+    font-size: 17px;
+}
+
+.trust-strip {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+    background: white;
+}
+
+.trust-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.trust-label {
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: var(--muted-light);
+    text-transform: uppercase;
+}
+
+.trust-items {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(18px,4vw,55px);
+    flex-wrap: wrap;
+}
+
+.trust-item {
+    font-size: 11px;
+    font-weight: 850;
+    color: #8b89a2;
+}
+
+.trust-item span {
+    color: var(--purple);
+    margin-right: 5px;
+}
+
+.toolkit-section {
+    padding: 104px 0;
+}
+
+.toolkit-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 17px;
+}
+
+.tool-card {
+    position: relative;
+    min-height: 245px;
+    overflow: hidden;
+    padding: 23px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: white;
+    transition: transform .3s var(--ease), box-shadow .3s ease, border-color .3s ease;
+}
+
+.tool-card::after {
+    content: '';
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    right: -68px;
+    bottom: -75px;
+    border-radius: 50%;
+    background: rgba(102,87,232,.06);
+    transition: transform .4s ease;
+}
+
+.tool-card:hover {
+    transform: translateY(-8px);
+    border-color: #d8d2ff;
+    box-shadow: var(--shadow-md);
+}
+
+.tool-card:hover::after {
+    transform: scale(1.7);
+}
+
+.tool-icon {
+    width: 47px;
+    height: 47px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: var(--lavender);
+    color: var(--purple);
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.tool-card:nth-child(2) .tool-icon {
+    background: #e7faf6;
+    color: #159f91;
+}
+
+.tool-card:nth-child(3) .tool-icon {
+    background: #fff2e6;
+    color: #d58a40;
+}
+
+.tool-card:nth-child(4) .tool-icon {
+    background: #ffedf4;
+    color: #d56c9d;
+}
+
+.tool-card h3 {
+    font-size: 15px;
+    line-height: 1.3;
+    margin-bottom: 9px;
+}
+
+.tool-card p {
+    font-size: 11px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.tool-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 17px;
+    font-size: 10px;
+    font-weight: 900;
+    color: var(--purple);
+}
+
+.tool-link span {
+    transition: transform .2s ease;
+}
+
+.tool-card:hover .tool-link span {
+    transform: translateX(5px);
+}
+
+.tool-number {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 9px;
+    font-weight: 900;
+    color: #c2bfd8;
+}
+
+.split-layout {
+    display: grid;
+    grid-template-columns: .95fr 1.05fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.split-copy h2 {
+    font-size: clamp(30px,3.8vw,46px);
+    line-height: 1.13;
+    letter-spacing: -1.8px;
+    margin: 15px 0;
+}
+
+.split-copy p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.check-list {
+    display: grid;
+    gap: 14px;
+    margin-top: 25px;
+    list-style: none;
+}
+
+.check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.check-mark {
+    width: 21px;
+    height: 21px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 7px;
+    background: #e6faf5;
+    color: #159f91;
+    font-size: 11px;
+}
+
+.insight-panel {
+    position: relative;
+    overflow: hidden;
+    padding: 28px;
+    border: 1px solid #e8e4ff;
+    border-radius: 25px;
+    background: linear-gradient(145deg,#fbfaff,#f2f0ff);
+    box-shadow: var(--shadow-md);
+}
+
+.insight-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg,transparent 30%,rgba(255,255,255,.65) 48%,transparent 65%);
+    background-size: 220% 100%;
+    animation: shimmer 7s linear infinite;
+    pointer-events: none;
+}
+
+.panel-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.panel-top strong {
+    font-size: 13px;
+}
+
+.panel-top small {
+    font-size: 9px;
+    color: var(--muted);
+}
+
+.insight-score {
+    display: grid;
+    grid-template-columns: 115px 1fr;
+    align-items: center;
+    gap: 22px;
+    padding: 18px;
+    border-radius: 17px;
+    background: rgba(255,255,255,.78);
+}
+
+.score-ring {
+    width: 105px;
+    height: 105px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: conic-gradient(var(--purple) 0 76%, #e8e5f7 76% 100%);
+    position: relative;
+}
+
+.score-ring::before {
+    content: '';
+    position: absolute;
+    inset: 9px;
+    border-radius: 50%;
+    background: white;
+}
+
+.score-ring strong {
+    position: relative;
+    z-index: 1;
+    font-size: 24px;
+    letter-spacing: -1px;
+}
+
+.score-copy strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.score-copy p {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.insight-bars {
+    display: grid;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.insight-bar-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.insight-bar-head span:last-child {
+    color: var(--purple);
+}
+
+.insight-bar-track {
+    height: 7px;
+    border-radius: 99px;
+    background: #e8e5f5;
+    overflow: hidden;
+}
+
+.insight-bar-track span {
+    display: block;
+    height: 100%;
+    width: var(--bar,65%);
+    border-radius: inherit;
+    background: linear-gradient(90deg,var(--purple),#a99dff);
+}
+
+.domain-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+}
+
+.domain-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 150px;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: white;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.domain-card:hover {
+    transform: translateY(-6px);
+    border-color: #d6d0ff;
+    box-shadow: var(--shadow-md);
+}
+
+.domain-emoji {
+    font-size: 24px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.domain-card strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.domain-card small {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.domain-card::after {
+    content: '↗';
+    position: absolute;
+    top: 19px;
+    right: 20px;
+    color: #c1bddc;
+    font-size: 14px;
+    transition: transform .2s ease, color .2s ease;
+}
+
+.domain-card:hover::after {
+    transform: translate(3px,-3px);
+    color: var(--purple);
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+    counter-reset: steps;
+}
+
+.step-card {
+    position: relative;
+    padding: 25px 21px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 18px;
+    background: rgba(255,255,255,.055);
+}
+
+.step-card::before {
+    counter-increment: steps;
+    content: '0' counter(steps);
+    display: block;
+    margin-bottom: 24px;
+    font-size: 11px;
+    font-weight: 900;
+    color: #a99cff;
+}
+
+.step-card h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.step-card p {
+    font-size: 11px;
+    line-height: 1.8;
+    color: #b9b7d0;
+}
+
+.step-line {
+    position: absolute;
+    top: 34px;
+    right: -20px;
+    width: 20px;
+    height: 1px;
+    background: rgba(169,156,255,.45);
+}
+
+.step-card:last-child .step-line {
+    display: none;
+}
+
+.roadmap-preview {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.roadmap-visual {
+    position: relative;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: white;
+    box-shadow: var(--shadow-md);
+}
+
+.roadmap-visual h3 {
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.timeline {
+    position: relative;
+    display: grid;
+    gap: 0;
+    padding-left: 28px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 10px;
+    bottom: 16px;
+    width: 2px;
+    background: linear-gradient(var(--purple),var(--teal));
+}
+
+.timeline-item {
+    position: relative;
+    padding: 0 0 24px 12px;
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -25px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border: 3px solid white;
+    border-radius: 50%;
+    background: var(--purple);
+    box-shadow: 0 0 0 2px #d9d4ff;
+}
+
+.timeline-item:nth-child(2)::before {
+    background: var(--teal);
+    box-shadow: 0 0 0 2px #c9f4ec;
+}
+
+.timeline-item:nth-child(3)::before {
+    background: var(--orange);
+    box-shadow: 0 0 0 2px #ffe7cb;
+}
+
+.timeline-item strong {
+    display: block;
+    font-size: 11px;
+}
+
+.timeline-item small {
+    display: block;
+    font-size: 9px;
+    color: var(--muted);
+}
+
+.roadmap-copy h2 {
+    font-size: clamp(30px,3.8vw,45px);
+    line-height: 1.15;
+    letter-spacing: -1.7px;
+    margin: 15px 0;
+}
+
+.roadmap-copy p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.roadmap-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.roadmap-tag {
+    padding: 7px 10px;
+    border-radius: 99px;
+    background: var(--lavender);
+    color: var(--purple);
+    font-size: 9px;
+    font-weight: 850;
+}
+
+.resource-grid {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr .85fr;
+    gap: 17px;
+}
+
+.resource-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 230px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: white;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.resource-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow-md);
+}
+
+.resource-card--featured {
+    background: linear-gradient(140deg,#211d52,#5144b9);
+    color: white;
+    border-color: transparent;
+}
+
+.resource-card--featured p {
+    color: #d3d0f0;
+}
+
+.resource-label {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 99px;
+    background: var(--lavender);
+    color: var(--purple);
+    font-size: 9px;
+    font-weight: 900;
+}
+
+.resource-card--featured .resource-label {
+    background: rgba(255,255,255,.14);
+    color: #d8d2ff;
+}
+
+.resource-card h3 {
+    font-size: 17px;
+    margin: 17px 0 8px;
+}
+
+.resource-card p {
+    font-size: 11px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.resource-card a {
+    display: inline-flex;
+    margin-top: 18px;
+    font-size: 10px;
+    font-weight: 900;
+    color: var(--purple);
+}
+
+.resource-card--featured a {
+    color: white;
+}
+
+.resource-decoration {
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    right: -45px;
+    bottom: -55px;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 50%;
+}
+
+.resource-decoration::after {
+    content: '';
+    position: absolute;
+    inset: 17px;
+    border: 1px dashed rgba(255,255,255,.18);
+    border-radius: 50%;
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 17px;
+}
+
+.quote-card {
+    padding: 25px;
+    border: 1px solid var(--line);
+    border-radius: 19px;
+    background: white;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.quote-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-sm);
+}
+
+.quote-stars {
+    color: #efa94d;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.quote-card blockquote {
+    font-size: 12px;
+    line-height: 1.85;
+    color: #5f5e79;
+    margin: 15px 0 20px;
+}
+
+.quote-person {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quote-avatar {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--lavender);
+    color: var(--purple);
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.quote-person strong {
+    display: block;
+    font-size: 10px;
+}
+
+.quote-person small {
+    display: block;
+    font-size: 9px;
+    color: var(--muted);
+}
+
+.faq-layout {
+    display: grid;
+    grid-template-columns: .75fr 1.25fr;
+    gap: 65px;
+}
+
+.faq-intro h2 {
+    font-size: clamp(29px,3.5vw,42px);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    margin: 15px 0;
+}
+
+.faq-intro p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.faq-list {
+    display: grid;
+    gap: 11px;
+}
+
+.faq-list details {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: white;
+    overflow: hidden;
+}
+
+.faq-list summary {
+    position: relative;
+    padding: 17px 48px 17px 18px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 12px;
+    font-weight: 850;
+}
+
+.faq-list summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-list summary::after {
+    content: '+';
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 23px;
+    height: 23px;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    background: var(--lavender);
+    color: var(--purple);
+    font-size: 17px;
+    transition: transform .2s ease;
+}
+
+.faq-list details[open] summary::after {
+    content: '−';
+    transform: translateY(-50%) rotate(180deg);
+}
+
+.faq-answer {
+    padding: 0 18px 18px;
+    font-size: 11px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.final-cta {
+    position: relative;
+    overflow: hidden;
+    padding: 75px 0;
+    background: linear-gradient(120deg,#5142cf,#7769ee 55%,#5b54ca);
+    color: white;
+}
+
+.final-cta::before {
+    content: '';
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    right: -100px;
+    top: -230px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 50%;
+}
+
+.final-cta::after {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    right: -160px;
+    top: -300px;
+    border: 1px dashed rgba(255,255,255,.2);
+    border-radius: 50%;
+}
+
+.final-cta-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.final-cta h2 {
+    max-width: 680px;
+    font-size: clamp(28px,4vw,44px);
+    line-height: 1.12;
+    letter-spacing: -1.6px;
+}
+
+.final-cta p {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #e0ddff;
+}
+
+.footer {
+    background: #141428;
+    color: white;
+    padding: 65px 0 22px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 35px;
+    padding-bottom: 38px;
+}
+
+.footer-brand p {
+    max-width: 300px;
+    font-size: 11px;
+    line-height: 1.9;
+    color: #aaa8c5;
+    margin-top: 15px;
+}
+
+.footer h3 {
+    font-size: 11px;
+    margin-bottom: 16px;
+    letter-spacing: .5px;
+}
+
+.footer-links {
+    display: grid;
+    gap: 10px;
+}
+
+.footer-links a {
+    font-size: 10px;
+    color: #aaa8c5;
+    transition: color .2s ease, transform .2s ease;
+}
+
+.footer-links a:hover {
+    color: white;
+    transform: translateX(3px);
+}
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #34334c;
+}
+
+.footer-bottom p {
+    font-size: 9px;
+    color: #8987a4;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 8px;
+}
+
+.footer-socials a {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #3a3955;
+    border-radius: 9px;
+    color: #c4c1df;
+    font-size: 10px;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.footer-socials a:hover {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: white;
+}
+
+.filter-controls {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0 auto 25px;
+}
+
+.filter-controls input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.filter-controls label {
+    padding: 9px 14px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: white;
+    font-size: 10px;
+    font-weight: 850;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.filter-controls label:hover {
+    border-color: var(--purple);
+    color: var(--purple);
+}
+
+#filter-all:checked ~ .filter-controls label[for='filter-all'] {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: white;
+}
+
+#filter-tech:checked ~ .filter-controls label[for='filter-tech'] {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: white;
+}
+
+#filter-creative:checked ~ .filter-controls label[for='filter-creative'] {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: white;
+}
+
+#filter-business:checked ~ .filter-controls label[for='filter-business'] {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: white;
+}
+
+.filter-item {
+    transition: opacity .25s ease, transform .25s ease;
+}
+
+#filter-tech:checked ~ .domain-grid .filter-item:not(.tech) {
+    display: none;
+}
+
+#filter-creative:checked ~ .domain-grid .filter-item:not(.creative) {
+    display: none;
+}
+
+#filter-business:checked ~ .domain-grid .filter-item:not(.business) {
+    display: none;
+}
+
+.modal-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-trigger {
+    display: inline-flex;
+    cursor: pointer;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(17,17,46,.72);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease, visibility .25s ease;
+}
+
+.modal-box {
+    width: min(520px,100%);
+    padding: 30px;
+    border-radius: 22px;
+    background: white;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(20px) scale(.98);
+    transition: transform .25s ease;
+}
+
+.modal-toggle:checked ~ .modal-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-toggle:checked ~ .modal-overlay .modal-box {
+    transform: translateY(0) scale(1);
+}
+
+.modal-close {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--soft);
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.modal-box h3 {
+    font-size: 22px;
+    margin: 15px 0 8px;
+}
+
+.modal-box p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.demo-form {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.demo-form input, .demo-form select {
+    width: 100%;
+    min-height: 45px;
+    padding: 0 13px;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    background: white;
+    color: var(--ink);
+    outline: none;
+}
+
+.demo-form input:focus, .demo-form select:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(102,87,232,.1);
+}
+
+:focus-visible {
+    outline: 3px solid rgba(102,87,232,.45);
+    outline-offset: 3px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 1120px) {
+    .nav-links { gap: 10px; }
+    .nav-links a { font-size: 10px; }
+    .hero-grid { gap: 35px; }
+    .toolkit-grid { grid-template-columns: repeat(2,1fr); }
+}
+
+@media (max-width: 900px) {
+    .navbar { flex-wrap: wrap; padding: 13px 0; }
+    .nav-links { order: 4; width: 100%; justify-content: center; flex-wrap: wrap; }
+    .nav-actions { margin-left: auto; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-copy { max-width: 760px; }
+    .hero-visual { min-height: 440px; }
+    .split-layout, .roadmap-preview { grid-template-columns: 1fr; gap: 40px; }
+    .domain-grid { grid-template-columns: repeat(2,1fr); }
+    .steps-grid { grid-template-columns: repeat(2,1fr); }
+    .step-line { display: none; }
+    .resource-grid { grid-template-columns: repeat(2,1fr); }
+    .resource-card--featured { grid-column: 1/-1; }
+    .faq-layout { grid-template-columns: 1fr; gap: 35px; }
+    .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; }
+}
+
+@media (max-width: 640px) {
+    .container { width: 92%; }
+    .announcement { font-size: 9px; }
+    .navbar { min-height: 68px; }
+    .brand { font-size: 21px; }
+    .nav-links { gap: 5px 13px; }
+    .nav-links a { min-height: 30px; font-size: 10px; }
+    .nav-actions { gap: 5px; }
+    .nav-login { font-size: 10px; padding: 8px; }
+    .nav-cta { padding: 10px 12px; font-size: 10px; }
+    .hero { padding: 70px 0 58px; }
+    .hero h1 { font-size: clamp(39px,11vw,55px); letter-spacing: -2.4px; }
+    .hero-description { font-size: 13px; }
+    .hero-actions { justify-content: flex-start; }
+    .hero-visual { min-height: 390px; }
+    .hero-orbit { width: 330px; height: 330px; }
+    .dashboard-card { padding: 20px; }
+    .floating-chip--top { right: -2px; top: 10px; }
+    .floating-chip--bottom { left: -3px; bottom: 10px; }
+    .trust-inner { align-items: flex-start; flex-direction: column; }
+    .trust-items { justify-content: flex-start; gap: 14px 25px; }
+    .section { padding: 75px 0; }
+    .section-heading { margin-bottom: 32px; }
+    .section-heading h2 { letter-spacing: -1.2px; }
+    .toolkit-grid { grid-template-columns: 1fr; }
+    .tool-card { min-height: 0; }
+    .domain-grid { grid-template-columns: 1fr 1fr; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .resource-grid { grid-template-columns: 1fr; }
+    .resource-card--featured { grid-column: auto; }
+    .testimonial-grid { grid-template-columns: 1fr; }
+    .insight-score { grid-template-columns: 90px 1fr; gap: 14px; }
+    .score-ring { width: 85px; height: 85px; }
+    .score-ring strong { font-size: 20px; }
+    .final-cta-inner { align-items: flex-start; flex-direction: column; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+    .footer-brand { grid-column: 1/-1; }
+    .footer-bottom { align-items: flex-start; flex-direction: column; }
+}
+
+@media (max-width: 390px) {
+    .domain-grid { grid-template-columns: 1fr; }
+    .hero-actions .btn { width: 100%; }
+    .nav-cta { font-size: 9px; }
+    .floating-chip { font-size: 9px; padding: 8px 10px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-brand { grid-column: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+    </style>
+</head>
+<body>
+
+    <div class="announcement">
+        <strong>PATHPILOT 2.0</strong> — Your career journey, organised in one place.
+        <a href="career-comparison.html">Explore the new career tools ↗</a>
+    </div>
+
+<header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+
+        <a class="brand" href="index.html" aria-label="PathPilot home">
+            <span class="brand-mark">✦</span>
+            <span class="brand-name">Path<span>Pilot</span></span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a class="active" href="index.html">Home</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="assessment.html">Assessment</a></li>
+            <li><a href="roadmap.html">Roadmap</a></li>
+            <li><a href="resources.html">Resources</a></li>
+            <li><a href="career-comparison.html">Compare</a></li>
+            <li><a href="skill-gap.html">Skill Gap</a></li>
+            <li><a href="learning-planner.html">Planner</a></li>
+            <li><a href="project-builder.html">Projects</a></li>
+        </ul>
+
+        <div class="nav-actions" id="nav-actions">
+
+            <a class="nav-login" id="nav-login" href="login.html">
+                Log in
+            </a>
+
+            <a class="nav-cta" id="nav-register" href="register.html">
+                Get started <span>↗</span>
+            </a>
+
+            <span id="nav-welcome" style="display:none;"></span>
+
+            <a class="nav-login" id="nav-logout" href="#"
+               style="display:none;">
+                Log out
+            </a>
+
+        </div>
+
+    </nav>
+</header>
+
+
+    <main>
+
+        <!-- HERO: CORE VALUE PROPOSITION -->
+
+        <section class="hero">
+            <div class="container hero-grid">
+
+                <div class="hero-copy reveal">
+                    <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR FUTURE STARTS HERE</span>
+
+                    <h1>
+                        Your ambition deserves
+                        <span class="gradient-text">a better direction.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        PathPilot is your personal career roadmap builder. Discover career possibilities,
+                        understand the capabilities behind each role, plan your learning journey and turn
+                        your goals into meaningful projects.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="assessment.html">
+                            Discover your direction <span class="btn-arrow">→</span>
+                        </a>
+                        <a class="btn btn-outline" href="careers.html">
+                            Explore career paths
+                        </a>
+                    </div>
+
+                    <div class="hero-proof">
+                        <div class="avatar-stack" aria-hidden="true">
+                            <span class="avatar">CP</span>
+                            <span class="avatar">AI</span>
+                            <span class="avatar">UX</span>
+                            <span class="avatar">DS</span>
+                        </div>
+                        <p class="proof-copy">
+                            <strong>Built around your next step</strong>
+                            Discover · Plan · Practise · Progress
+                        </p>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-orbit"></div>
+
+                    <div class="floating-chip floating-chip--top">
+                        <span>✦</span> Career clarity
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="dashboard-head">
+                            <span class="dashboard-title">My Career Dashboard</span>
+                            <span class="status-live">PLANNING MODE</span>
+                        </div>
+
+                        <div class="profile-strip">
+                            <div class="profile-icon">🎯</div>
+                            <div>
+                                <strong>Future Software Engineer</strong>
+                                <small>Sample career direction</small>
+                            </div>
+                        </div>
+
+                        <div class="progress-meta">
+                            <span>Roadmap overview</span>
+                            <span>72%</span>
+                        </div>
+
+                        <div class="progress-track">
+                            <span style="--progress:72%;"></span>
+                        </div>
+
+                        <div class="milestone-list">
+                            <div class="milestone">
+                                <span class="milestone-symbol">✓</span>
+                                <div>
+                                    <strong>Programming foundations</strong>
+                                    <small>Build a strong base</small>
+                                </div>
+                            </div>
+
+                            <div class="milestone">
+                                <span class="milestone-symbol">⌘</span>
+                                <div>
+                                    <strong>Data structures & algorithms</strong>
+                                    <small>Develop problem-solving skills</small>
+                                </div>
+                            </div>
+
+                            <div class="milestone">
+                                <span class="milestone-symbol">↗</span>
+                                <div>
+                                    <strong>Portfolio projects</strong>
+                                    <small>Demonstrate practical ability</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="floating-chip floating-chip--bottom">
+                        <span>◈</span> Skills into action
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TRUST / PLATFORM PILLARS -->
+
+        <section class="trust-strip">
+            <div class="container trust-inner">
+                <span class="trust-label">A complete career-planning workflow</span>
+                <div class="trust-items">
+                    <span class="trust-item"><span>✦</span> Discover</span>
+                    <span class="trust-item"><span>◈</span> Compare</span>
+                    <span class="trust-item"><span>◎</span> Analyse</span>
+                    <span class="trust-item"><span>⌁</span> Plan</span>
+                    <span class="trust-item"><span>↗</span> Build</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- TOOLKIT: ALL CORE PAGES -->
+
+        <section class="toolkit-section" id="toolkit">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-kicker">THE PATHPILOT TOOLKIT</span>
+                    <h2>Everything you need to <span class="gradient-text">shape your next move.</span></h2>
+                    <p>
+                        A connected set of tools that helps you move from career discovery
+                        to skill development, structured learning and practical experience.
+                    </p>
+                </div>
+
+                <div class="toolkit-grid">
+
+                    <article class="tool-card">
+                        <span class="tool-number">01</span>
+                        <div class="tool-icon">⌕</div>
+                        <h3>Career Explorer</h3>
+                        <p>Explore professional roles, industries, responsibilities and possible career directions.</p>
+                        <a class="tool-link" href="careers.html">Explore careers <span>→</span></a>
+                    </article>
+
+                    <article class="tool-card">
+                        <span class="tool-number">02</span>
+                        <div class="tool-icon">◉</div>
+                        <h3>Career Assessment</h3>
+                        <p>Reflect on your interests, strengths, preferences and the kind of work you enjoy.</p>
+                        <a class="tool-link" href="assessment.html">Start assessment <span>→</span></a>
+                    </article>
+
+                    <article class="tool-card">
+                        <span class="tool-number">03</span>
+                        <div class="tool-icon">⌁</div>
+                        <h3>Personal Roadmap</h3>
+                        <p>Organise your long-term ambition into stages, learning goals and milestones.</p>
+                        <a class="tool-link" href="roadmap.html">View roadmap <span>→</span></a>
+                    </article>
+
+                    <article class="tool-card">
+                        <span class="tool-number">04</span>
+                        <div class="tool-icon">▤</div>
+                        <h3>Learning Resources</h3>
+                        <p>Find useful courses, documentation, tutorials, books and practice platforms.</p>
+                        <a class="tool-link" href="resources.html">Browse resources <span>→</span></a>
+                    </article>
+
+                    <article class="tool-card">
+                        <span class="tool-number">05</span>
+                        <div class="tool-icon">⇄</div>
+                        <h3>Career Comparison Lab</h3>
+                        <p>Compare career directions by skills, education, work style and learning investment.</p>
+                        <a class="tool-link" href="career-comparison.html">Compare careers <span>→</span></a>
+                    </article>
+
+                    <article class="tool-card">
+                        <span class="tool-number">06</span>
+                        <div class="tool-icon">⌗</div>
+                        <h3>Skill Gap Analyzer</h3>
+                        <p>Understand the capabilities expected in a role and identify your next learning priorities.</p>
+                        <a class="tool-link" href="skill-gap.html">Analyse skills <span>→</span></a>
+                    </article>
+
+                    <article class="tool-card">
+                        <span class="tool-number">07</span>
+                        <div class="tool-icon">▦</div>
+                        <h3>Personal Learning Planner</h3>
+                        <p>Structure weekly focus sessions, practice blocks, milestones and review routines.</p>
+                        <a class="tool-link" href="learning-planner.html">Plan your week <span>→</span></a>
+                    </article>
+
+                    <article class="tool-card">
+                        <span class="tool-number">08</span>
+                        <div class="tool-icon">◇</div>
+                        <h3>Project & Experience Builder</h3>
+                        <p>Turn your knowledge into portfolio projects that demonstrate practical capability.</p>
+                        <a class="tool-link" href="project-builder.html">Build experience <span>→</span></a>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PERSONALISATION / VALUE PROPOSITION -->
+
+        <section class="section section--soft">
+            <div class="container split-layout">
+
+                <div class="split-copy">
+                    <span class="section-kicker">A MORE INTENTIONAL APPROACH</span>
+                    <h2>Stop collecting random goals. <span class="gradient-text">Start building a direction.</span></h2>
+                    <p>
+                        Career planning becomes easier when you can see the connection between
+                        a target role, its required capabilities and the work needed to develop them.
+                        PathPilot brings those planning steps into one organised experience.
+                    </p>
+
+                    <ul class="check-list">
+                        <li><span class="check-mark">✓</span><span>Explore career paths before choosing a direction.</span></li>
+                        <li><span class="check-mark">✓</span><span>Understand the skills and knowledge behind target roles.</span></li>
+                        <li><span class="check-mark">✓</span><span>Turn broad goals into smaller learning milestones.</span></li>
+                        <li><span class="check-mark">✓</span><span>Build projects that provide evidence of your skills.</span></li>
+                    </ul>
+
+                    <div style="margin-top:28px;">
+                        <a class="btn btn-primary" href="career-comparison.html">Explore career intelligence <span class="btn-arrow">→</span></a>
+                    </div>
+                </div>
+
+                <div class="insight-panel">
+                    <div class="panel-top">
+                        <strong>Capability overview</strong>
+                        <small>Illustrative dashboard</small>
+                    </div>
+
+                    <div class="insight-score">
+                        <div class="score-ring"><strong>76%</strong></div>
+                        <div class="score-copy">
+                            <strong>Career readiness snapshot</strong>
+                            <p>A visual example of how capabilities can be organised and reviewed.</p>
+                        </div>
+                    </div>
+
+                    <div class="insight-bars">
+                        <div>
+                            <div class="insight-bar-head"><span>Technical foundations</span><span>82%</span></div>
+                            <div class="insight-bar-track"><span style="--bar:82%;"></span></div>
+                        </div>
+                        <div>
+                            <div class="insight-bar-head"><span>Problem solving</span><span>68%</span></div>
+                            <div class="insight-bar-track"><span style="--bar:68%;"></span></div>
+                        </div>
+                        <div>
+                            <div class="insight-bar-head"><span>Project experience</span><span>54%</span></div>
+                            <div class="insight-bar-track"><span style="--bar:54%;"></span></div>
+                        </div>
+                        <div>
+                            <div class="insight-bar-head"><span>Professional readiness</span><span>61%</span></div>
+                            <div class="insight-bar-track"><span style="--bar:61%;"></span></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CAREER DOMAINS WITH CSS-ONLY FILTERS -->
+
+        <section class="section" id="career-domains">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-kicker">EXPLORE POSSIBILITIES</span>
+                    <h2>Find a field that <span class="gradient-text">sparks your curiosity.</span></h2>
+                    <p>Explore broad professional domains, then compare individual roles in the career library.</p>
+                </div>
+
+                <div class="filter-controls" aria-label="Career field filters">
+                    <input type="radio" name="domain-filter" id="filter-all" checked>
+                    <input type="radio" name="domain-filter" id="filter-tech">
+                    <input type="radio" name="domain-filter" id="filter-creative">
+                    <input type="radio" name="domain-filter" id="filter-business">
+
+                    <label for="filter-all">All fields</label>
+                    <label for="filter-tech">Technology</label>
+                    <label for="filter-creative">Creative</label>
+                    <label for="filter-business">Business</label>
+                </div>
+
+                <div class="domain-grid">
+
+                    <a class="domain-card filter-item tech" href="careers.html">
+                        <span class="domain-emoji">💻</span>
+                        <strong>Technology & IT</strong>
+                        <small>Software, cloud and cybersecurity</small>
+                    </a>
+
+                    <a class="domain-card filter-item tech" href="careers.html">
+                        <span class="domain-emoji">🤖</span>
+                        <strong>Artificial Intelligence</strong>
+                        <small>Machine learning and intelligent systems</small>
+                    </a>
+
+                    <a class="domain-card filter-item business" href="careers.html">
+                        <span class="domain-emoji">📊</span>
+                        <strong>Business & Finance</strong>
+                        <small>Analytics, operations and management</small>
+                    </a>
+
+                    <a class="domain-card filter-item creative" href="careers.html">
+                        <span class="domain-emoji">🎨</span>
+                        <strong>Design & Creativity</strong>
+                        <small>Product, visual and experience design</small>
+                    </a>
+
+                    <a class="domain-card filter-item tech" href="careers.html">
+                        <span class="domain-emoji">🔬</span>
+                        <strong>Science & Research</strong>
+                        <small>Discovery, experimentation and innovation</small>
+                    </a>
+
+                    <a class="domain-card filter-item tech" href="careers.html">
+                        <span class="domain-emoji">⚙️</span>
+                        <strong>Engineering</strong>
+                        <small>Systems, hardware and infrastructure</small>
+                    </a>
+
+                    <a class="domain-card filter-item business" href="careers.html">
+                        <span class="domain-emoji">📱</span>
+                        <strong>Digital Marketing</strong>
+                        <small>Strategy, growth and communication</small>
+                    </a>
+
+                    <a class="domain-card filter-item business" href="careers.html">
+                        <span class="domain-emoji">🌐</span>
+                        <strong>Entrepreneurship</strong>
+                        <small>Startups, ventures and new ideas</small>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+
+        <section class="section section--dark">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-kicker" style="color:#a99cff;">HOW PATHPILOT WORKS</span>
+                    <h2>Four steps from <span class="gradient-text">uncertainty to action.</span></h2>
+                    <p style="color:#b9b7d0;">A simple planning framework for making your next career move more deliberate.</p>
+                </div>
+
+                <div class="steps-grid">
+
+                    <article class="step-card">
+                        <span class="step-line"></span>
+                        <h3>Discover</h3>
+                        <p>Explore your interests, strengths and the professional fields that match your curiosity.</p>
+                    </article>
+
+                    <article class="step-card">
+                        <span class="step-line"></span>
+                        <h3>Evaluate</h3>
+                        <p>Compare possible careers and understand the skills and learning effort involved.</p>
+                    </article>
+
+                    <article class="step-card">
+                        <span class="step-line"></span>
+                        <h3>Plan</h3>
+                        <p>Create a structured roadmap with milestones, weekly learning goals and priorities.</p>
+                    </article>
+
+                    <article class="step-card">
+                        <h3>Build</h3>
+                        <p>Apply your learning through projects and practical experiences that show your progress.</p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ROADMAP PREVIEW -->
+
+        <section class="section">
+            <div class="container roadmap-preview">
+
+                <div class="roadmap-visual">
+                    <div class="panel-top">
+                        <strong>Sample career roadmap</strong>
+                        <small>Illustrative pathway</small>
+                    </div>
+
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <strong>Stage 01 — Foundations</strong>
+                            <small>Programming, mathematics and core concepts</small>
+                        </div>
+
+                        <div class="timeline-item">
+                            <strong>Stage 02 — Core capabilities</strong>
+                            <small>Data structures, databases and tools</small>
+                        </div>
+
+                        <div class="timeline-item">
+                            <strong>Stage 03 — Applied projects</strong>
+                            <small>Build, test and document practical work</small>
+                        </div>
+
+                        <div class="timeline-item">
+                            <strong>Stage 04 — Career preparation</strong>
+                            <small>Portfolio, interview practice and applications</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="roadmap-copy">
+                    <span class="section-kicker">YOUR PERSONAL ROADMAP</span>
+                    <h2>Make the long journey feel <span class="gradient-text">clear and achievable.</span></h2>
+                    <p>
+                        A meaningful career goal needs more than motivation.
+                        It needs a sequence of learning priorities, practical milestones
+                        and regular reflection. Use the roadmap builder to organise
+                        your next steps into a clearer structure.
+                    </p>
+
+                    <div class="roadmap-tags">
+                        <span class="roadmap-tag">Learning stages</span>
+                        <span class="roadmap-tag">Milestones</span>
+                        <span class="roadmap-tag">Skill development</span>
+                        <span class="roadmap-tag">Project work</span>
+                    </div>
+
+                    <div style="margin-top:28px;">
+                        <a class="btn btn-primary" href="roadmap.html">Build your roadmap <span class="btn-arrow">→</span></a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- LEARNING RESOURCE HIGHLIGHTS -->
+
+        <section class="section section--soft">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-kicker">LEARN WITH PURPOSE</span>
+                    <h2>Bring your learning resources <span class="gradient-text">closer to your goals.</span></h2>
+                    <p>Explore resource categories and connect what you study with the capabilities you want to develop.</p>
+                </div>
+
+                <div class="resource-grid">
+
+                    <article class="resource-card resource-card--featured">
+                        <span class="resource-label">FEATURED WORKFLOW</span>
+                        <h3>Build a focused learning routine</h3>
+                        <p>Combine documentation, structured courses and practical exercises into a learning plan that supports your target career.</p>
+                        <a href="learning-planner.html">Open learning planner →</a>
+                        <span class="resource-decoration"></span>
+                    </article>
+
+                    <article class="resource-card">
+                        <span class="resource-label">PRACTICE</span>
+                        <h3>Strengthen core skills</h3>
+                        <p>Find structured material for programming, problem solving, technical foundations and more.</p>
+                        <a href="resources.html">Browse resources →</a>
+                    </article>
+
+                    <article class="resource-card">
+                        <span class="resource-label">APPLICATION</span>
+                        <h3>Turn knowledge into projects</h3>
+                        <p>Use practical project ideas to demonstrate the skills you have been learning.</p>
+                        <a href="project-builder.html">Explore projects →</a>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIAL-STYLE VALUE CARDS -->
+
+        <section class="section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-kicker">A BETTER WAY TO THINK ABOUT CAREERS</span>
+                    <h2>Build a career plan around <span class="gradient-text">real progress.</span></h2>
+                    <p>Three principles that keep your career planning practical and focused.</p>
+                </div>
+
+                <div class="testimonial-grid">
+
+                    <article class="quote-card">
+                        <div class="quote-stars">✦ ✦ ✦ ✦ ✦</div>
+                        <blockquote>
+                            "Clarity begins when you understand what a career actually requires,
+                            not just what its title sounds like."
+                        </blockquote>
+                        <div class="quote-person">
+                            <span class="quote-avatar">01</span>
+                            <div>
+                                <strong>Understand the role</strong>
+                                <small>Research before choosing</small>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="quote-card">
+                        <div class="quote-stars">✦ ✦ ✦ ✦ ✦</div>
+                        <blockquote>
+                            "A strong learning plan turns a distant ambition into smaller,
+                            measurable actions you can work on today."
+                        </blockquote>
+                        <div class="quote-person">
+                            <span class="quote-avatar">02</span>
+                            <div>
+                                <strong>Focus your learning</strong>
+                                <small>Progress through consistency</small>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="quote-card">
+                        <div class="quote-stars">✦ ✦ ✦ ✦ ✦</div>
+                        <blockquote>
+                            "Projects make your learning visible. Build things that explain
+                            what you know and how you think."
+                        </blockquote>
+                        <div class="quote-person">
+                            <span class="quote-avatar">03</span>
+                            <div>
+                                <strong>Demonstrate your ability</strong>
+                                <small>Learn by building</small>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+
+        <section class="section section--soft">
+            <div class="container faq-layout">
+
+                <div class="faq-intro">
+                    <span class="section-kicker">HELP CENTRE</span>
+                    <h2>Questions about your <span class="gradient-text">career journey?</span></h2>
+                    <p>
+                        Here are a few quick answers about the PathPilot concept
+                        and the tools available across the platform.
+                    </p>
+
+                    <div style="margin-top:24px;">
+                        <a class="btn btn-outline" href="resources.html">Explore learning resources</a>
+                    </div>
+                </div>
+
+                <div class="faq-list">
+
+                    <details>
+                        <summary>What is PathPilot?</summary>
+                        <div class="faq-answer">
+                            PathPilot is a personal career roadmap builder concept.
+                            It brings career exploration, assessment, career comparison,
+                            skill planning, learning resources and project planning into one website.
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary>How do I start planning my career?</summary>
+                        <div class="faq-answer">
+                            Begin by exploring career fields and reflecting on your interests.
+                            Then compare possible roles, review their skill requirements
+                            and create a learning roadmap.
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary>Can I compare different career options?</summary>
+                        <div class="faq-answer">
+                            Yes. Open the Career Comparison Lab to review example career
+                            pathways and compare their skills, learning focus and work styles.
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary>What is the Skill Gap Analyzer?</summary>
+                        <div class="faq-answer">
+                            It is a planning framework for identifying the capabilities
+                            expected in a target role and organising the next areas you
+                            want to practise.
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary>Can I build a portfolio through PathPilot?</summary>
+                        <div class="faq-answer">
+                            The Project & Experience Builder provides project ideas,
+                            skill connections and deliverable suggestions that can help
+                            you plan a portfolio.
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary>Does this HTML/CSS version save my progress?</summary>
+                        <div class="faq-answer">
+                            This version is a front-end prototype. Its navigation,
+                            CSS animations, visual states and HTML details interactions work,
+                            but persistent accounts, calculations and saved progress require
+                            JavaScript and/or backend integration.
+                        </div>
+                    </details>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- FINAL CALL TO ACTION -->
+
+        <section class="final-cta">
+            <div class="container final-cta-inner">
+                <div>
+                    <h2>Your future is not a guess. Give it a direction.</h2>
+                    <p>Start exploring, build your capabilities and make your next move count.</p>
+                </div>
+
+                <a class="btn btn-white" href="register.html">
+                    Start your journey <span class="btn-arrow">→</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-brand">
+                    <a class="brand" href="index.html">
+                        <span class="brand-mark">✦</span>
+                        <span class="brand-name" style="color:white;">Path<span>Pilot</span></span>
+                    </a>
+
+                    <p>
+                        Navigate your future with structured career discovery,
+                        skill development and practical learning experiences.
+                        Make every learning step count.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>Discover</h3>
+                    <div class="footer-links">
+                        <a href="careers.html">Career Library</a>
+                        <a href="assessment.html">Career Assessment</a>
+                        <a href="career-comparison.html">Career Comparison</a>
+                        <a href="resources.html">Learning Resources</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3>Develop</h3>
+                    <div class="footer-links">
+                        <a href="skill-gap.html">Skill Gap Analyzer</a>
+                        <a href="roadmap.html">Personal Roadmap</a>
+                        <a href="learning-planner.html">Learning Planner</a>
+                        <a href="project-builder.html">Project Builder</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3>Your Account</h3>
+                    <div class="footer-links">
+                        <a href="login.html">Log in</a>
+                        <a href="register.html">Create account</a>
+                        <a href="index.html#toolkit">Explore platform</a>
+                        <a href="index.html#career-domains">Career domains</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 PathPilot. All rights reserved.</p>
+
+                <div class="footer-socials" aria-label="Social links">
+                    <a href="index.html" aria-label="PathPilot home">P</a>
+                    <a href="resources.html" aria-label="Learning resources">R</a>
+                    <a href="careers.html" aria-label="Career library">C</a>
+                </div>
+
+                <p>Designed for a more intentional career journey.</p>
+            </div>
+
+        </div>
+    </footer>
+
+<script src="js/api.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
+
+    const loginLink = document.getElementById("nav-login");
+    const registerLink = document.getElementById("nav-register");
+    const welcomeText = document.getElementById("nav-welcome");
+    const logoutLink = document.getElementById("nav-logout");
+
+    if (!loginLink || !registerLink || !welcomeText || !logoutLink) {
+        return;
+    }
+
+    function showLoggedOut() {
+        loginLink.style.display = "inline-block";
+        registerLink.style.display = "inline-block";
+        welcomeText.style.display = "none";
+        logoutLink.style.display = "none";
+    }
+
+    function showLoggedIn(user) {
+        const firstName = user.first_name ||
+                          user.firstName ||
+                          user.name ||
+                          "User";
+
+        loginLink.style.display = "none";
+        registerLink.style.display = "none";
+
+        welcomeText.textContent = "Welcome, " + firstName;
+        welcomeText.style.display = "inline-block";
+
+        logoutLink.style.display = "inline-block";
+    }
+
+    if (!PathPilotAPI.isSignedIn()) {
+        showLoggedOut();
+        return;
+    }
+
+    try {
+        const response = await PathPilotAPI.me();
+
+        const user = response.user || response;
+
+        showLoggedIn(user);
+
+    } catch (error) {
+        showLoggedOut();
+    }
+
+    logoutLink.addEventListener("click", function (event) {
+        event.preventDefault();
+        PathPilotAPI.logout();
+    });
+
+});
+</script>
+
+</body>
+</html>
+
+
+</body>
+</html>

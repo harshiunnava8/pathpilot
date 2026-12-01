@@ -1,0 +1,2232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101025">
+<title>Learning Resources | PathPilot</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #7565f5;
+    --primary-light: #a59aff;
+    --secondary: #21c9b5;
+    --dark: #111126;
+    --dark-soft: #191933;
+    --text: #252542;
+    --muted: #777792;
+    --background: #f7f7fc;
+    --white: #ffffff;
+    --border: rgba(112, 101, 245, .13);
+    --shadow: 0 18px 55px rgba(32, 29, 83, .08);
+    --radius: 22px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input {
+    font: inherit;
+}
+
+::selection {
+    background: var(--primary);
+    color: white;
+}
+
+/* SCROLL PROGRESS */
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    z-index: 2000;
+    background: transparent;
+}
+
+.scroll-progress::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    transform-origin: left;
+    transform: scaleX(0);
+    animation: scrollProgress linear;
+    animation-timeline: scroll(root);
+}
+
+@keyframes scrollProgress {
+    to { transform: scaleX(1); }
+}
+
+/* NAVBAR */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255,255,255,.83);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border-bottom: 1px solid rgba(110,100,240,.10);
+}
+
+.nav-container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 17px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.logo-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    color: white;
+    background: linear-gradient(135deg, #8878ff, #5543d8);
+    box-shadow: 0 7px 18px rgba(103,85,232,.3);
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    font-weight: 700;
+    color: #64647e;
+    transition: .3s ease;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    height: 2px;
+    width: 0;
+    background: var(--primary);
+    transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.login-btn {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.nav-cta {
+    padding: 11px 18px;
+    color: white;
+    background: var(--primary);
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.nav-cta:hover {
+    background: #5141d1;
+    transform: translateY(-3px);
+    box-shadow: 0 9px 20px rgba(103,85,232,.25);
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    min-height: 510px;
+    padding: 100px 25px 90px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 80% 20%, rgba(117,101,245,.25), transparent 30%),
+        radial-gradient(circle at 10% 90%, rgba(33,201,181,.12), transparent 32%),
+        linear-gradient(130deg, #111126, #1b1b3c 65%, #252052);
+    color: white;
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero::before {
+    width: 480px;
+    height: 480px;
+    right: -80px;
+    top: -170px;
+    animation: rotate 35s linear infinite;
+}
+
+.hero::after {
+    width: 350px;
+    height: 350px;
+    right: -15px;
+    top: -100px;
+    animation: rotate 25s linear infinite reverse;
+}
+
+.hero-container {
+    max-width: 1250px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 14px;
+    border: 1px solid rgba(165,154,255,.35);
+    border-radius: 50px;
+    color: #c2baff;
+    background: rgba(117,101,245,.13);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #38e6c4;
+    box-shadow: 0 0 12px #38e6c4;
+    animation: pulse 1.7s infinite;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(42px, 5.2vw, 67px);
+    line-height: 1.08;
+    letter-spacing: -3px;
+    max-width: 700px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #a89cff, #6fe4d2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-description {
+    max-width: 590px;
+    margin-top: 24px;
+    color: #b8b8d1;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+}
+
+.primary-btn,
+.secondary-btn {
+    padding: 15px 22px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .35s ease;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #8878ff, #6250e4);
+    color: white;
+    box-shadow: 0 10px 25px rgba(117,101,245,.28);
+}
+
+.primary-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 30px rgba(117,101,245,.4);
+}
+
+.secondary-btn {
+    color: white;
+    border: 1px solid rgba(255,255,255,.23);
+    background: rgba(255,255,255,.05);
+}
+
+.secondary-btn:hover {
+    background: rgba(255,255,255,.13);
+    transform: translateY(-4px);
+}
+
+.hero-visual {
+    position: relative;
+    min-height: 320px;
+    display: grid;
+    place-items: center;
+}
+
+.orbit {
+    position: absolute;
+    width: 290px;
+    height: 290px;
+    border: 1px solid rgba(165,154,255,.27);
+    border-radius: 50%;
+    animation: rotate 24s linear infinite;
+}
+
+.orbit::before {
+    content: "";
+    position: absolute;
+    top: 35px;
+    left: 24px;
+    width: 12px;
+    height: 12px;
+    background: #6fe4d2;
+    border-radius: 50%;
+    box-shadow: 0 0 20px #6fe4d2;
+}
+
+.orbit-two {
+    width: 220px;
+    height: 220px;
+    animation-duration: 17s;
+    animation-direction: reverse;
+}
+
+.orbit-two::before {
+    background: #a89cff;
+    box-shadow: 0 0 20px #a89cff;
+}
+
+.resource-visual-card {
+    position: relative;
+    z-index: 2;
+    width: 270px;
+    padding: 25px;
+    border-radius: 22px;
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.2);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 25px 70px rgba(0,0,0,.25);
+    animation: float 5s ease-in-out infinite;
+}
+
+.visual-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.visual-card-top small {
+    color: #c8c5e7;
+    font-size: 11px;
+}
+
+.visual-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: rgba(117,101,245,.4);
+    border-radius: 12px;
+    font-size: 18px;
+}
+
+.resource-visual-card h3 {
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+.resource-visual-card p {
+    color: #c1bfd9;
+    font-size: 11px;
+}
+
+.visual-progress {
+    height: 7px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.15);
+    margin-top: 22px;
+    overflow: hidden;
+}
+
+.visual-progress span {
+    display: block;
+    width: 76%;
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #8e7fff, #43dbc4);
+}
+
+.visual-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    font-size: 10px;
+    color: #c5c2df;
+}
+
+/* STATS */
+
+.stats-section {
+    max-width: 1100px;
+    margin: -35px auto 0;
+    padding: 0 20px;
+    position: relative;
+    z-index: 5;
+}
+
+.stats-panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    padding: 25px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.stat {
+    text-align: center;
+    border-right: 1px solid #eeeeF7;
+}
+
+.stat:last-child {
+    border: none;
+}
+
+.stat h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--primary);
+    font-size: 27px;
+}
+
+.stat p {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+/* COMMON SECTION */
+
+.section {
+    max-width: 1250px;
+    margin: auto;
+    padding: 90px 25px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.section-label {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 13px;
+}
+
+.section-heading h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(29px, 4vw, 40px);
+    letter-spacing: -1.5px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 480px;
+    margin-top: 12px;
+}
+
+/* SEARCH */
+
+.search-panel {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 18px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(32,29,83,.04);
+    margin-bottom: 30px;
+}
+
+.search-icon {
+    font-size: 20px;
+    color: var(--primary);
+}
+
+.search-panel input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.search-panel input::placeholder {
+    color: #aaa9bb;
+}
+
+.search-note {
+    font-size: 10px;
+    color: var(--muted);
+    margin: -20px 0 25px 5px;
+}
+
+/* CATEGORY FILTER */
+
+.filter-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.filter-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.filter-tabs label {
+    cursor: pointer;
+    padding: 11px 18px;
+    border-radius: 50px;
+    border: 1px solid #e8e7f3;
+    background: white;
+    color: #77768d;
+    font-size: 11px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.filter-tabs label:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-2px);
+}
+
+#all:checked ~ .filter-tabs label[for="all"],
+#programming:checked ~ .filter-tabs label[for="programming"],
+#dsa:checked ~ .filter-tabs label[for="dsa"],
+#web:checked ~ .filter-tabs label[for="web"],
+#career:checked ~ .filter-tabs label[for="career"] {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    box-shadow: 0 7px 18px rgba(117,101,245,.2);
+}
+
+/* RESOURCE GRID */
+
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.resource-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .4s cubic-bezier(.2,.8,.2,1),
+                box-shadow .4s,
+                border-color .4s;
+}
+
+.resource-card::before {
+    content: "";
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    top: -90px;
+    right: -80px;
+    background: rgba(117,101,245,.07);
+    transition: .5s;
+}
+
+.resource-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 24px 55px rgba(32,29,83,.11);
+    border-color: rgba(117,101,245,.35);
+}
+
+.resource-card:hover::before {
+    transform: scale(2.1);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.card-icon {
+    width: 53px;
+    height: 53px;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    border-radius: 16px;
+    background: #f0edff;
+}
+
+.card-tag {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .7px;
+    padding: 7px 10px;
+    border-radius: 30px;
+    color: #6755e8;
+    background: #f0edff;
+}
+
+.card-tag.green {
+    color: #149b85;
+    background: #e5faf5;
+}
+
+.card-tag.orange {
+    color: #c47b29;
+    background: #fff3e2;
+}
+
+.resource-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 19px;
+    margin-top: 23px;
+    position: relative;
+}
+
+.resource-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 11px;
+    min-height: 62px;
+    position: relative;
+}
+
+.card-meta {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #f0eff7;
+    color: #85849b;
+    font-size: 10px;
+    font-weight: 700;
+    position: relative;
+}
+
+.card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    margin-top: 21px;
+    position: relative;
+    transition: .3s;
+}
+
+.card-link span {
+    transition: transform .3s;
+}
+
+.card-link:hover span {
+    transform: translateX(6px);
+}
+
+/* CSS FILTER LOGIC */
+
+#programming:checked ~ .resource-grid .resource-card:not(.programming-card),
+#dsa:checked ~ .resource-grid .resource-card:not(.dsa-card),
+#web:checked ~ .resource-grid .resource-card:not(.web-card),
+#career:checked ~ .resource-grid .resource-card:not(.career-card) {
+    display: none;
+}
+
+/* FEATURED RESOURCE */
+
+.featured-section {
+    background: #efeffb;
+}
+
+.featured-container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 85px 25px;
+}
+
+.featured-card {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    background: linear-gradient(120deg, #181832, #292457);
+    color: white;
+    border-radius: 28px;
+    padding: 55px;
+    box-shadow: 0 25px 65px rgba(30,28,80,.16);
+}
+
+.featured-card::after {
+    content: "";
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    right: -130px;
+    top: -180px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 50%;
+    box-shadow: 0 0 0 35px rgba(255,255,255,.025),
+                0 0 0 70px rgba(255,255,255,.02);
+}
+
+.featured-content {
+    position: relative;
+    z-index: 2;
+}
+
+.featured-content .section-label {
+    color: #a89cff;
+}
+
+.featured-content h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 36px;
+    line-height: 1.2;
+    letter-spacing: -1.4px;
+}
+
+.featured-content p {
+    color: #c0bfd8;
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 18px 0 27px;
+}
+
+.featured-visual {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    min-height: 230px;
+}
+
+.book-stack {
+    position: relative;
+    width: 210px;
+    height: 190px;
+    animation: float 5s ease-in-out infinite;
+}
+
+.book {
+    position: absolute;
+    width: 165px;
+    height: 45px;
+    border-radius: 8px;
+    left: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.2);
+}
+
+.book:nth-child(1) {
+    bottom: 20px;
+    background: linear-gradient(90deg,#6654d8,#9385ff);
+    transform: rotate(-7deg);
+}
+
+.book:nth-child(2) {
+    bottom: 68px;
+    background: linear-gradient(90deg,#159e91,#44d6c1);
+    transform: rotate(5deg);
+}
+
+.book:nth-child(3) {
+    bottom: 116px;
+    background: linear-gradient(90deg,#d78b43,#ffc078);
+    transform: rotate(-4deg);
+}
+
+.book::after {
+    content: "";
+    position: absolute;
+    left: 18px;
+    top: 17px;
+    width: 75px;
+    height: 4px;
+    background: rgba(255,255,255,.65);
+    border-radius: 5px;
+}
+
+/* LEARNING PATH */
+
+.path-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.path-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 25px;
+    transition: .35s;
+}
+
+.path-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow);
+}
+
+.path-number {
+    color: #d9d4ff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+}
+
+.path-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.path-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.path-duration {
+    display: inline-block;
+    color: #6654dc;
+    background: #f0edff;
+    border-radius: 30px;
+    padding: 8px 12px;
+    font-size: 10px;
+    font-weight: 800;
+    margin-top: 20px;
+}
+
+.path-card a {
+    display: block;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    margin-top: 18px;
+}
+
+/* PLATFORM STRIP */
+
+.platform-section {
+    background: white;
+}
+
+.platform-container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 80px 25px;
+}
+
+.platform-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.platform {
+    padding: 22px 15px;
+    border: 1px solid #efedf8;
+    border-radius: 15px;
+    text-align: center;
+    transition: .35s;
+}
+
+.platform:hover {
+    border-color: var(--primary);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(32,29,83,.07);
+}
+
+.platform-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.platform h4 {
+    font-size: 13px;
+}
+
+.platform p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 6px;
+}
+
+/* FAQ */
+
+.faq-section {
+    max-width: 950px;
+    margin: auto;
+    padding: 85px 25px;
+}
+
+.faq-section .section-heading {
+    display: block;
+    text-align: center;
+}
+
+.faq-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+.faq-list details {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 19px 22px;
+    transition: .3s;
+}
+
+.faq-list details[open] {
+    border-color: rgba(117,101,245,.45);
+    box-shadow: 0 8px 25px rgba(32,29,83,.05);
+}
+
+.faq-list summary {
+    cursor: pointer;
+    list-style: none;
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.faq-list summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-list summary::after {
+    content: "+";
+    color: var(--primary);
+    font-size: 22px;
+    transition: .3s;
+}
+
+.faq-list details[open] summary::after {
+    content: "−";
+    transform: rotate(180deg);
+}
+
+.faq-list details p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+/* CTA */
+
+.final-cta {
+    max-width: 1250px;
+    margin: 0 auto 85px;
+    padding: 0 25px;
+}
+
+.cta-inner {
+    background: linear-gradient(120deg, #7565f5, #5545d1);
+    border-radius: 25px;
+    padding: 55px 30px;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-inner::before,
+.cta-inner::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 50%;
+}
+
+.cta-inner::before {
+    top: -130px;
+    left: -60px;
+}
+
+.cta-inner::after {
+    bottom: -150px;
+    right: -60px;
+}
+
+.cta-inner h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(27px, 4vw, 38px);
+    position: relative;
+    z-index: 1;
+}
+
+.cta-inner p {
+    color: #e4e0ff;
+    font-size: 13px;
+    margin: 15px 0 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.cta-inner a {
+    display: inline-block;
+    background: white;
+    color: var(--primary);
+    border-radius: 10px;
+    padding: 14px 23px;
+    font-size: 12px;
+    font-weight: 800;
+    position: relative;
+    z-index: 1;
+    transition: .3s;
+}
+
+.cta-inner a:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.15);
+}
+
+/* FOOTER */
+
+footer {
+    background: #111126;
+    color: white;
+    padding: 65px 25px 25px;
+}
+
+.footer-container {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 45px;
+    padding-bottom: 45px;
+}
+
+.footer-brand p {
+    max-width: 280px;
+    color: #a6a5c0;
+    font-size: 12px;
+    line-height: 1.9;
+    margin-top: 18px;
+}
+
+.footer-column h4 {
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.footer-column a {
+    display: block;
+    color: #a6a5c0;
+    font-size: 11px;
+    margin: 13px 0;
+    transition: .3s;
+}
+
+.footer-column a:hover {
+    color: #a89cff;
+    transform: translateX(4px);
+}
+
+.footer-bottom {
+    max-width: 1250px;
+    margin: auto;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255,255,255,.1);
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #8988a5;
+    font-size: 10px;
+}
+
+/* ANIMATIONS */
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-13px); }
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 12px #38e6c4; }
+    50% { opacity: .5; box-shadow: 0 0 3px #38e6c4; }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .nav-links {
+        gap: 15px;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr .7fr;
+        gap: 20px;
+    }
+
+    .resource-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    .nav-container {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 13px 18px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 13px 19px;
+    }
+
+    .nav-actions {
+        margin-left: auto;
+    }
+
+    .hero {
+        padding: 75px 20px;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        min-height: 300px;
+    }
+
+    .stats-panel {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px 10px;
+    }
+
+    .stat:nth-child(2) {
+        border: none;
+    }
+
+    .section {
+        padding: 65px 20px;
+    }
+
+    .section-heading {
+        display: block;
+    }
+
+    .featured-card {
+        grid-template-columns: 1fr;
+        padding: 35px 25px;
+        text-align: center;
+    }
+
+    .featured-content h2 {
+        font-size: 30px;
+    }
+
+    .path-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .platform-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    .logo {
+        font-size: 21px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .login-btn {
+        display: none;
+    }
+
+    .nav-cta {
+        padding: 9px 12px;
+        font-size: 10px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1.8px;
+    }
+
+    .resource-grid,
+    .path-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .resource-card p {
+        min-height: auto;
+    }
+
+    .stats-panel {
+        padding: 20px 10px;
+    }
+
+    .stat h2 {
+        font-size: 23px;
+    }
+
+    .filter-tabs {
+        gap: 7px;
+    }
+
+    .filter-tabs label {
+        padding: 9px 13px;
+        font-size: 10px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 20px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scroll-progress"></div>
+
+<!-- NAVIGATION -->
+
+<header class="navbar">
+    <div class="nav-container">
+
+        <a href="index.html" class="logo">
+            <div class="logo-icon">P</div>
+            Path<span>Pilot.</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="careers.html">Careers</a>
+            <a href="assessment.html">Assessment</a>
+            <a href="roadmap.html">Roadmap</a>
+            <a href="resources.html" class="active">Resources</a>
+            <a href="career-comparison.html">Compare</a></li>
+            <a href="skill-gap.html">Skill Gap</a></li>
+            <a href="learning-planner.html">Planner</a></li>
+            <a href="project-builder.html">Projects</a></li>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="login.html" class="login-btn">Log in</a>
+            <a href="register.html" class="nav-cta">Get Started ↗</a>
+        </div>
+
+    </div>
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-container">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                <span class="live-dot"></span>
+                PathPilot Resource Intelligence
+            </div>
+
+            <h1>
+                Your knowledge.
+                <span>Your next breakthrough.</span>
+            </h1>
+
+            <p class="hero-description">
+                Discover carefully selected learning resources, technical
+                documentation, coding platforms and career development
+                materials. Everything you need to move from learning
+                fundamentals to building real-world expertise.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#resource-library" class="primary-btn">
+                    Explore Resources →
+                </a>
+
+                <a href="#learning-paths" class="secondary-btn">
+                    View Learning Paths
+                </a>
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="orbit"></div>
+            <div class="orbit orbit-two"></div>
+
+            <div class="resource-visual-card">
+
+                <div class="visual-card-top">
+                    <small>YOUR LEARNING SPACE</small>
+                    <div class="visual-icon">✦</div>
+                </div>
+
+                <h3>Knowledge Hub</h3>
+                <p>Build skills. Explore ideas. Create impact.</p>
+
+                <div class="visual-progress">
+                    <span></span>
+                </div>
+
+                <div class="visual-footer">
+                    <span>Learning ecosystem</span>
+                    <span>76% concept preview</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STATISTICS -->
+
+<div class="stats-section">
+
+    <div class="stats-panel">
+
+        <div class="stat">
+            <h2>06+</h2>
+            <p>Learning Categories</p>
+        </div>
+
+        <div class="stat">
+            <h2>20+</h2>
+            <p>Curated Platforms</p>
+        </div>
+
+        <div class="stat">
+            <h2>03</h2>
+            <p>Learning Stages</p>
+        </div>
+
+        <div class="stat">
+            <h2>∞</h2>
+            <p>Growth Opportunities</p>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- RESOURCE LIBRARY -->
+
+<section class="section" id="resource-library">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-label">Explore the ecosystem</span>
+            <h2>Resource Library</h2>
+
+            <p>
+                Explore high-quality platforms and learning materials
+                across programming, computer science, development and
+                professional growth.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="search-panel">
+        <span class="search-icon">⌕</span>
+        <input type="search"
+               placeholder="Explore resources by topic, skill or platform..."
+               aria-label="Search resources">
+    </div>
+
+    <p class="search-note">
+        Browse using the category filters below. The search field is a visual
+        interface; live text searching requires JavaScript.
+    </p>
+
+
+    <!-- CSS CATEGORY FILTERS -->
+
+    <input class="filter-input" type="radio" name="category"
+           id="all" checked>
+
+    <input class="filter-input" type="radio" name="category"
+           id="programming">
+
+    <input class="filter-input" type="radio" name="category"
+           id="dsa">
+
+    <input class="filter-input" type="radio" name="category"
+           id="web">
+
+    <input class="filter-input" type="radio" name="category"
+           id="career">
+
+
+    <div class="filter-tabs">
+
+        <label for="all">All Resources</label>
+        <label for="programming">Programming</label>
+        <label for="dsa">DSA & Algorithms</label>
+        <label for="web">Web Development</label>
+        <label for="career">Career Growth</label>
+
+    </div>
+
+
+    <!-- RESOURCE CARDS -->
+
+    <div class="resource-grid">
+
+        <article class="resource-card programming-card">
+
+            <div class="card-top">
+                <div class="card-icon">💻</div>
+                <span class="card-tag">PROGRAMMING</span>
+            </div>
+
+            <h3>freeCodeCamp</h3>
+
+            <p>
+                Learn programming, web development and software engineering
+                through structured lessons and practical projects.
+            </p>
+
+            <div class="card-meta">
+                <span>◈ Interactive</span>
+                <span>◈ Beginner Friendly</span>
+            </div>
+
+            <a class="card-link"
+               href="https://www.freecodecamp.org/"
+               target="_blank" rel="noopener noreferrer">
+                Explore Platform <span>→</span>
+            </a>
+
+        </article>
+
+
+        <article class="resource-card programming-card">
+
+            <div class="card-top">
+                <div class="card-icon">📘</div>
+                <span class="card-tag">PROGRAMMING</span>
+            </div>
+
+            <h3>LearnCpp</h3>
+
+            <p>
+                A comprehensive learning resource for C++ fundamentals,
+                modern language features and advanced programming concepts.
+            </p>
+
+            <div class="card-meta">
+                <span>◈ C++</span>
+                <span>◈ Technical Learning</span>
+            </div>
+
+            <a class="card-link"
+               href="https://www.learncpp.com/"
+               target="_blank" rel="noopener noreferrer">
+                Explore Platform <span>→</span>
+            </a>
+
+        </article>
+
+
+        <article class="resource-card dsa-card">
+
+            <div class="card-top">
+                <div class="card-icon">⚙️</div>
+                <span class="card-tag green">ALGORITHMS</span>
+            </div>
+
+            <h3>CP-Algorithms</h3>
+
+            <p>
+                Study advanced algorithms, mathematical techniques,
+                graph theory, data structures and competitive programming.
+            </p>
+
+            <div class="card-meta">
+                <span>◈ Advanced</span>
+                <span>◈ Algorithm Design</span>
+            </div>
+
+            <a class="card-link"
+               href="https://cp-algorithms.com/"
+               target="_blank" rel="noopener noreferrer">
+                Explore Platform <span>→</span>
+            </a>
+
+        </article>
+
+
+        <article class="resource-card dsa-card">
+
+            <div class="card-top">
+                <div class="card-icon">🧠</div>
+                <span class="card-tag green">PROBLEM SOLVING</span>
+            </div>
+
+            <h3>LeetCode</h3>
+
+            <p>
+                Improve problem-solving skills through coding challenges,
+                algorithmic patterns and technical interview preparation.
+            </p>
+
+            <div class="card-meta">
+                <span>◈ Practice</span>
+                <span>◈ Interview Preparation</span>
+            </div>
+
+            <a class="card-link"
+               href="https://leetcode.com/"
+               target="_blank" rel="noopener noreferrer">
+                Explore Platform <span>→</span>
+            </a>
+
+        </article>
+
+
+        <article class="resource-card web-card">
+
+            <div class="card-top">
+                <div class="card-icon">🌐</div>
+                <span class="card-tag orange">WEB DEVELOPMENT</span>
+            </div>
+
+            <h3>MDN Web Docs</h3>
+
+            <p>
+                Learn HTML, CSS, JavaScript, browser APIs and modern
+                web development standards through detailed documentation.
+            </p>
+
+            <div class="card-meta">
+                <span>◈ Documentation</span>
+                <span>◈ Professional Reference</span>
+            </div>
+
+            <a class="card-link"
+               href="https://developer.mozilla.org/"
+               target="_blank" rel="noopener noreferrer">
+                Explore Platform <span>→</span>
+            </a>
+
+        </article>
+
+
+        <article class="resource-card web-card">
+
+            <div class="card-top">
+                <div class="card-icon">🎨</div>
+                <span class="card-tag orange">WEB DEVELOPMENT</span>
+            </div>
+
+            <h3>CSS-Tricks</h3>
+
+            <p>
+                Explore CSS techniques, layouts, responsive design,
+                animations and practical frontend development ideas.
+            </p>
+
+            <div class="card-meta">
+                <span>◈ CSS Techniques</span>
+                <span>◈ Frontend</span>
+            </div>
+
+            <a class="card-link"
+               href="https://css-tricks.com/"
+               target="_blank" rel="noopener noreferrer">
+                Explore Platform <span>→</span>
+            </a>
+
+        </article>
+
+
+        <article class="resource-card programming-card">
+
+            <div class="card-top">
+                <div class="card-icon">📚</div>
+                <span class="card-tag">COMPUTER SCIENCE</span>
+            </div>
+
+            <h3>MIT OpenCourseWare</h3>
+
+            <p>
+                Access university-level educational materials in computer
+                science, mathematics, engineering and other disciplines.
+            </p>
+
+            <div class="card-meta">
+                <span>◈ University Level</span>
+                <span>◈ Academic</span>
+            </div>
+
+            <a class="card-link"
+               href="https://ocw.mit.edu/"
+               target="_blank" rel="noopener noreferrer">
+                Explore Platform <span>→</span>
+            </a>
+
+        </article>
+
+
+        <article class="resource-card career-card">
+
+            <div class="card-top">
+                <div class="card-icon">🚀</div>
+                <span class="card-tag">CAREER GROWTH</span>
+            </div>
+
+            <h3>roadmap.sh</h3>
+
+            <p>
+                Explore structured developer roadmaps, skill maps and
+                learning paths for different software engineering roles.
+            </p>
+
+            <div class="card-meta">
+                <span>◈ Career Planning</span>
+                <span>◈ Skill Roadmaps</span>
+            </div>
+
+            <a class="card-link"
+               href="https://roadmap.sh/"
+               target="_blank" rel="noopener noreferrer">
+                Explore Platform <span>→</span>
+            </a>
+
+        </article>
+
+
+        <article class="resource-card career-card">
+
+            <div class="card-top">
+                <div class="card-icon">💼</div>
+                <span class="card-tag">CAREER GROWTH</span>
+            </div>
+
+            <h3>GitHub Skills</h3>
+
+            <p>
+                Learn GitHub workflows, collaboration, repositories
+                and essential tools used in professional development.
+            </p>
+
+            <div class="card-meta">
+                <span>◈ Practical Skills</span>
+                <span>◈ Collaboration</span>
+            </div>
+
+            <a class="card-link"
+               href="https://skills.github.com/"
+               target="_blank" rel="noopener noreferrer">
+                Explore Platform <span>→</span>
+            </a>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURED SECTION -->
+
+<section class="featured-section">
+
+    <div class="featured-container">
+
+        <div class="featured-card">
+
+            <div class="featured-content">
+
+                <span class="section-label">Featured learning collection</span>
+
+                <h2>Build a stronger computer science foundation.</h2>
+
+                <p>
+                    Go beyond tutorials. Explore university-level courses,
+                    technical documentation and structured learning material
+                    to understand how computing systems actually work.
+                </p>
+
+                <a href="https://ocw.mit.edu/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="primary-btn">
+                    Explore MIT OpenCourseWare →
+                </a>
+
+            </div>
+
+            <div class="featured-visual">
+
+                <div class="book-stack">
+                    <div class="book"></div>
+                    <div class="book"></div>
+                    <div class="book"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- LEARNING PATHS -->
+
+<section class="section" id="learning-paths">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-label">Structured development</span>
+            <h2>Choose Your Learning Path</h2>
+
+            <p>
+                Follow a structured sequence to develop skills,
+                strengthen your technical foundation and prepare
+                for professional opportunities.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="path-grid">
+
+        <article class="path-card">
+
+            <div class="path-number">01</div>
+
+            <h3>Programming Foundations</h3>
+
+            <p>
+                Start with programming logic, variables, functions,
+                object-oriented programming and core problem solving.
+            </p>
+
+            <span class="path-duration">FOUNDATION LEVEL</span>
+
+            <a href="https://www.learncpp.com/"
+               target="_blank" rel="noopener noreferrer">
+                Start Learning →
+            </a>
+
+        </article>
+
+
+        <article class="path-card">
+
+            <div class="path-number">02</div>
+
+            <h3>Data Structures & Algorithms</h3>
+
+            <p>
+                Master arrays, linked lists, trees, graphs,
+                searching, sorting and algorithmic complexity.
+            </p>
+
+            <span class="path-duration">INTERMEDIATE LEVEL</span>
+
+            <a href="https://cp-algorithms.com/"
+               target="_blank" rel="noopener noreferrer">
+                Start Learning →
+            </a>
+
+        </article>
+
+
+        <article class="path-card">
+
+            <div class="path-number">03</div>
+
+            <h3>Professional Development</h3>
+
+            <p>
+                Build real-world projects, learn development workflows,
+                understand software architecture and prepare for interviews.
+            </p>
+
+            <span class="path-duration">ADVANCED LEVEL</span>
+
+            <a href="https://roadmap.sh/"
+               target="_blank" rel="noopener noreferrer">
+                Start Learning →
+            </a>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- PLATFORM DIRECTORY -->
+
+<section class="platform-section">
+
+    <div class="platform-container">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="section-label">Explore more opportunities</span>
+                <h2>Professional Learning Ecosystem</h2>
+
+                <p>
+                    Discover additional platforms for technical learning,
+                    research, collaboration and career development.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="platform-grid">
+
+            <a class="platform"
+               href="https://www.geeksforgeeks.org/"
+               target="_blank" rel="noopener noreferrer">
+
+                <div class="platform-icon">📖</div>
+                <h4>GeeksforGeeks</h4>
+                <p>Computer science & coding</p>
+
+            </a>
+
+
+            <a class="platform"
+               href="https://www.coursera.org/"
+               target="_blank" rel="noopener noreferrer">
+
+                <div class="platform-icon">🎓</div>
+                <h4>Coursera</h4>
+                <p>Courses & certifications</p>
+
+            </a>
+
+
+            <a class="platform"
+               href="https://www.edx.org/"
+               target="_blank" rel="noopener noreferrer">
+
+                <div class="platform-icon">🏛️</div>
+                <h4>edX</h4>
+                <p>Academic education</p>
+
+            </a>
+
+
+            <a class="platform"
+               href="https://github.com/"
+               target="_blank" rel="noopener noreferrer">
+
+                <div class="platform-icon">⌨️</div>
+                <h4>GitHub</h4>
+                <p>Projects & collaboration</p>
+
+            </a>
+
+
+            <a class="platform"
+               href="https://www.khanacademy.org/"
+               target="_blank" rel="noopener noreferrer">
+
+                <div class="platform-icon">📐</div>
+                <h4>Khan Academy</h4>
+                <p>Mathematics & foundations</p>
+
+            </a>
+
+
+            <a class="platform"
+               href="https://www.nptel.ac.in/"
+               target="_blank" rel="noopener noreferrer">
+
+                <div class="platform-icon">🔬</div>
+                <h4>NPTEL</h4>
+                <p>Engineering & technology</p>
+
+            </a>
+
+
+            <a class="platform"
+               href="https://www.hackerrank.com/"
+               target="_blank" rel="noopener noreferrer">
+
+                <div class="platform-icon">⚡</div>
+                <h4>HackerRank</h4>
+                <p>Programming challenges</p>
+
+            </a>
+
+
+            <a class="platform"
+               href="https://stackoverflow.com/"
+               target="_blank" rel="noopener noreferrer">
+
+                <div class="platform-icon">💬</div>
+                <h4>Stack Overflow</h4>
+                <p>Developer community</p>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FAQ -->
+
+<section class="faq-section">
+
+    <div class="section-heading">
+
+        <span class="section-label">Need clarification?</span>
+        <h2>Frequently Asked Questions</h2>
+
+        <p>
+            A few things to know before starting your learning journey.
+        </p>
+
+    </div>
+
+
+    <div class="faq-list">
+
+        <details>
+            <summary>Are these learning resources free?</summary>
+
+            <p>
+                Many listed platforms provide free learning materials.
+                Some platforms also offer paid courses, subscriptions
+                or certification programs.
+            </p>
+        </details>
+
+
+        <details>
+            <summary>Which resource should a beginner start with?</summary>
+
+            <p>
+                Begin with programming fundamentals and basic computer
+                science concepts. LearnCpp, freeCodeCamp and Khan Academy
+                are useful starting points depending on your subject.
+            </p>
+        </details>
+
+
+        <details>
+            <summary>Can I use these resources for interview preparation?</summary>
+
+            <p>
+                Yes. Platforms such as LeetCode, HackerRank and
+                GeeksforGeeks provide practice material that can help
+                develop problem-solving and interview skills.
+            </p>
+        </details>
+
+
+        <details>
+            <summary>How do I connect resources with my career roadmap?</summary>
+
+            <p>
+                Select a career direction, review the skills it requires
+                and use the resources in this library to study each
+                skill in a structured sequence.
+            </p>
+        </details>
+
+
+        <details>
+            <summary>Does PathPilot automatically track my progress?</summary>
+
+            <p>
+                This HTML and CSS version provides a visual learning
+                interface. Automatic progress tracking, saved resources
+                and personalized recommendations require JavaScript
+                and a suitable backend.
+            </p>
+        </details>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL CTA -->
+
+<section class="final-cta">
+
+    <div class="cta-inner">
+
+        <h2>Your next chapter starts with one decision.</h2>
+
+        <p>
+            Turn your learning goals into a structured career journey.
+        </p>
+
+        <a href="roadmap.html">
+            Explore Your Career Roadmap →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-container">
+
+        <div class="footer-brand">
+
+            <a href="index.html" class="logo">
+                <div class="logo-icon">P</div>
+                Path<span>Pilot.</span>
+            </a>
+
+            <p>
+                A career development platform designed to help
+                individuals discover opportunities, build skills
+                and navigate their professional journey.
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>Explore</h4>
+
+            <a href="index.html">Home</a>
+            <a href="careers.html">Career Explorer</a>
+            <a href="assessment.html">Skill Assessment</a>
+            <a href="roadmap.html">Career Roadmap</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>Resources</h4>
+
+            <a href="#resource-library">Resource Library</a>
+            <a href="#learning-paths">Learning Paths</a>
+            <a href="https://roadmap.sh/"
+               target="_blank" rel="noopener noreferrer">
+                Developer Roadmaps
+            </a>
+            <a href="https://ocw.mit.edu/"
+               target="_blank" rel="noopener noreferrer">
+                Academic Learning
+            </a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>Account</h4>
+
+            <a href="login.html">Login</a>
+            <a href="register.html">Create Account</a>
+            <a href="careers.html">Explore Careers</a>
+            <a href="index.html">Back to Home</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>© 2026 PathPilot. All rights reserved.</p>
+
+        <p>Designed for learning. Built for the future.</p>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,2595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1020">
+    <meta name="description" content="PathPilot Skill Gap Analyzer — map your current capabilities against a target career and plan your next learning steps.">
+    <title>Skill Gap Analyzer | PathPilot</title>
+
+    <style>
+        /* =========================================================
+           PATHPILOT — SKILL GAP ANALYZER
+           Standalone HTML document with embedded CSS.
+           No JavaScript and no external CSS framework.
+           ========================================================= */
+
+        /* -------------------------
+           01. Design tokens
+           ------------------------- */
+
+        :root {
+            color-scheme: light;
+            --ink: #141a2d;
+            --ink-soft: #303a55;
+            --muted: #778198;
+            --muted-dark: #aab4ca;
+            --paper: #f5f7fc;
+            --surface: #ffffff;
+            --surface-soft: #f8f9fd;
+            --line: #e7eaf2;
+            --line-strong: #d9deea;
+            --navy: #0b1020;
+            --navy-2: #111a32;
+            --navy-3: #1b2342;
+            --purple: #7565f5;
+            --purple-dark: #5749d4;
+            --purple-soft: #efedff;
+            --cyan: #43d7ce;
+            --cyan-soft: #e8fbf8;
+            --blue: #6ea8ff;
+            --blue-soft: #edf5ff;
+            --green: #35bd91;
+            --green-soft: #e9faf4;
+            --amber: #f3b75f;
+            --amber-soft: #fff6e8;
+            --rose: #ed7895;
+            --rose-soft: #fff0f4;
+            --shadow-sm: 0 8px 24px rgba(24, 34, 68, 0.06);
+            --shadow-md: 0 18px 48px rgba(24, 34, 68, 0.10);
+            --shadow-lg: 0 28px 80px rgba(14, 22, 49, 0.16);
+            --radius-sm: 12px;
+            --radius-md: 18px;
+            --radius-lg: 25px;
+            --radius-xl: 32px;
+            --ease: cubic-bezier(.2, .75, .25, 1);
+            --max-width: 1200px;
+        }
+
+        /* -------------------------
+           02. Reset and foundations
+           ------------------------- */
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            margin: 0;
+            min-width: 320px;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        body,
+        button,
+        input,
+        select,
+        textarea {
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        button,
+        a,
+        label,
+        summary {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        img,
+        svg {
+            max-width: 100%;
+        }
+
+        ::selection {
+            background: #dcd7ff;
+            color: #221a68;
+        }
+
+        :focus-visible {
+            outline: 3px solid rgba(117, 101, 245, .55);
+            outline-offset: 4px;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: 12px;
+            left: -9999px;
+            z-index: 1000;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: white;
+            color: var(--ink);
+            box-shadow: var(--shadow-md);
+        }
+
+        .skip-link:focus {
+            left: 12px;
+        }
+
+        .container {
+            width: min(var(--max-width), calc(100% - 56px));
+            margin-inline: auto;
+        }
+
+        .section {
+            padding-block: 76px;
+        }
+
+        .section--compact {
+            padding-block: 48px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--purple-dark);
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1.7px;
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            width: 22px;
+            height: 2px;
+            border-radius: 99px;
+            background: currentColor;
+            content: "";
+        }
+
+        .section-title {
+            max-width: 760px;
+            margin: 12px 0 12px;
+            color: var(--ink);
+            font-size: clamp(29px, 4vw, 43px);
+            font-weight: 850;
+            letter-spacing: -1.8px;
+            line-height: 1.13;
+        }
+
+        .section-copy {
+            max-width: 690px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .gradient-text {
+            background: linear-gradient(100deg, #b7adff 0%, #72e8dd 88%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 11px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: #fff;
+            color: var(--muted);
+            font-size: 9px;
+            font-weight: 850;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+        }
+
+        .pill--purple {
+            border-color: #e3dfff;
+            background: var(--purple-soft);
+            color: var(--purple-dark);
+        }
+
+        .pill--green {
+            border-color: #d4f3e7;
+            background: var(--green-soft);
+            color: #178b68;
+        }
+
+        .pill--cyan {
+            border-color: #d3f3ef;
+            background: var(--cyan-soft);
+            color: #168f88;
+        }
+
+        .pill--amber {
+            border-color: #f8e7c8;
+            background: var(--amber-soft);
+            color: #a66c19;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 44px;
+            padding: 12px 18px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            background: linear-gradient(110deg, var(--purple), #568ff8);
+            box-shadow: 0 11px 28px rgba(103, 91, 230, .25);
+            color: white;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 850;
+            transition:
+                transform .3s var(--ease),
+                box-shadow .3s var(--ease),
+                filter .3s ease;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 17px 36px rgba(103, 91, 230, .34);
+            filter: saturate(1.12);
+        }
+
+        .button:active {
+            transform: translateY(-1px) scale(.99);
+        }
+
+        .button--dark {
+            background: var(--navy-3);
+            box-shadow: 0 10px 25px rgba(15, 24, 52, .18);
+        }
+
+        .button--light {
+            border-color: rgba(255, 255, 255, .22);
+            background: rgba(255, 255, 255, .08);
+            box-shadow: none;
+            color: #f4f5ff;
+            backdrop-filter: blur(12px);
+        }
+
+        .button--outline {
+            border-color: var(--line-strong);
+            background: white;
+            box-shadow: none;
+            color: var(--ink-soft);
+        }
+
+        .button--outline:hover {
+            border-color: #c8c1ff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* -------------------------
+           03. Header and navigation
+           ------------------------- */
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+            background: rgba(10, 15, 31, .88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 22px;
+            min-height: 72px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            color: white;
+            font-size: 19px;
+            font-weight: 900;
+            letter-spacing: -.8px;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 37px;
+            height: 37px;
+            place-items: center;
+            border-radius: 13px;
+            background: linear-gradient(135deg, var(--purple), var(--cyan));
+            box-shadow: 0 8px 24px rgba(117, 101, 245, .35);
+            color: white;
+            font-size: 17px;
+            font-weight: 950;
+        }
+
+        .brand-copy {
+            display: block;
+            margin-top: -4px;
+            color: #9ba7c0;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 1.9px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            color: #b6c0d5;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .nav-links a {
+            position: relative;
+            padding-block: 9px;
+            transition: color .25s ease;
+        }
+
+        .nav-links a::after {
+            position: absolute;
+            right: 0;
+            bottom: 2px;
+            left: 0;
+            height: 2px;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--purple), var(--cyan));
+            content: "";
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .3s var(--ease);
+        }
+
+        .nav-links a:hover,
+        .nav-links a[aria-current="page"] {
+            color: white;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a[aria-current="page"]::after {
+            transform: scaleX(1);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .nav-actions .button {
+            min-height: 37px;
+            padding: 9px 14px;
+            font-size: 10px;
+        }
+
+        /* -------------------------
+           04. Hero composition
+           ------------------------- */
+
+        .hero {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            padding: 78px 0 88px;
+            background:
+                radial-gradient(ellipse at 82% 12%, rgba(107, 91, 235, .32), transparent 35%),
+                radial-gradient(ellipse at 8% 95%, rgba(39, 189, 183, .20), transparent 34%),
+                linear-gradient(128deg, #0b1020 0%, #121b35 58%, #19183e 100%);
+            color: white;
+        }
+
+        .hero::before,
+        .hero::after {
+            position: absolute;
+            z-index: -1;
+            border: 1px solid rgba(170, 163, 255, .13);
+            border-radius: 50%;
+            content: "";
+            pointer-events: none;
+        }
+
+        .hero::before {
+            top: -300px;
+            right: -130px;
+            width: 650px;
+            height: 650px;
+            animation: orbit 42s linear infinite;
+        }
+
+        .hero::after {
+            top: -360px;
+            right: -190px;
+            width: 770px;
+            height: 770px;
+            border-color: rgba(67, 215, 206, .10);
+            animation: orbit 58s linear infinite reverse;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.04fr) minmax(360px, .96fr);
+            align-items: center;
+            gap: 52px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 12px;
+            border: 1px solid rgba(255, 255, 255, .17);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .06);
+            color: #d4d2ff;
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            backdrop-filter: blur(12px);
+        }
+
+        .hero-badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 0 5px rgba(67, 215, 206, .13);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .hero h1 {
+            max-width: 700px;
+            margin: 23px 0 18px;
+            font-size: clamp(42px, 5.7vw, 70px);
+            font-weight: 900;
+            letter-spacing: -3.4px;
+            line-height: 1.04;
+        }
+
+        .hero-description {
+            max-width: 600px;
+            margin: 0;
+            color: #aeb9d0;
+            font-size: 14px;
+            line-height: 1.95;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 11px;
+            margin-top: 29px;
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 36px;
+        }
+
+        .hero-stat strong {
+            display: block;
+            color: white;
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: -.5px;
+        }
+
+        .hero-stat span {
+            display: block;
+            color: #8f9bb5;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: .9px;
+            text-transform: uppercase;
+        }
+
+        /* -------------------------
+           05. Hero dashboard visual
+           ------------------------- */
+
+        .hero-visual {
+            position: relative;
+            display: grid;
+            min-height: 430px;
+            place-items: center;
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(117, 101, 245, .35);
+            filter: blur(75px);
+            animation: breathe 5s ease-in-out infinite;
+        }
+
+        .hero-orbit {
+            position: absolute;
+            width: 365px;
+            height: 365px;
+            border: 1px solid rgba(255, 255, 255, .15);
+            border-radius: 50%;
+            animation: orbit 32s linear infinite;
+        }
+
+        .hero-orbit--inner {
+            width: 275px;
+            height: 275px;
+            border-style: dashed;
+            border-color: rgba(67, 215, 206, .23);
+            animation-direction: reverse;
+            animation-duration: 26s;
+        }
+
+        .hero-orbit-dot {
+            position: absolute;
+            top: 52px;
+            left: 75px;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 20px var(--cyan);
+        }
+
+        .hero-core {
+            position: relative;
+            display: grid;
+            width: 175px;
+            height: 175px;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, .30);
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 22%, #c0baff, #7565f5 42%, #29275f 78%);
+            box-shadow:
+                0 0 0 15px rgba(117, 101, 245, .12),
+                0 0 70px rgba(117, 101, 245, .55),
+                inset 0 2px 24px rgba(255, 255, 255, .35);
+            animation: breathe 4.4s ease-in-out infinite;
+        }
+
+        .hero-core span {
+            color: white;
+            font-size: 38px;
+            font-weight: 950;
+            letter-spacing: -2.8px;
+        }
+
+        .floating-card {
+            position: absolute;
+            width: 174px;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, .18);
+            border-radius: 17px;
+            background: rgba(255, 255, 255, .09);
+            box-shadow: 0 18px 55px rgba(0, 0, 0, .24);
+            backdrop-filter: blur(20px);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-card--top {
+            top: 18px;
+            left: 0;
+        }
+
+        .floating-card--right {
+            right: -2px;
+            bottom: 43px;
+            width: 190px;
+            animation-delay: -2s;
+        }
+
+        .floating-card--bottom {
+            bottom: 0;
+            left: 20px;
+            width: 155px;
+            animation-delay: -4s;
+        }
+
+        .floating-label {
+            color: #aab6cf;
+            font-size: 8px;
+            font-weight: 900;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .floating-value {
+            margin: 5px 0 2px;
+            color: white;
+            font-size: 19px;
+            font-weight: 900;
+        }
+
+        .floating-sub {
+            color: #93a0ba;
+            font-size: 9px;
+        }
+
+        .floating-bars {
+            display: flex;
+            align-items: end;
+            gap: 5px;
+            height: 34px;
+            margin-top: 9px;
+        }
+
+        .floating-bars i {
+            display: block;
+            width: 12px;
+            border-radius: 4px 4px 1px 1px;
+            background: linear-gradient(var(--cyan), var(--purple));
+        }
+
+        /* -------------------------
+           06. Profile overview strip
+           ------------------------- */
+
+        .overview-strip {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            margin-top: -27px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 19px;
+            background: var(--line);
+            box-shadow: var(--shadow-md);
+        }
+
+        .overview-item {
+            padding: 20px 22px;
+            background: white;
+        }
+
+        .overview-item strong {
+            display: block;
+            color: var(--ink);
+            font-size: 20px;
+            font-weight: 900;
+        }
+
+        .overview-item span {
+            color: var(--muted);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+        }
+
+        /* -------------------------
+           07. Main skill dashboard
+           ------------------------- */
+
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(280px, .8fr);
+            align-items: start;
+            gap: 20px;
+            margin-top: 32px;
+        }
+
+        .panel {
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            background: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 23px 24px 17px;
+            border-bottom: 1px solid #eef0f5;
+        }
+
+        .panel-title {
+            margin: 0;
+            color: var(--ink);
+            font-size: 15px;
+            font-weight: 900;
+            letter-spacing: -.3px;
+        }
+
+        .panel-subtitle {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .panel-body {
+            padding: 22px 24px 25px;
+        }
+
+        .skill-row {
+            display: grid;
+            grid-template-columns: minmax(120px, .9fr) minmax(140px, 1.4fr) 48px;
+            align-items: center;
+            gap: 15px;
+            padding: 13px 0;
+            border-bottom: 1px solid #f0f2f7;
+        }
+
+        .skill-row:last-child {
+            border-bottom: 0;
+        }
+
+        .skill-name {
+            color: #36415a;
+            font-size: 10px;
+            font-weight: 850;
+        }
+
+        .skill-category {
+            display: block;
+            margin-top: 2px;
+            color: #9aa3b5;
+            font-size: 8px;
+            font-weight: 700;
+        }
+
+        .skill-track {
+            position: relative;
+            height: 8px;
+            overflow: hidden;
+            border-radius: 99px;
+            background: #edf0f6;
+        }
+
+        .skill-track span {
+            display: block;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--purple), var(--cyan));
+            transform-origin: left;
+            animation: grow 1.3s var(--ease) both;
+        }
+
+        .skill-score {
+            color: var(--ink-soft);
+            font-size: 10px;
+            font-weight: 900;
+            text-align: right;
+        }
+
+        .score-card {
+            position: relative;
+            overflow: hidden;
+            padding: 25px;
+            border-radius: var(--radius-lg);
+            background:
+                radial-gradient(circle at 100% 0%, rgba(67, 215, 206, .18), transparent 40%),
+                linear-gradient(145deg, #17172f, #22264c);
+            color: white;
+        }
+
+        .score-card::after {
+            position: absolute;
+            right: -65px;
+            bottom: -85px;
+            width: 210px;
+            height: 210px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 50%;
+            box-shadow: 0 0 0 22px rgba(255, 255, 255, .035), 0 0 0 48px rgba(255, 255, 255, .025);
+            content: "";
+        }
+
+        .score-label {
+            color: #aeb8d0;
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+        }
+
+        .score-number {
+            margin: 13px 0 5px;
+            color: white;
+            font-size: 48px;
+            font-weight: 950;
+            letter-spacing: -3px;
+            line-height: 1;
+        }
+
+        .score-number small {
+            color: #aab5cd;
+            font-size: 15px;
+            letter-spacing: 0;
+        }
+
+        .score-description {
+            max-width: 220px;
+            margin: 0;
+            color: #aab6cf;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        .score-meter {
+            height: 8px;
+            margin: 20px 0 9px;
+            overflow: hidden;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, .13);
+        }
+
+        .score-meter span {
+            display: block;
+            width: 64%;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--purple), var(--cyan));
+            animation: grow 1.5s var(--ease) both;
+        }
+
+        .score-foot {
+            display: flex;
+            justify-content: space-between;
+            color: #9da9c3;
+            font-size: 8px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .priority-list {
+            display: grid;
+            gap: 10px;
+            margin-top: 17px;
+        }
+
+        .priority-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, .10);
+            border-radius: 13px;
+            background: rgba(255, 255, 255, .055);
+        }
+
+        .priority-number {
+            display: grid;
+            width: 23px;
+            height: 23px;
+            flex: 0 0 23px;
+            place-items: center;
+            border-radius: 8px;
+            background: rgba(117, 101, 245, .24);
+            color: #d6d1ff;
+            font-size: 9px;
+            font-weight: 900;
+        }
+
+        .priority-item strong {
+            display: block;
+            color: white;
+            font-size: 9px;
+        }
+
+        .priority-item span {
+            display: block;
+            color: #9da9c3;
+            font-size: 8px;
+        }
+
+        /* -------------------------
+           08. Target role selector
+           ------------------------- */
+
+        .role-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 13px;
+            margin-top: 27px;
+        }
+
+        .role-card {
+            position: relative;
+            overflow: hidden;
+            padding: 19px;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: white;
+            box-shadow: var(--shadow-sm);
+            transition:
+                transform .32s var(--ease),
+                border-color .32s ease,
+                box-shadow .32s ease;
+        }
+
+        .role-card:hover {
+            transform: translateY(-6px);
+            border-color: #d0caff;
+            box-shadow: var(--shadow-md);
+        }
+
+        .role-icon {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            place-items: center;
+            margin-bottom: 14px;
+            border-radius: 12px;
+            background: var(--purple-soft);
+            color: var(--purple-dark);
+            font-size: 17px;
+        }
+
+        .role-card:nth-child(2) .role-icon {
+            background: var(--cyan-soft);
+            color: #168e88;
+        }
+
+        .role-card:nth-child(3) .role-icon {
+            background: var(--amber-soft);
+            color: #b47a28;
+        }
+
+        .role-card h3 {
+            margin: 0 0 5px;
+            color: var(--ink);
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        .role-card p {
+            min-height: 48px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 9px;
+            line-height: 1.7;
+        }
+
+        .role-card a {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 15px;
+            color: var(--purple-dark);
+            font-size: 9px;
+            font-weight: 900;
+        }
+
+        /* -------------------------
+           09. Skill gap matrix
+           ------------------------- */
+
+        .matrix-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--line);
+            border-radius: 19px;
+            background: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .matrix {
+            width: 100%;
+            min-width: 720px;
+            border-collapse: collapse;
+            font-size: 10px;
+        }
+
+        .matrix th,
+        .matrix td {
+            padding: 15px 17px;
+            border-bottom: 1px solid #eef0f5;
+            text-align: left;
+        }
+
+        .matrix th {
+            background: #fafbfe;
+            color: #7c879e;
+            font-size: 8px;
+            font-weight: 900;
+            letter-spacing: .9px;
+            text-transform: uppercase;
+        }
+
+        .matrix td {
+            color: #56617a;
+        }
+
+        .matrix tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .matrix td:first-child {
+            color: var(--ink);
+            font-weight: 850;
+        }
+
+        .level {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 9px;
+            font-weight: 850;
+        }
+
+        .level::before {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+            content: "";
+        }
+
+        .level--low {
+            color: #d28a35;
+        }
+
+        .level--medium {
+            color: #6b68dc;
+        }
+
+        .level--high {
+            color: #20a47b;
+        }
+
+        .gap-chip {
+            display: inline-flex;
+            padding: 5px 8px;
+            border-radius: 7px;
+            background: var(--amber-soft);
+            color: #a96c1a;
+            font-size: 8px;
+            font-weight: 900;
+        }
+
+        .gap-chip--small {
+            background: var(--green-soft);
+            color: #188a67;
+        }
+
+        /* -------------------------
+           10. Gap priority cards
+           ------------------------- */
+
+        .gap-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 22px;
+        }
+
+        .gap-card {
+            padding: 20px;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: white;
+            box-shadow: var(--shadow-sm);
+            transition: transform .3s var(--ease), box-shadow .3s ease;
+        }
+
+        .gap-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .gap-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 13px;
+        }
+
+        .gap-card h3 {
+            margin: 0 0 7px;
+            color: var(--ink);
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        .gap-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        .gap-card .next-action {
+            display: block;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid #eef0f5;
+            color: var(--purple-dark);
+            font-size: 9px;
+            font-weight: 900;
+        }
+
+        /* -------------------------
+           11. Learning sequence
+           ------------------------- */
+
+        .sequence {
+            position: relative;
+            display: grid;
+            gap: 0;
+            margin-top: 30px;
+        }
+
+        .sequence::before {
+            position: absolute;
+            top: 25px;
+            bottom: 25px;
+            left: 20px;
+            width: 2px;
+            background: linear-gradient(var(--purple), var(--cyan));
+            content: "";
+            opacity: .45;
+        }
+
+        .sequence-item {
+            position: relative;
+            display: grid;
+            grid-template-columns: 42px minmax(0, 1fr) auto;
+            align-items: start;
+            gap: 17px;
+            padding: 0 0 24px;
+        }
+
+        .sequence-marker {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border: 4px solid var(--paper);
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--purple), #5e9cf8);
+            box-shadow: 0 6px 17px rgba(117, 101, 245, .24);
+            color: white;
+            font-size: 10px;
+            font-weight: 900;
+        }
+
+        .sequence-content {
+            padding: 15px 17px;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            background: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .sequence-content h3 {
+            margin: 0 0 5px;
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .sequence-content p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        .sequence-time {
+            padding-top: 15px;
+            color: #8792a8;
+            font-size: 9px;
+            font-weight: 850;
+            white-space: nowrap;
+        }
+
+        /* -------------------------
+           12. Study sprint planner
+           ------------------------- */
+
+        .sprint-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 9px;
+            margin-top: 24px;
+        }
+
+        .sprint-day {
+            min-height: 145px;
+            padding: 13px 10px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: white;
+            transition: transform .25s var(--ease), border-color .25s ease;
+        }
+
+        .sprint-day:hover {
+            transform: translateY(-5px);
+            border-color: #cfc8ff;
+        }
+
+        .sprint-day strong {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--ink);
+            font-size: 9px;
+            font-weight: 900;
+        }
+
+        .sprint-day span {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--muted);
+            font-size: 8px;
+            line-height: 1.6;
+        }
+
+        .sprint-day em {
+            display: inline-flex;
+            padding: 4px 6px;
+            border-radius: 6px;
+            background: var(--purple-soft);
+            color: var(--purple-dark);
+            font-size: 7px;
+            font-style: normal;
+            font-weight: 900;
+        }
+
+        /* -------------------------
+           13. Evidence and portfolio
+           ------------------------- */
+
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 26px;
+        }
+
+        .evidence-card {
+            position: relative;
+            overflow: hidden;
+            min-height: 190px;
+            padding: 21px;
+            border: 1px solid var(--line);
+            border-radius: 19px;
+            background: white;
+            box-shadow: var(--shadow-sm);
+            transition: transform .35s var(--ease), box-shadow .35s ease;
+        }
+
+        .evidence-card:hover {
+            transform: translateY(-6px) rotateX(2deg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .evidence-card::after {
+            position: absolute;
+            right: -30px;
+            bottom: -45px;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: var(--purple-soft);
+            content: "";
+            opacity: .8;
+        }
+
+        .evidence-icon {
+            display: grid;
+            width: 39px;
+            height: 39px;
+            place-items: center;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            background: var(--blue-soft);
+            color: #427dc7;
+            font-size: 17px;
+        }
+
+        .evidence-card h3 {
+            position: relative;
+            z-index: 1;
+            margin: 0 0 7px;
+            color: var(--ink);
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        .evidence-card p {
+            position: relative;
+            z-index: 1;
+            max-width: 250px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        /* -------------------------
+           14. Guidance callout
+           ------------------------- */
+
+        .guidance {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 22px;
+            margin-top: 28px;
+            padding: 25px 27px;
+            border: 1px solid #e0dcff;
+            border-radius: 20px;
+            background:
+                radial-gradient(circle at 100% 0%, rgba(117, 101, 245, .10), transparent 38%),
+                linear-gradient(120deg, #f3f1ff, #effbfa);
+        }
+
+        .guidance h3 {
+            margin: 0 0 7px;
+            color: #27254e;
+            font-size: 15px;
+            font-weight: 900;
+        }
+
+        .guidance p {
+            max-width: 720px;
+            margin: 0;
+            color: #6d7191;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        /* -------------------------
+           15. FAQ accordion
+           ------------------------- */
+
+        .faq-list {
+            display: grid;
+            gap: 10px;
+            max-width: 850px;
+            margin-top: 28px;
+        }
+
+        .faq-item {
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 5px 16px rgba(20, 31, 65, .035);
+        }
+
+        .faq-item summary {
+            position: relative;
+            padding: 17px 48px 17px 19px;
+            color: var(--ink);
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 900;
+            list-style: none;
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item summary::after {
+            position: absolute;
+            top: 50%;
+            right: 18px;
+            display: grid;
+            width: 23px;
+            height: 23px;
+            place-items: center;
+            border-radius: 8px;
+            background: var(--purple-soft);
+            color: var(--purple-dark);
+            content: "+";
+            font-size: 15px;
+            transform: translateY(-50%);
+            transition: transform .25s ease;
+        }
+
+        .faq-item[open] summary::after {
+            content: "−";
+            transform: translateY(-50%) rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 19px 18px;
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.9;
+        }
+
+        /* -------------------------
+           16. CTA section
+           ------------------------- */
+
+        .cta {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            padding: 37px 40px;
+            border-radius: 27px;
+            background: linear-gradient(112deg, #6557e8, #363b9b 62%, #167f8d);
+            color: white;
+        }
+
+        .cta::before,
+        .cta::after {
+            position: absolute;
+            z-index: -1;
+            border: 1px solid rgba(255, 255, 255, .18);
+            border-radius: 50%;
+            content: "";
+        }
+
+        .cta::before {
+            top: -180px;
+            right: 17%;
+            width: 300px;
+            height: 300px;
+            box-shadow: 0 0 0 35px rgba(255, 255, 255, .035);
+        }
+
+        .cta::after {
+            right: -100px;
+            bottom: -230px;
+            width: 390px;
+            height: 390px;
+            box-shadow: 0 0 0 40px rgba(255, 255, 255, .025);
+        }
+
+        .cta h2 {
+            position: relative;
+            z-index: 1;
+            margin: 0 0 8px;
+            font-size: 25px;
+            font-weight: 900;
+            letter-spacing: -.8px;
+        }
+
+        .cta p {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0;
+            color: #e0e2ff;
+            font-size: 10px;
+        }
+
+        .cta .button {
+            position: relative;
+            z-index: 1;
+            flex: 0 0 auto;
+            background: white;
+            box-shadow: none;
+            color: #423ba5;
+        }
+
+        /* -------------------------
+           17. Footer
+           ------------------------- */
+
+        .site-footer {
+            margin-top: 78px;
+            padding: 48px 0 24px;
+            background: #0b1020;
+            color: #a8b3ca;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr repeat(3, 1fr);
+            gap: 35px;
+            padding-bottom: 34px;
+            border-bottom: 1px solid rgba(255, 255, 255, .10);
+        }
+
+        .footer-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 14px;
+            color: white;
+            font-size: 18px;
+            font-weight: 900;
+        }
+
+        .footer-brand-mark {
+            display: grid;
+            width: 32px;
+            height: 32px;
+            place-items: center;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--purple), var(--cyan));
+            color: white;
+        }
+
+        .footer-description {
+            max-width: 250px;
+            margin: 0;
+            color: #8996b0;
+            font-size: 9px;
+            line-height: 1.9;
+        }
+
+        .footer-column h3 {
+            margin: 4px 0 14px;
+            color: white;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+        }
+
+        .footer-column a {
+            display: block;
+            width: fit-content;
+            margin: 9px 0;
+            color: #9ba7c0;
+            font-size: 9px;
+            transition: color .2s ease, transform .2s ease;
+        }
+
+        .footer-column a:hover {
+            color: white;
+            transform: translateX(4px);
+        }
+
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding-top: 20px;
+            color: #74819b;
+            font-size: 8px;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-bottom a:hover {
+            color: white;
+        }
+
+        /* -------------------------
+           18. Motion system
+           ------------------------- */
+
+        @keyframes orbit {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        @keyframes breathe {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.07);
+            }
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                box-shadow: 0 0 0 5px rgba(67, 215, 206, .13);
+            }
+
+            50% {
+                box-shadow: 0 0 0 9px rgba(67, 215, 206, .035);
+            }
+        }
+
+        @keyframes grow {
+            from {
+                transform: scaleX(0);
+            }
+
+            to {
+                transform: scaleX(1);
+            }
+        }
+
+        @keyframes reveal-up {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            animation: reveal-up .75s var(--ease) both;
+        }
+
+        .delay-1 {
+            animation-delay: .10s;
+        }
+
+        .delay-2 {
+            animation-delay: .20s;
+        }
+
+        .delay-3 {
+            animation-delay: .30s;
+        }
+
+        /* -------------------------
+           19. Responsive layout
+           ------------------------- */
+
+        @media (max-width: 1050px) {
+            .nav-links {
+                gap: 13px;
+            }
+
+            .hero-grid {
+                gap: 25px;
+            }
+
+            .dashboard-layout {
+                grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr);
+            }
+        }
+
+        @media (max-width: 850px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-visual {
+                max-width: 560px;
+                width: 100%;
+                margin-inline: auto;
+            }
+
+            .dashboard-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .overview-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .role-selector,
+            .gap-grid,
+            .evidence-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .sprint-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: min(100% - 36px, var(--max-width));
+            }
+
+            .section {
+                padding-block: 56px;
+            }
+
+            .hero {
+                padding: 58px 0 72px;
+            }
+
+            .hero h1 {
+                font-size: clamp(39px, 12vw, 55px);
+                letter-spacing: -2.5px;
+            }
+
+            .hero-visual {
+                min-height: 320px;
+            }
+
+            .hero-orbit {
+                width: 285px;
+                height: 285px;
+            }
+
+            .hero-orbit--inner {
+                width: 220px;
+                height: 220px;
+            }
+
+            .hero-core {
+                width: 145px;
+                height: 145px;
+            }
+
+            .hero-core span {
+                font-size: 32px;
+            }
+
+            .floating-card {
+                width: 145px;
+                padding: 12px;
+            }
+
+            .floating-card--right {
+                width: 155px;
+            }
+
+            .floating-card--bottom {
+                width: 140px;
+            }
+
+            .overview-item {
+                padding: 16px;
+            }
+
+            .overview-item strong {
+                font-size: 18px;
+            }
+
+            .role-selector,
+            .gap-grid,
+            .evidence-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skill-row {
+                grid-template-columns: 105px minmax(80px, 1fr) 35px;
+                gap: 9px;
+            }
+
+            .panel-header,
+            .panel-body {
+                padding-inline: 17px;
+            }
+
+            .sprint-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .sequence-item {
+                grid-template-columns: 37px minmax(0, 1fr);
+                gap: 11px;
+            }
+
+            .sequence-marker {
+                width: 37px;
+                height: 37px;
+            }
+
+            .sequence-time {
+                grid-column: 2;
+                padding-top: 0;
+            }
+
+            .guidance {
+                grid-template-columns: 1fr;
+            }
+
+            .cta {
+                display: block;
+                padding: 28px;
+            }
+
+            .cta .button {
+                margin-top: 19px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 25px 18px;
+            }
+
+            .footer-bottom {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        /* -------------------------
+           20. Reduced motion support
+           ------------------------- */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- =========================================================
+         HEADER
+         ========================================================= -->
+
+    <header class="site-header">
+        <div class="container nav">
+            <a class="brand" href="index.html" aria-label="PathPilot home">
+                <span class="brand-mark">P</span>
+                <span>
+                    PathPilot
+                    <span class="brand-copy">Career intelligence platform</span>
+                </span>
+            </a>
+
+            <nav class="nav-links" aria-label="Primary navigation">
+                <a href="index.html">Overview</a>
+                <a href="careers.html">Careers</a>
+                <a href="assessment.html">Assessment</a>
+                <a href="career-comparison.html">Compare</a>
+                <a href="roadmap.html">Roadmap</a>
+                <a href="resources.html">Resources</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a class="button button--light" href="login.html">Sign in</a>
+                <a class="button" href="#gap-matrix">Analyze gaps <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- =====================================================
+             HERO
+             ===================================================== -->
+
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="reveal">
+                    <div class="hero-badge">
+                        <span class="hero-badge-dot"></span>
+                        PathPilot / Capability intelligence
+                    </div>
+
+                    <h1>
+                        Turn your skill gaps into a
+                        <span class="gradient-text">clear advantage.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Understand where you stand, identify the capabilities your target role expects,
+                        and turn the distance between the two into a focused learning strategy.
+                        Build evidence of your progress one skill at a time.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a class="button" href="#gap-matrix">Explore skill matrix <span aria-hidden="true">→</span></a>
+                        <a class="button button--light" href="learning-planner.html">Build learning plan ↗</a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <strong>06</strong>
+                            <span>Skill dimensions</span>
+                        </div>
+                        <div class="hero-stat">
+                            <strong>03</strong>
+                            <span>Priority areas</span>
+                        </div>
+                        <div class="hero-stat">
+                            <strong>90 days</strong>
+                            <span>Sample horizon</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual" aria-label="Decorative animated skill analysis dashboard">
+                    <div class="hero-glow"></div>
+                    <div class="hero-orbit">
+                        <span class="hero-orbit-dot"></span>
+                    </div>
+                    <div class="hero-orbit hero-orbit--inner"></div>
+
+                    <div class="hero-core">
+                        <span>Grow.</span>
+                    </div>
+
+                    <div class="floating-card floating-card--top">
+                        <div class="floating-label">Capability profile</div>
+                        <div class="floating-value">Structured</div>
+                        <div class="floating-sub">A clearer view of your next step</div>
+                        <div class="floating-bars" aria-hidden="true">
+                            <i style="height: 35%"></i>
+                            <i style="height: 55%"></i>
+                            <i style="height: 43%"></i>
+                            <i style="height: 78%"></i>
+                            <i style="height: 65%"></i>
+                            <i style="height: 95%"></i>
+                        </div>
+                    </div>
+
+                    <div class="floating-card floating-card--right">
+                        <div class="floating-label">Learning direction</div>
+                        <div class="floating-value">Focused</div>
+                        <div class="floating-sub">Prioritize skills with the highest impact</div>
+                    </div>
+
+                    <div class="floating-card floating-card--bottom">
+                        <div class="floating-label">Your next move</div>
+                        <div class="floating-value">Build</div>
+                        <div class="floating-sub">Learn · Apply · Prove</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             OVERVIEW STRIP
+             ===================================================== -->
+
+        <div class="container overview-strip" aria-label="Skill gap overview">
+            <div class="overview-item">
+                <strong>06</strong>
+                <span>Core skill groups</span>
+            </div>
+            <div class="overview-item">
+                <strong>03</strong>
+                <span>High priority gaps</span>
+            </div>
+            <div class="overview-item">
+                <strong>12 weeks</strong>
+                <span>Illustrative plan</span>
+            </div>
+            <div class="overview-item">
+                <strong>01</strong>
+                <span>Target career profile</span>
+            </div>
+        </div>
+
+        <!-- =====================================================
+             SKILL PROFILE DASHBOARD
+             ===================================================== -->
+
+        <section class="section">
+            <div class="container">
+                <div class="eyebrow">01 / Capability overview</div>
+                <h2 class="section-title">Your skills, viewed as a system.</h2>
+                <p class="section-copy">
+                    A useful skill gap analysis looks beyond a single score. It separates foundational
+                    knowledge, technical ability, practical application and professional habits so
+                    that your learning effort has a clear direction.
+                </p>
+
+                <div class="dashboard-layout">
+                    <article class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3 class="panel-title">Current capability snapshot</h3>
+                                <p class="panel-subtitle">Illustrative profile for a software engineering pathway</p>
+                            </div>
+                            <span class="pill pill--purple">Sample profile</span>
+                        </div>
+
+                        <div class="panel-body">
+                            <div class="skill-row">
+                                <div>
+                                    <span class="skill-name">Programming</span>
+                                    <span class="skill-category">Technical foundation</span>
+                                </div>
+                                <div class="skill-track"><span style="width: 72%"></span></div>
+                                <span class="skill-score">72%</span>
+                            </div>
+
+                            <div class="skill-row">
+                                <div>
+                                    <span class="skill-name">Data structures</span>
+                                    <span class="skill-category">Problem solving</span>
+                                </div>
+                                <div class="skill-track"><span style="width: 58%"></span></div>
+                                <span class="skill-score">58%</span>
+                            </div>
+
+                            <div class="skill-row">
+                                <div>
+                                    <span class="skill-name">Databases</span>
+                                    <span class="skill-category">Data management</span>
+                                </div>
+                                <div class="skill-track"><span style="width: 45%"></span></div>
+                                <span class="skill-score">45%</span>
+                            </div>
+
+                            <div class="skill-row">
+                                <div>
+                                    <span class="skill-name">Web development</span>
+                                    <span class="skill-category">Product engineering</span>
+                                </div>
+                                <div class="skill-track"><span style="width: 67%"></span></div>
+                                <span class="skill-score">67%</span>
+                            </div>
+
+                            <div class="skill-row">
+                                <div>
+                                    <span class="skill-name">Version control</span>
+                                    <span class="skill-category">Engineering workflow</span>
+                                </div>
+                                <div class="skill-track"><span style="width: 38%"></span></div>
+                                <span class="skill-score">38%</span>
+                            </div>
+
+                            <div class="skill-row">
+                                <div>
+                                    <span class="skill-name">Communication</span>
+                                    <span class="skill-category">Professional practice</span>
+                                </div>
+                                <div class="skill-track"><span style="width: 76%"></span></div>
+                                <span class="skill-score">76%</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <aside class="score-card">
+                        <div class="score-label">Illustrative readiness index</div>
+                        <div class="score-number">64<small>/100</small></div>
+                        <p class="score-description">
+                            A sample score to demonstrate the visual system. Replace it with a real
+                            assessment when application logic is added.
+                        </p>
+
+                        <div class="score-meter">
+                            <span></span>
+                        </div>
+
+                        <div class="score-foot">
+                            <span>Current profile</span>
+                            <span>64%</span>
+                        </div>
+
+                        <div class="priority-list">
+                            <div class="priority-item">
+                                <span class="priority-number">01</span>
+                                <div>
+                                    <strong>Version control workflow</strong>
+                                    <span>Build consistent Git practice</span>
+                                </div>
+                            </div>
+
+                            <div class="priority-item">
+                                <span class="priority-number">02</span>
+                                <div>
+                                    <strong>Database fundamentals</strong>
+                                    <span>Strengthen SQL and data modelling</span>
+                                </div>
+                            </div>
+
+                            <div class="priority-item">
+                                <span class="priority-number">03</span>
+                                <div>
+                                    <strong>Data structures</strong>
+                                    <span>Improve implementation and analysis</span>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TARGET CAREER
+             ===================================================== -->
+
+        <section class="section section--compact">
+            <div class="container">
+                <div class="eyebrow">02 / Target role</div>
+                <h2 class="section-title">Choose the destination before planning the route.</h2>
+                <p class="section-copy">
+                    Different careers demand different combinations of technical depth, practical
+                    experience and professional capability. Explore a target role before comparing
+                    your current skills against its expectations.
+                </p>
+
+                <div class="role-selector">
+                    <article class="role-card">
+                        <div class="role-icon">⌘</div>
+                        <h3>Software Engineer</h3>
+                        <p>Programming, algorithms, databases, system design, testing and collaborative delivery.</p>
+                        <a href="career-comparison.html">Compare this role <span>↗</span></a>
+                    </article>
+
+                    <article class="role-card">
+                        <div class="role-icon">◈</div>
+                        <h3>AI / ML Engineer</h3>
+                        <p>Mathematics, statistics, programming, model development, evaluation and deployment.</p>
+                        <a href="career-comparison.html">Compare this role <span>↗</span></a>
+                    </article>
+
+                    <article class="role-card">
+                        <div class="role-icon">⬡</div>
+                        <h3>Cybersecurity Analyst</h3>
+                        <p>Networking, operating systems, threat analysis, security tooling and incident response.</p>
+                        <a href="career-comparison.html">Compare this role <span>↗</span></a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SKILL GAP MATRIX
+             ===================================================== -->
+
+        <section class="section" id="gap-matrix">
+            <div class="container">
+                <div class="eyebrow">03 / Skill gap matrix</div>
+                <h2 class="section-title">See the distance between current and target.</h2>
+                <p class="section-copy">
+                    The matrix below demonstrates how a capability gap can be documented. The
+                    levels are examples only; they are not generated from an actual user assessment.
+                </p>
+
+                <div class="matrix-wrap" style="margin-top: 28px;">
+                    <table class="matrix">
+                        <thead>
+                            <tr>
+                                <th>Skill area</th>
+                                <th>Current level</th>
+                                <th>Target level</th>
+                                <th>Gap status</th>
+                                <th>Recommended focus</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Programming fundamentals</td>
+                                <td><span class="level level--medium">Intermediate</span></td>
+                                <td><span class="level level--high">Advanced</span></td>
+                                <td><span class="gap-chip">Moderate gap</span></td>
+                                <td>Write modular, testable code</td>
+                            </tr>
+                            <tr>
+                                <td>Data structures & algorithms</td>
+                                <td><span class="level level--medium">Intermediate</span></td>
+                                <td><span class="level level--high">Advanced</span></td>
+                                <td><span class="gap-chip">High priority</span></td>
+                                <td>Practice complexity and patterns</td>
+                            </tr>
+                            <tr>
+                                <td>Database design</td>
+                                <td><span class="level level--low">Beginner</span></td>
+                                <td><span class="level level--medium">Intermediate</span></td>
+                                <td><span class="gap-chip">Moderate gap</span></td>
+                                <td>SQL, joins and normalization</td>
+                            </tr>
+                            <tr>
+                                <td>Version control</td>
+                                <td><span class="level level--low">Beginner</span></td>
+                                <td><span class="level level--medium">Intermediate</span></td>
+                                <td><span class="gap-chip">High priority</span></td>
+                                <td>Branching, commits and pull requests</td>
+                            </tr>
+                            <tr>
+                                <td>Web application development</td>
+                                <td><span class="level level--medium">Intermediate</span></td>
+                                <td><span class="level level--high">Advanced</span></td>
+                                <td><span class="gap-chip">Moderate gap</span></td>
+                                <td>Build and deploy complete projects</td>
+                            </tr>
+                            <tr>
+                                <td>Technical communication</td>
+                                <td><span class="level level--high">Advanced</span></td>
+                                <td><span class="level level--high">Advanced</span></td>
+                                <td><span class="gap-chip gap-chip--small">Near target</span></td>
+                                <td>Maintain documentation quality</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="gap-grid">
+                    <article class="gap-card">
+                        <div class="gap-card-top">
+                            <span class="pill pill--amber">Priority 01</span>
+                            <span class="pill">Technical</span>
+                        </div>
+                        <h3>Data structures & algorithms</h3>
+                        <p>Develop a repeatable problem-solving routine. Track patterns, complexity analysis, implementation quality and revision.</p>
+                        <span class="next-action">Next action: complete a focused problem set ↗</span>
+                    </article>
+
+                    <article class="gap-card">
+                        <div class="gap-card-top">
+                            <span class="pill pill--amber">Priority 02</span>
+                            <span class="pill">Workflow</span>
+                        </div>
+                        <h3>Version control</h3>
+                        <p>Use Git in every project. Practise meaningful commits, branches, merge conflict resolution and repository documentation.</p>
+                        <span class="next-action">Next action: publish a structured repository ↗</span>
+                    </article>
+
+                    <article class="gap-card">
+                        <div class="gap-card-top">
+                            <span class="pill pill--purple">Priority 03</span>
+                            <span class="pill">Data</span>
+                        </div>
+                        <h3>Database fundamentals</h3>
+                        <p>Strengthen relational modelling, SQL queries, joins, constraints, normalization and safe data handling.</p>
+                        <span class="next-action">Next action: design a small relational schema ↗</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             LEARNING SEQUENCE
+             ===================================================== -->
+
+        <section class="section section--compact">
+            <div class="container">
+                <div class="eyebrow">04 / Recommended sequence</div>
+                <h2 class="section-title">A learning sequence that compounds.</h2>
+                <p class="section-copy">
+                    Prioritize prerequisites first, then move toward integration and proof of work.
+                    This sample sequence is a planning aid rather than a guaranteed time estimate.
+                </p>
+
+                <div class="sequence">
+                    <div class="sequence-item">
+                        <div class="sequence-marker">01</div>
+                        <div class="sequence-content">
+                            <h3>Reinforce the foundations</h3>
+                            <p>Review programming concepts, core data structures, algorithm analysis and problem decomposition.</p>
+                        </div>
+                        <div class="sequence-time">Weeks 01–03</div>
+                    </div>
+
+                    <div class="sequence-item">
+                        <div class="sequence-marker">02</div>
+                        <div class="sequence-content">
+                            <h3>Build practical engineering workflow</h3>
+                            <p>Use Git consistently, structure repositories, write clear documentation and practise basic testing.</p>
+                        </div>
+                        <div class="sequence-time">Weeks 04–05</div>
+                    </div>
+
+                    <div class="sequence-item">
+                        <div class="sequence-marker">03</div>
+                        <div class="sequence-content">
+                            <h3>Develop database and application skills</h3>
+                            <p>Model relational data, write SQL queries and connect the concepts through a small application.</p>
+                        </div>
+                        <div class="sequence-time">Weeks 06–09</div>
+                    </div>
+
+                    <div class="sequence-item">
+                        <div class="sequence-marker">04</div>
+                        <div class="sequence-content">
+                            <h3>Produce evidence of capability</h3>
+                            <p>Complete a portfolio project, test its main workflows, document design decisions and publish the result.</p>
+                        </div>
+                        <div class="sequence-time">Weeks 10–12</div>
+                    </div>
+                </div>
+
+                <div class="guidance">
+                    <div>
+                        <h3>Make the plan measurable.</h3>
+                        <p>
+                            Replace broad intentions such as “learn databases” with observable outcomes:
+                            design three related tables, write ten meaningful queries, explain normalization
+                            and demonstrate the result in a working project.
+                        </p>
+                    </div>
+                    <a class="button button--outline" href="learning-planner.html">Open learning planner ↗</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             WEEKLY SPRINT
+             ===================================================== -->
+
+        <section class="section">
+            <div class="container">
+                <div class="eyebrow">05 / Weekly execution</div>
+                <h2 class="section-title">Turn learning into a repeatable weekly rhythm.</h2>
+                <p class="section-copy">
+                    A sample seven-day sprint balances concept study, deliberate practice,
+                    implementation and review. Adjust the duration and workload to your real schedule.
+                </p>
+
+                <div class="sprint-grid">
+                    <article class="sprint-day">
+                        <strong>Monday</strong>
+                        <span>Study one core concept</span>
+                        <span>Write concise notes</span>
+                        <em>LEARN</em>
+                    </article>
+
+                    <article class="sprint-day">
+                        <strong>Tuesday</strong>
+                        <span>Solve focused exercises</span>
+                        <span>Review mistakes</span>
+                        <em>PRACTISE</em>
+                    </article>
+
+                    <article class="sprint-day">
+                        <strong>Wednesday</strong>
+                        <span>Implement a small feature</span>
+                        <span>Test edge cases</span>
+                        <em>BUILD</em>
+                    </article>
+
+                    <article class="sprint-day">
+                        <strong>Thursday</strong>
+                        <span>Study a deeper topic</span>
+                        <span>Explain the concept</span>
+                        <em>DEEPEN</em>
+                    </article>
+
+                    <article class="sprint-day">
+                        <strong>Friday</strong>
+                        <span>Integrate your work</span>
+                        <span>Commit changes</span>
+                        <em>INTEGRATE</em>
+                    </article>
+
+                    <article class="sprint-day">
+                        <strong>Saturday</strong>
+                        <span>Work on portfolio project</span>
+                        <span>Document progress</span>
+                        <em>PROVE</em>
+                    </article>
+
+                    <article class="sprint-day">
+                        <strong>Sunday</strong>
+                        <span>Review the week</span>
+                        <span>Plan the next sprint</span>
+                        <em>REFLECT</em>
+                    </article>
+                </div>
+
+                <div style="margin-top: 22px;">
+                    <a class="button" href="learning-planner.html">Create a personal learning plan ↗</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             EVIDENCE AND PORTFOLIO
+             ===================================================== -->
+
+        <section class="section section--compact">
+            <div class="container">
+                <div class="eyebrow">06 / Evidence of capability</div>
+                <h2 class="section-title">A skill becomes credible when you can demonstrate it.</h2>
+                <p class="section-copy">
+                    Hiring teams need more than a list of technologies. Build tangible evidence that
+                    shows how you reason, implement, test, communicate and improve.
+                </p>
+
+                <div class="evidence-grid">
+                    <article class="evidence-card">
+                        <div class="evidence-icon">⌘</div>
+                        <h3>Code repositories</h3>
+                        <p>Show readable code, meaningful commit history, clear project structure, documentation and test coverage.</p>
+                    </article>
+
+                    <article class="evidence-card">
+                        <div class="evidence-icon">◇</div>
+                        <h3>Deployed projects</h3>
+                        <p>Demonstrate an end-to-end product with a clear purpose, usable interface and documented technical decisions.</p>
+                    </article>
+
+                    <article class="evidence-card">
+                        <div class="evidence-icon">▤</div>
+                        <h3>Technical write-ups</h3>
+                        <p>Explain the problem, constraints, architecture, trade-offs, debugging process and lessons learned.</p>
+                    </article>
+                </div>
+
+                <div class="guidance">
+                    <div>
+                        <h3>Need project ideas connected to your skill gaps?</h3>
+                        <p>Choose a project that forces you to apply the exact capabilities you are trying to strengthen.</p>
+                    </div>
+                    <a class="button button--outline" href="project-builder.html">Open project builder ↗</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             FAQ
+             ===================================================== -->
+
+        <section class="section">
+            <div class="container">
+                <div class="eyebrow">07 / Frequently asked questions</div>
+                <h2 class="section-title">Make your next learning decision with confidence.</h2>
+                <p class="section-copy">
+                    A few practical principles for interpreting skill gaps and turning them into action.
+                </p>
+
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>What exactly is a skill gap?</summary>
+                        <div class="faq-answer">
+                            A skill gap is the difference between the capability you can currently
+                            demonstrate and the capability expected for a specific role or task.
+                            It should be described in observable terms rather than vague labels.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Should I learn every skill listed in a job description?</summary>
+                        <div class="faq-answer">
+                            No. Separate essential requirements from preferred or specialized skills.
+                            Start with the foundations that appear repeatedly across relevant roles,
+                            then add specialized capabilities based on your chosen direction.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>How do I measure my current skill level?</summary>
+                        <div class="faq-answer">
+                            Use evidence: solve problems without copying, build small applications,
+                            explain concepts clearly, debug unfamiliar issues and review your work
+                            against reliable role expectations.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>How many skills should I focus on at once?</summary>
+                        <div class="faq-answer">
+                            Keep the active priority list small enough to execute. One or two
+                            demanding technical goals plus a supporting workflow habit is often
+                            easier to sustain than trying to learn everything simultaneously.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Does this page calculate my real skill gap?</summary>
+                        <div class="faq-answer">
+                            No. This HTML and CSS page presents an illustrative sample profile.
+                            Real user-specific assessment, dynamic scoring, saved progress and
+                            personalized recommendations require application logic and data storage.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             FINAL CTA
+             ===================================================== -->
+
+        <section class="container section--compact">
+            <div class="cta">
+                <div>
+                    <h2>Build the capability. Then prove it.</h2>
+                    <p>Turn your highest-priority gaps into focused learning tasks and practical portfolio evidence.</p>
+                </div>
+                <a class="button" href="roadmap.html">Continue to my roadmap ↗</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a class="footer-brand" href="index.html">
+                        <span class="footer-brand-mark">P</span>
+                        PathPilot
+                    </a>
+                    <p class="footer-description">
+                        A structured career planning experience designed to connect self-discovery,
+                        capability building and practical professional growth.
+                    </p>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <a href="index.html">Overview</a>
+                    <a href="careers.html">Career library</a>
+                    <a href="career-comparison.html">Career comparison</a>
+                    <a href="assessment.html">Assessment</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Build</h3>
+                    <a href="skill-gap.html">Skill gap analyzer</a>
+                    <a href="learning-planner.html">Learning planner</a>
+                    <a href="project-builder.html">Project builder</a>
+                    <a href="roadmap.html">Career roadmap</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Account</h3>
+                    <a href="login.html">Sign in</a>
+                    <a href="register.html">Create account</a>
+                    <a href="resources.html">Learning resources</a>
+                    <a href="#main-content">Back to top ↑</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 PathPilot. Personal Career Roadmap Builder.</span>
+                <div class="footer-bottom-links">
+                    <a href="#main-content">Back to top</a>
+                    <a href="resources.html">Resources</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="js/api.js"></script>
+    <script src="js/skill-gap.js"></script>
+</body>
+</html>

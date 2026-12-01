@@ -1,0 +1,3253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1020">
+    <meta name="description" content="PathPilot Project Builder — transform career skills into practical projects and portfolio evidence.">
+    <title>Project Builder | PathPilot</title>
+
+    <style>
+        /* =========================================================
+           PATHPILOT — PROJECT & EXPERIENCE BUILDER
+           Standalone HTML document with embedded CSS.
+           Native HTML interactions; no JavaScript or CSS framework.
+           ========================================================= */
+
+        /* =========================================================
+           01. DESIGN TOKENS
+           ========================================================= */
+
+        :root {
+            color-scheme: light;
+
+            --ink: #151a2e;
+            --ink-soft: #35405c;
+            --muted: #78839a;
+            --muted-2: #9aa4b8;
+
+            --paper: #f5f7fc;
+            --surface: #ffffff;
+            --surface-soft: #fafbff;
+            --line: #e7eaf2;
+            --line-strong: #d8deeb;
+
+            --navy: #0b1020;
+            --navy-2: #121a32;
+            --navy-3: #20264a;
+
+            --purple: #7565f5;
+            --purple-dark: #5949d5;
+            --purple-soft: #efedff;
+
+            --cyan: #43d7ce;
+            --cyan-dark: #168e87;
+            --cyan-soft: #e8fbf8;
+
+            --blue: #6ea8ff;
+            --blue-soft: #edf5ff;
+
+            --green: #35bd91;
+            --green-dark: #188a67;
+            --green-soft: #e9faf4;
+
+            --amber: #f3b75f;
+            --amber-dark: #a66c19;
+            --amber-soft: #fff6e8;
+
+            --rose: #ed7895;
+            --rose-soft: #fff0f4;
+
+            --shadow-xs: 0 4px 14px rgba(24, 34, 68, .045);
+            --shadow-sm: 0 8px 24px rgba(24, 34, 68, .06);
+            --shadow-md: 0 18px 48px rgba(24, 34, 68, .10);
+            --shadow-lg: 0 28px 80px rgba(14, 22, 49, .17);
+
+            --radius-xs: 9px;
+            --radius-sm: 13px;
+            --radius-md: 18px;
+            --radius-lg: 25px;
+            --radius-xl: 32px;
+
+            --ease: cubic-bezier(.2, .75, .25, 1);
+            --max-width: 1200px;
+        }
+
+        /* =========================================================
+           02. RESET AND DOCUMENT FOUNDATIONS
+           ========================================================= */
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            min-width: 320px;
+            margin: 0;
+            overflow-x: hidden;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            line-height: 1.65;
+        }
+
+        body,
+        button,
+        input,
+        select,
+        textarea {
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        button,
+        a,
+        label,
+        summary {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        ::selection {
+            background: #dcd7ff;
+            color: #241c6d;
+        }
+
+        :focus-visible {
+            outline: 3px solid rgba(117, 101, 245, .55);
+            outline-offset: 4px;
+        }
+
+        /* =========================================================
+           03. ACCESSIBILITY UTILITIES
+           ========================================================= */
+
+        .skip-link {
+            position: absolute;
+            top: 12px;
+            left: -9999px;
+            z-index: 1000;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: white;
+            color: var(--ink);
+            box-shadow: var(--shadow-md);
+        }
+
+        .skip-link:focus {
+            left: 12px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* =========================================================
+           04. GLOBAL LAYOUT UTILITIES
+           ========================================================= */
+
+        .container {
+            width: min(var(--max-width), calc(100% - 56px));
+            margin-inline: auto;
+        }
+
+        .section {
+            padding-block: 76px;
+        }
+
+        .section--compact {
+            padding-block: 48px;
+        }
+
+        .section--tight {
+            padding-block: 30px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 25px;
+            margin-bottom: 28px;
+        }
+
+        .section-heading__main {
+            max-width: 770px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--purple-dark);
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1.7px;
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            width: 22px;
+            height: 2px;
+            border-radius: 99px;
+            background: currentColor;
+            content: "";
+        }
+
+        .section-title {
+            margin: 12px 0;
+            color: var(--ink);
+            font-size: clamp(29px, 4vw, 43px);
+            font-weight: 950;
+            letter-spacing: -1.8px;
+            line-height: 1.13;
+        }
+
+        .section-copy {
+            max-width: 720px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .gradient-text {
+            background: linear-gradient(100deg, #b8adff 0%, #71e8dc 90%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 11px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: white;
+            color: var(--muted);
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+        }
+
+        .pill--purple {
+            border-color: #e3dfff;
+            background: var(--purple-soft);
+            color: var(--purple-dark);
+        }
+
+        .pill--cyan {
+            border-color: #d3f3ef;
+            background: var(--cyan-soft);
+            color: var(--cyan-dark);
+        }
+
+        .pill--green {
+            border-color: #d4f3e7;
+            background: var(--green-soft);
+            color: var(--green-dark);
+        }
+
+        .pill--amber {
+            border-color: #f8e7c8;
+            background: var(--amber-soft);
+            color: var(--amber-dark);
+        }
+
+        .button {
+            display: inline-flex;
+            min-height: 44px;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 12px 18px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            background: linear-gradient(110deg, var(--purple), #568ff8);
+            box-shadow: 0 11px 28px rgba(103, 91, 230, .25);
+            color: white;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 900;
+            transition:
+                transform .3s var(--ease),
+                box-shadow .3s var(--ease),
+                filter .3s ease;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 17px 36px rgba(103, 91, 230, .34);
+            filter: saturate(1.12);
+        }
+
+        .button:active {
+            transform: translateY(-1px) scale(.99);
+        }
+
+        .button--dark {
+            background: var(--navy-3);
+            box-shadow: 0 10px 25px rgba(15, 24, 52, .18);
+        }
+
+        .button--light {
+            border-color: rgba(255, 255, 255, .22);
+            background: rgba(255, 255, 255, .08);
+            box-shadow: none;
+            color: #f4f5ff;
+            backdrop-filter: blur(12px);
+        }
+
+        .button--outline {
+            border-color: var(--line-strong);
+            background: white;
+            box-shadow: none;
+            color: var(--ink-soft);
+        }
+
+        .button--outline:hover {
+            border-color: #c8c1ff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* =========================================================
+           05. HEADER AND PRIMARY NAVIGATION
+           ========================================================= */
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+            background: rgba(10, 15, 31, .89);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .nav {
+            display: flex;
+            min-height: 72px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 22px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            color: white;
+            font-size: 19px;
+            font-weight: 950;
+            letter-spacing: -.8px;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 37px;
+            height: 37px;
+            place-items: center;
+            border-radius: 13px;
+            background: linear-gradient(135deg, var(--purple), var(--cyan));
+            box-shadow: 0 8px 24px rgba(117, 101, 245, .35);
+            color: white;
+            font-size: 17px;
+            font-weight: 950;
+        }
+
+        .brand-copy {
+            display: block;
+            margin-top: -4px;
+            color: #9ba7c0;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1.9px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            color: #b6c0d5;
+            font-size: 10px;
+            font-weight: 850;
+        }
+
+        .nav-links a {
+            position: relative;
+            padding-block: 9px;
+            transition: color .25s ease;
+        }
+
+        .nav-links a::after {
+            position: absolute;
+            right: 0;
+            bottom: 2px;
+            left: 0;
+            height: 2px;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--purple), var(--cyan));
+            content: "";
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .3s var(--ease);
+        }
+
+        .nav-links a:hover,
+        .nav-links a[aria-current="page"] {
+            color: white;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a[aria-current="page"]::after {
+            transform: scaleX(1);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .nav-actions .button {
+            min-height: 37px;
+            padding: 9px 14px;
+            font-size: 10px;
+        }
+
+        /* =========================================================
+           06. HERO SECTION
+           ========================================================= */
+
+        .hero {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            padding: 78px 0 88px;
+            background:
+                radial-gradient(ellipse at 83% 10%, rgba(107, 91, 235, .32), transparent 35%),
+                radial-gradient(ellipse at 8% 95%, rgba(39, 189, 183, .20), transparent 34%),
+                linear-gradient(128deg, #0b1020 0%, #121b35 58%, #19183e 100%);
+            color: white;
+        }
+
+        .hero::before,
+        .hero::after {
+            position: absolute;
+            z-index: -1;
+            border: 1px solid rgba(170, 163, 255, .13);
+            border-radius: 50%;
+            content: "";
+            pointer-events: none;
+        }
+
+        .hero::before {
+            top: -300px;
+            right: -130px;
+            width: 650px;
+            height: 650px;
+            animation: orbit 42s linear infinite;
+        }
+
+        .hero::after {
+            top: -360px;
+            right: -190px;
+            width: 770px;
+            height: 770px;
+            border-color: rgba(67, 215, 206, .10);
+            animation: orbit 58s linear infinite reverse;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.04fr) minmax(360px, .96fr);
+            align-items: center;
+            gap: 52px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 12px;
+            border: 1px solid rgba(255, 255, 255, .17);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .06);
+            color: #d4d2ff;
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            backdrop-filter: blur(12px);
+        }
+
+        .hero-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 0 5px rgba(67, 215, 206, .13);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .hero h1 {
+            max-width: 720px;
+            margin: 23px 0 18px;
+            font-size: clamp(42px, 5.7vw, 70px);
+            font-weight: 950;
+            letter-spacing: -3.4px;
+            line-height: 1.04;
+        }
+
+        .hero-description {
+            max-width: 600px;
+            margin: 0;
+            color: #aeb9d0;
+            font-size: 14px;
+            line-height: 1.95;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 11px;
+            margin-top: 29px;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 35px;
+        }
+
+        .hero-meta strong {
+            display: block;
+            color: white;
+            font-size: 19px;
+            font-weight: 950;
+        }
+
+        .hero-meta span {
+            display: block;
+            color: #8f9bb5;
+            font-size: 8px;
+            font-weight: 850;
+            letter-spacing: .9px;
+            text-transform: uppercase;
+        }
+
+        /* =========================================================
+           07. HERO PROJECT CANVAS VISUAL
+           ========================================================= */
+
+        .hero-visual {
+            position: relative;
+            display: grid;
+            min-height: 435px;
+            place-items: center;
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 310px;
+            height: 310px;
+            border-radius: 50%;
+            background: rgba(117, 101, 245, .35);
+            filter: blur(78px);
+            animation: breathe 5s ease-in-out infinite;
+        }
+
+        .hero-orbit {
+            position: absolute;
+            width: 370px;
+            height: 370px;
+            border: 1px solid rgba(255, 255, 255, .15);
+            border-radius: 50%;
+            animation: orbit 34s linear infinite;
+        }
+
+        .hero-orbit--inner {
+            width: 275px;
+            height: 275px;
+            border-style: dashed;
+            border-color: rgba(67, 215, 206, .23);
+            animation-direction: reverse;
+            animation-duration: 27s;
+        }
+
+        .orbit-point {
+            position: absolute;
+            top: 48px;
+            left: 80px;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 20px var(--cyan);
+        }
+
+        .hero-core {
+            position: relative;
+            display: grid;
+            width: 174px;
+            height: 174px;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, .30);
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 22%, #c0baff, #7565f5 42%, #29275f 78%);
+            box-shadow:
+                0 0 0 15px rgba(117, 101, 245, .12),
+                0 0 70px rgba(117, 101, 245, .55),
+                inset 0 2px 24px rgba(255, 255, 255, .35);
+            animation: breathe 4.4s ease-in-out infinite;
+        }
+
+        .hero-core span {
+            color: white;
+            font-size: 33px;
+            font-weight: 950;
+            letter-spacing: -2px;
+        }
+
+        .floating-card {
+            position: absolute;
+            width: 178px;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, .18);
+            border-radius: 17px;
+            background: rgba(255, 255, 255, .09);
+            box-shadow: 0 18px 55px rgba(0, 0, 0, .24);
+            backdrop-filter: blur(20px);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-card--top {
+            top: 14px;
+            left: -3px;
+        }
+
+        .floating-card--right {
+            right: -3px;
+            bottom: 42px;
+            width: 190px;
+            animation-delay: -2s;
+        }
+
+        .floating-card--bottom {
+            bottom: 0;
+            left: 20px;
+            width: 155px;
+            animation-delay: -4s;
+        }
+
+        .floating-label {
+            color: #aab6cf;
+            font-size: 8px;
+            font-weight: 900;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .floating-value {
+            margin: 5px 0 2px;
+            color: white;
+            font-size: 18px;
+            font-weight: 950;
+        }
+
+        .floating-copy {
+            color: #93a0ba;
+            font-size: 8px;
+        }
+
+        .floating-progress {
+            height: 6px;
+            margin-top: 10px;
+            overflow: hidden;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, .15);
+        }
+
+        .floating-progress span {
+            display: block;
+            width: 76%;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--purple), var(--cyan));
+            animation: grow 1.4s var(--ease) both;
+        }
+
+        /* =========================================================
+           08. OVERVIEW METRICS
+           ========================================================= */
+
+        .metric-strip {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            margin-top: -27px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 19px;
+            background: var(--line);
+            box-shadow: var(--shadow-md);
+        }
+
+        .metric {
+            padding: 20px 22px;
+            background: white;
+        }
+
+        .metric strong {
+            display: block;
+            color: var(--ink);
+            font-size: 21px;
+            font-weight: 950;
+        }
+
+        .metric span {
+            color: var(--muted);
+            font-size: 8px;
+            font-weight: 850;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+        }
+
+        /* =========================================================
+           09. PROJECT BRIEF WORKSPACE
+           ========================================================= */
+
+        .workspace {
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr);
+            align-items: start;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .panel {
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            background: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 22px 23px 17px;
+            border-bottom: 1px solid #eef0f5;
+        }
+
+        .panel-title {
+            margin: 0;
+            color: var(--ink);
+            font-size: 15px;
+            font-weight: 950;
+        }
+
+        .panel-subtitle {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 9px;
+        }
+
+        .panel-body {
+            padding: 22px 23px 24px;
+        }
+
+        .brief-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .field {
+            display: grid;
+            gap: 7px;
+        }
+
+        .field--full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            color: #4c5871;
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            min-height: 43px;
+            padding: 10px 12px;
+            border: 1px solid var(--line-strong);
+            border-radius: 11px;
+            outline: none;
+            background: #fbfcff;
+            color: var(--ink);
+            font-size: 10px;
+            transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+        }
+
+        .field textarea {
+            min-height: 94px;
+            resize: vertical;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            border-color: #a9a0ff;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(117, 101, 245, .10);
+        }
+
+        .field-help {
+            color: #9aa4b8;
+            font-size: 8px;
+        }
+
+        .brief-form .button {
+            grid-column: 1 / -1;
+            justify-self: start;
+        }
+
+        .brief-side {
+            position: relative;
+            overflow: hidden;
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            background:
+                radial-gradient(circle at 100% 0%, rgba(67, 215, 206, .18), transparent 40%),
+                linear-gradient(145deg, #17172f, #22264c);
+            color: white;
+        }
+
+        .brief-side::after {
+            position: absolute;
+            right: -75px;
+            bottom: -85px;
+            width: 220px;
+            height: 220px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 50%;
+            box-shadow: 0 0 0 25px rgba(255, 255, 255, .035), 0 0 0 55px rgba(255, 255, 255, .025);
+            content: "";
+        }
+
+        .brief-side__eyebrow {
+            color: #aeb8d0;
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+        }
+
+        .brief-side h3 {
+            margin: 13px 0 8px;
+            color: white;
+            font-size: 25px;
+            font-weight: 950;
+            letter-spacing: -.9px;
+        }
+
+        .brief-side p {
+            max-width: 230px;
+            margin: 0;
+            color: #aab6cf;
+            font-size: 9px;
+            line-height: 1.9;
+        }
+
+        .brief-side__list {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            gap: 9px;
+            margin-top: 21px;
+        }
+
+        .brief-side__item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, .10);
+            border-radius: 11px;
+            background: rgba(255, 255, 255, .055);
+        }
+
+        .brief-side__number {
+            display: grid;
+            width: 23px;
+            height: 23px;
+            flex: 0 0 23px;
+            place-items: center;
+            border-radius: 7px;
+            background: rgba(117, 101, 245, .28);
+            color: #dedaff;
+            font-size: 8px;
+            font-weight: 950;
+        }
+
+        .brief-side__item strong {
+            display: block;
+            color: white;
+            font-size: 8px;
+        }
+
+        .brief-side__item span {
+            display: block;
+            color: #9da9c3;
+            font-size: 7px;
+        }
+
+        /* =========================================================
+           10. PROJECT CATEGORY FILTER
+           ========================================================= */
+
+        .filter-system {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 25px 0 20px;
+        }
+
+        .filter-system input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .filter-system label {
+            display: inline-flex;
+            min-height: 35px;
+            align-items: center;
+            padding: 8px 13px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: white;
+            color: #78839a;
+            cursor: pointer;
+            font-size: 8px;
+            font-weight: 900;
+            transition: all .25s ease;
+        }
+
+        .filter-system label:hover {
+            transform: translateY(-2px);
+            border-color: #c9c2ff;
+            color: var(--purple-dark);
+        }
+
+        #filter-all:checked ~ .filter-system label[for="filter-all"],
+        #filter-web:checked ~ .filter-system label[for="filter-web"],
+        #filter-data:checked ~ .filter-system label[for="filter-data"],
+        #filter-systems:checked ~ .filter-system label[for="filter-systems"],
+        #filter-security:checked ~ .filter-system label[for="filter-security"] {
+            border-color: transparent;
+            background: linear-gradient(110deg, var(--purple), #568ff8);
+            color: white;
+            box-shadow: 0 7px 18px rgba(103, 91, 230, .20);
+        }
+
+        /* =========================================================
+           11. PROJECT IDEA GRID
+           ========================================================= */
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .project-card {
+            position: relative;
+            display: flex;
+            min-height: 280px;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 20px;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: white;
+            box-shadow: var(--shadow-xs);
+            transition: transform .32s var(--ease), border-color .3s ease, box-shadow .3s ease;
+        }
+
+        .project-card::before {
+            position: absolute;
+            top: -55px;
+            right: -55px;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: var(--purple-soft);
+            content: "";
+            opacity: .75;
+            transition: transform .4s var(--ease);
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+            border-color: #d0caff;
+            box-shadow: var(--shadow-md);
+        }
+
+        .project-card:hover::before {
+            transform: scale(1.35);
+        }
+
+        .project-card__top {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .project-icon {
+            display: grid;
+            width: 39px;
+            height: 39px;
+            place-items: center;
+            border-radius: 12px;
+            background: var(--purple-soft);
+            color: var(--purple-dark);
+            font-size: 16px;
+            font-weight: 950;
+        }
+
+        .project-level {
+            padding: 6px 9px;
+            border-radius: 999px;
+            background: var(--green-soft);
+            color: var(--green-dark);
+            font-size: 7px;
+            font-weight: 950;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+        }
+
+        .project-card h3 {
+            position: relative;
+            z-index: 1;
+            margin: 17px 0 7px;
+            color: var(--ink);
+            font-size: 13px;
+            font-weight: 950;
+        }
+
+        .project-card p {
+            position: relative;
+            z-index: 1;
+            margin: 0;
+            color: var(--muted);
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        .project-tags {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 14px;
+        }
+
+        .project-tags span {
+            padding: 5px 8px;
+            border: 1px solid #eceef5;
+            border-radius: 7px;
+            background: #fafbff;
+            color: #7b859b;
+            font-size: 7px;
+            font-weight: 850;
+        }
+
+        .project-card__bottom {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: auto;
+            padding-top: 17px;
+        }
+
+        .project-card__bottom span {
+            color: #8d97ab;
+            font-size: 8px;
+            font-weight: 850;
+        }
+
+        .project-card__bottom a {
+            color: var(--purple-dark);
+            font-size: 8px;
+            font-weight: 950;
+        }
+
+        /* CSS-only category visibility */
+        #filter-all:checked ~ .project-grid .project-card {
+            display: flex;
+        }
+
+        #filter-web:checked ~ .project-grid .project-card:not([data-category="web"]),
+        #filter-data:checked ~ .project-grid .project-card:not([data-category="data"]),
+        #filter-systems:checked ~ .project-grid .project-card:not([data-category="systems"]),
+        #filter-security:checked ~ .project-grid .project-card:not([data-category="security"]) {
+            display: none;
+        }
+
+        /* =========================================================
+           12. PROJECT DEVELOPMENT STAGES
+           ========================================================= */
+
+        .stage-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 13px;
+            margin-top: 27px;
+        }
+
+        .stage-card {
+            position: relative;
+            padding: 19px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: white;
+            box-shadow: var(--shadow-xs);
+            transition: transform .28s var(--ease), box-shadow .28s ease;
+        }
+
+        .stage-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stage-index {
+            display: grid;
+            width: 31px;
+            height: 31px;
+            place-items: center;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            background: var(--purple-soft);
+            color: var(--purple-dark);
+            font-size: 9px;
+            font-weight: 950;
+        }
+
+        .stage-card h3 {
+            margin: 0 0 7px;
+            color: var(--ink);
+            font-size: 11px;
+            font-weight: 950;
+        }
+
+        .stage-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 8px;
+            line-height: 1.8;
+        }
+
+        .stage-card small {
+            display: block;
+            margin-top: 13px;
+            color: var(--purple-dark);
+            font-size: 7px;
+            font-weight: 950;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+        }
+
+        /* =========================================================
+           13. PROJECT BLUEPRINT
+           ========================================================= */
+
+        .blueprint {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(280px, .72fr);
+            gap: 18px;
+            margin-top: 26px;
+        }
+
+        .blueprint-main {
+            padding: 23px;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            background: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .blueprint-main h3 {
+            margin: 0 0 7px;
+            color: var(--ink);
+            font-size: 14px;
+            font-weight: 950;
+        }
+
+        .blueprint-main > p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        .blueprint-list {
+            display: grid;
+            gap: 9px;
+            margin-top: 19px;
+        }
+
+        .blueprint-row {
+            display: grid;
+            grid-template-columns: 32px 1fr auto;
+            align-items: center;
+            gap: 11px;
+            padding: 11px;
+            border: 1px solid #edf0f6;
+            border-radius: 11px;
+            background: #fcfcff;
+        }
+
+        .blueprint-row__icon {
+            display: grid;
+            width: 30px;
+            height: 30px;
+            place-items: center;
+            border-radius: 9px;
+            background: var(--cyan-soft);
+            color: var(--cyan-dark);
+            font-size: 10px;
+            font-weight: 950;
+        }
+
+        .blueprint-row strong {
+            display: block;
+            color: #46516b;
+            font-size: 8px;
+            font-weight: 950;
+        }
+
+        .blueprint-row span {
+            display: block;
+            color: #929cb0;
+            font-size: 7px;
+        }
+
+        .blueprint-row em {
+            color: var(--purple-dark);
+            font-size: 7px;
+            font-style: normal;
+            font-weight: 950;
+        }
+
+        .blueprint-side {
+            padding: 23px;
+            border-radius: 20px;
+            background: linear-gradient(145deg, #17172f, #24284e);
+            color: white;
+        }
+
+        .blueprint-side h3 {
+            margin: 0 0 8px;
+            font-size: 14px;
+            font-weight: 950;
+        }
+
+        .blueprint-side p {
+            margin: 0;
+            color: #aab6cf;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        .evidence-score {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .evidence-ring {
+            display: grid;
+            width: 82px;
+            height: 82px;
+            flex: 0 0 82px;
+            place-items: center;
+            border-radius: 50%;
+            background: conic-gradient(var(--cyan) 0 72%, rgba(255, 255, 255, .13) 72% 100%);
+            animation: ring-turn 1.6s ease both;
+        }
+
+        .evidence-ring::before {
+            display: grid;
+            width: 62px;
+            height: 62px;
+            place-items: center;
+            border-radius: 50%;
+            background: #1c2142;
+            color: white;
+            content: "72%";
+            font-size: 15px;
+            font-weight: 950;
+        }
+
+        .evidence-score strong {
+            display: block;
+            color: white;
+            font-size: 10px;
+        }
+
+        .evidence-score span {
+            display: block;
+            margin-top: 4px;
+            color: #9da9c3;
+            font-size: 8px;
+        }
+
+        /* =========================================================
+           14. SKILL-TO-PROJECT MATRIX
+           ========================================================= */
+
+        .matrix-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .matrix {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .matrix th,
+        .matrix td {
+            padding: 15px 17px;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 9px;
+        }
+
+        .matrix th {
+            background: #fafaff;
+            color: #778198;
+            font-size: 8px;
+            font-weight: 950;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+        }
+
+        .matrix td {
+            color: #536079;
+        }
+
+        .matrix tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .matrix tbody tr {
+            transition: background .2s ease;
+        }
+
+        .matrix tbody tr:hover {
+            background: #faf9ff;
+        }
+
+        .matrix td:first-child {
+            color: var(--ink);
+            font-weight: 950;
+        }
+
+        .level {
+            display: inline-flex;
+            min-width: 65px;
+            justify-content: center;
+            padding: 5px 8px;
+            border-radius: 999px;
+            background: var(--green-soft);
+            color: var(--green-dark);
+            font-size: 7px;
+            font-weight: 950;
+            text-transform: uppercase;
+        }
+
+        .level--medium {
+            background: var(--amber-soft);
+            color: var(--amber-dark);
+        }
+
+        .level--advanced {
+            background: var(--purple-soft);
+            color: var(--purple-dark);
+        }
+
+        /* =========================================================
+           15. DELIVERABLE CHECKLIST
+           ========================================================= */
+
+        .deliverable-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(270px, .85fr);
+            gap: 18px;
+            margin-top: 24px;
+        }
+
+        .deliverable-list {
+            display: grid;
+            gap: 9px;
+        }
+
+        .deliverable-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            padding: 13px;
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            background: white;
+            transition: transform .25s var(--ease), border-color .25s ease, box-shadow .25s ease;
+        }
+
+        .deliverable-item:hover {
+            transform: translateY(-2px);
+            border-color: #d3ceff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .deliverable-item input {
+            width: 15px;
+            height: 15px;
+            flex: 0 0 15px;
+            margin: 2px 0 0;
+            accent-color: var(--purple);
+            cursor: pointer;
+        }
+
+        .deliverable-item label {
+            flex: 1;
+            color: #4b5670;
+            cursor: pointer;
+            font-size: 9px;
+            font-weight: 850;
+            line-height: 1.6;
+        }
+
+        .deliverable-item label span {
+            display: block;
+            color: #9aa4b8;
+            font-size: 8px;
+            font-weight: 600;
+        }
+
+        .deliverable-item input:checked + label {
+            color: #9aa4b8;
+            text-decoration: line-through;
+        }
+
+        .portfolio-note {
+            padding: 22px;
+            border: 1px solid #e0dcff;
+            border-radius: 17px;
+            background: linear-gradient(145deg, #f3f1ff, #effbfa);
+        }
+
+        .portfolio-note h3 {
+            margin: 0 0 8px;
+            color: #29264f;
+            font-size: 13px;
+            font-weight: 950;
+        }
+
+        .portfolio-note p {
+            margin: 0;
+            color: #6d7191;
+            font-size: 9px;
+            line-height: 1.85;
+        }
+
+        .portfolio-note a {
+            display: inline-flex;
+            margin-top: 16px;
+            color: var(--purple-dark);
+            font-size: 9px;
+            font-weight: 950;
+        }
+
+        /* =========================================================
+           16. PROJECT QUALITY FRAMEWORK
+           ========================================================= */
+
+        .quality-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 25px;
+        }
+
+        .quality-card {
+            padding: 20px;
+            border: 1px solid var(--line);
+            border-radius: 17px;
+            background: white;
+            transition: transform .3s var(--ease), box-shadow .3s ease;
+        }
+
+        .quality-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .quality-card__index {
+            display: inline-grid;
+            width: 29px;
+            height: 29px;
+            place-items: center;
+            margin-bottom: 13px;
+            border-radius: 9px;
+            background: var(--blue-soft);
+            color: #477bc4;
+            font-size: 9px;
+            font-weight: 950;
+        }
+
+        .quality-card h3 {
+            margin: 0 0 7px;
+            color: var(--ink);
+            font-size: 11px;
+            font-weight: 950;
+        }
+
+        .quality-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 8px;
+            line-height: 1.8;
+        }
+
+        /* =========================================================
+           17. PROJECT REVIEW PANEL
+           ========================================================= */
+
+        .review-panel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 24px;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            background: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .review-panel h3 {
+            margin: 0 0 7px;
+            color: var(--ink);
+            font-size: 14px;
+            font-weight: 950;
+        }
+
+        .review-panel p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 9px;
+            line-height: 1.85;
+        }
+
+        .review-questions {
+            display: grid;
+            gap: 10px;
+        }
+
+        .review-question {
+            padding: 11px 13px;
+            border: 1px solid #edf0f5;
+            border-radius: 10px;
+            background: #fcfcff;
+            color: #536079;
+            font-size: 8px;
+            font-weight: 850;
+        }
+
+        /* =========================================================
+           18. CAREER CONNECTION CALLOUT
+           ========================================================= */
+
+        .career-callout {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 22px;
+            margin-top: 27px;
+            padding: 25px 27px;
+            border: 1px solid #e0dcff;
+            border-radius: 20px;
+            background:
+                radial-gradient(circle at 100% 0%, rgba(117, 101, 245, .10), transparent 38%),
+                linear-gradient(120deg, #f3f1ff, #effbfa);
+        }
+
+        .career-callout h3 {
+            margin: 0 0 7px;
+            color: #27254e;
+            font-size: 15px;
+            font-weight: 950;
+        }
+
+        .career-callout p {
+            max-width: 720px;
+            margin: 0;
+            color: #6d7191;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        /* =========================================================
+           19. FAQ ACCORDION
+           ========================================================= */
+
+        .faq-list {
+            display: grid;
+            max-width: 850px;
+            gap: 10px;
+            margin-top: 28px;
+        }
+
+        .faq-item {
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 5px 16px rgba(20, 31, 65, .035);
+        }
+
+        .faq-item summary {
+            position: relative;
+            padding: 17px 48px 17px 19px;
+            color: var(--ink);
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 950;
+            list-style: none;
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item summary::after {
+            position: absolute;
+            top: 50%;
+            right: 18px;
+            display: grid;
+            width: 23px;
+            height: 23px;
+            place-items: center;
+            border-radius: 8px;
+            background: var(--purple-soft);
+            color: var(--purple-dark);
+            content: "+";
+            font-size: 15px;
+            transform: translateY(-50%);
+            transition: transform .25s ease;
+        }
+
+        .faq-item[open] summary::after {
+            content: "−";
+            transform: translateY(-50%) rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 19px 18px;
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.9;
+        }
+
+        /* =========================================================
+           20. FINAL CALL TO ACTION
+           ========================================================= */
+
+        .cta {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            padding: 37px 40px;
+            border-radius: 27px;
+            background: linear-gradient(112deg, #6557e8, #363b9b 62%, #167f8d);
+            color: white;
+        }
+
+        .cta::before,
+        .cta::after {
+            position: absolute;
+            z-index: -1;
+            border: 1px solid rgba(255, 255, 255, .18);
+            border-radius: 50%;
+            content: "";
+        }
+
+        .cta::before {
+            top: -180px;
+            right: 17%;
+            width: 300px;
+            height: 300px;
+            box-shadow: 0 0 0 35px rgba(255, 255, 255, .035);
+        }
+
+        .cta::after {
+            right: -100px;
+            bottom: -230px;
+            width: 390px;
+            height: 390px;
+            box-shadow: 0 0 0 40px rgba(255, 255, 255, .025);
+        }
+
+        .cta h2 {
+            position: relative;
+            z-index: 1;
+            margin: 0 0 8px;
+            font-size: 25px;
+            font-weight: 950;
+            letter-spacing: -.8px;
+        }
+
+        .cta p {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0;
+            color: #e0e2ff;
+            font-size: 10px;
+        }
+
+        .cta .button {
+            position: relative;
+            z-index: 1;
+            flex: 0 0 auto;
+            background: white;
+            box-shadow: none;
+            color: #423ba5;
+        }
+
+        /* =========================================================
+           21. FOOTER
+           ========================================================= */
+
+        .site-footer {
+            margin-top: 78px;
+            padding: 48px 0 24px;
+            background: #0b1020;
+            color: #a8b3ca;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr repeat(3, 1fr);
+            gap: 35px;
+            padding-bottom: 34px;
+            border-bottom: 1px solid rgba(255, 255, 255, .10);
+        }
+
+        .footer-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 14px;
+            color: white;
+            font-size: 18px;
+            font-weight: 950;
+        }
+
+        .footer-brand-mark {
+            display: grid;
+            width: 32px;
+            height: 32px;
+            place-items: center;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--purple), var(--cyan));
+            color: white;
+        }
+
+        .footer-description {
+            max-width: 250px;
+            margin: 0;
+            color: #8996b0;
+            font-size: 9px;
+            line-height: 1.9;
+        }
+
+        .footer-column h3 {
+            margin: 4px 0 14px;
+            color: white;
+            font-size: 10px;
+            font-weight: 950;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+        }
+
+        .footer-column a {
+            display: block;
+            width: fit-content;
+            margin: 9px 0;
+            color: #9ba7c0;
+            font-size: 9px;
+            transition: color .2s ease, transform .2s ease;
+        }
+
+        .footer-column a:hover {
+            color: white;
+            transform: translateX(4px);
+        }
+
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding-top: 20px;
+            color: #74819b;
+            font-size: 8px;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-bottom a:hover {
+            color: white;
+        }
+
+        /* =========================================================
+           22. ANIMATION KEYFRAMES
+           ========================================================= */
+
+        @keyframes orbit {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        @keyframes breathe {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.07);
+            }
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                box-shadow: 0 0 0 5px rgba(67, 215, 206, .13);
+            }
+
+            50% {
+                box-shadow: 0 0 0 9px rgba(67, 215, 206, .035);
+            }
+        }
+
+        @keyframes grow {
+            from {
+                transform: scaleX(0);
+            }
+
+            to {
+                transform: scaleX(1);
+            }
+        }
+
+        @keyframes ring-turn {
+            from {
+                transform: rotate(-80deg) scale(.85);
+                opacity: .4;
+            }
+
+            to {
+                transform: rotate(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes reveal-up {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            animation: reveal-up .75s var(--ease) both;
+        }
+
+        .delay-1 {
+            animation-delay: .10s;
+        }
+
+        .delay-2 {
+            animation-delay: .20s;
+        }
+
+        .delay-3 {
+            animation-delay: .30s;
+        }
+
+        /* =========================================================
+           23. RESPONSIVE — LARGE TABLET
+           ========================================================= */
+
+        @media (max-width: 1080px) {
+            .nav-links {
+                gap: 11px;
+            }
+
+            .hero-grid {
+                gap: 25px;
+            }
+
+            .project-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stage-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .workspace {
+                grid-template-columns: minmax(0, 1.1fr) minmax(260px, .9fr);
+            }
+        }
+
+        /* =========================================================
+           24. RESPONSIVE — TABLET
+           ========================================================= */
+
+        @media (max-width: 850px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-visual {
+                max-width: 560px;
+                width: 100%;
+                margin-inline: auto;
+            }
+
+            .workspace,
+            .blueprint,
+            .deliverable-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .metric-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .quality-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .review-panel {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* =========================================================
+           25. RESPONSIVE — MOBILE
+           ========================================================= */
+
+        @media (max-width: 600px) {
+            .container {
+                width: min(100% - 36px, var(--max-width));
+            }
+
+            .section {
+                padding-block: 56px;
+            }
+
+            .hero {
+                padding: 58px 0 72px;
+            }
+
+            .hero h1 {
+                font-size: clamp(39px, 12vw, 55px);
+                letter-spacing: -2.5px;
+            }
+
+            .hero-visual {
+                min-height: 320px;
+            }
+
+            .hero-orbit {
+                width: 285px;
+                height: 285px;
+            }
+
+            .hero-orbit--inner {
+                width: 220px;
+                height: 220px;
+            }
+
+            .hero-core {
+                width: 145px;
+                height: 145px;
+            }
+
+            .hero-core span {
+                font-size: 29px;
+            }
+
+            .floating-card {
+                width: 145px;
+                padding: 12px;
+            }
+
+            .floating-card--right {
+                width: 155px;
+            }
+
+            .floating-card--bottom {
+                width: 140px;
+            }
+
+            .metric {
+                padding: 16px;
+            }
+
+            .metric strong {
+                font-size: 18px;
+            }
+
+            .brief-form {
+                grid-template-columns: 1fr;
+            }
+
+            .field--full {
+                grid-column: auto;
+            }
+
+            .project-grid,
+            .stage-grid,
+            .quality-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .career-callout {
+                grid-template-columns: 1fr;
+            }
+
+            .cta {
+                display: block;
+                padding: 28px;
+            }
+
+            .cta .button {
+                margin-top: 19px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 25px 18px;
+            }
+
+            .footer-bottom {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        /* =========================================================
+           26. REDUCED MOTION SUPPORT
+           ========================================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- =========================================================
+         HEADER AND NAVIGATION
+         ========================================================= -->
+
+    <header class="site-header">
+        <div class="container nav">
+            <a class="brand" href="index.html" aria-label="PathPilot home">
+                <span class="brand-mark">P</span>
+                <span>
+                    PathPilot
+                    <span class="brand-copy">Career intelligence platform</span>
+                </span>
+            </a>
+
+            <nav class="nav-links" aria-label="Primary navigation">
+                <a href="index.html">Overview</a>
+                <a href="careers.html">Careers</a>
+                <a href="assessment.html">Assessment</a>
+                <a href="career-comparison.html">Compare</a>
+                <a href="skill-gap.html">Skill gap</a>
+                <a href="learning-planner.html">Learning plan</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a class="button button--light" href="login.html">Sign in</a>
+                <a class="button" href="#project-ideas">Explore projects ↗</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <!-- =====================================================
+             HERO — PROJECT EXPERIENCE BUILDER
+             ===================================================== -->
+
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="reveal">
+                    <div class="hero-badge">
+                        <span class="hero-dot"></span>
+                        PathPilot / Project intelligence
+                    </div>
+
+                    <h1>
+                        Turn what you learn into
+                        <span class="gradient-text">work worth showing.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Design practical projects around your target career.
+                        Move from an idea to a clear brief, a build plan,
+                        technical deliverables and portfolio evidence that
+                        demonstrates what you can actually do.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a class="button" href="#project-brief">Create a project brief <span aria-hidden="true">→</span></a>
+                        <a class="button button--light" href="#project-ideas">Browse project ideas ↗</a>
+                    </div>
+
+                    <div class="hero-meta">
+                        <div>
+                            <strong>04</strong>
+                            <span>Build stages</span>
+                        </div>
+
+                        <div>
+                            <strong>12</strong>
+                            <span>Sample ideas</span>
+                        </div>
+
+                        <div>
+                            <strong>01</strong>
+                            <span>Portfolio outcome</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual" aria-label="Decorative animated project builder illustration">
+                    <div class="hero-glow"></div>
+
+                    <div class="hero-orbit">
+                        <span class="orbit-point"></span>
+                    </div>
+
+                    <div class="hero-orbit hero-orbit--inner"></div>
+
+                    <div class="hero-core">
+                        <span>Build.</span>
+                    </div>
+
+                    <div class="floating-card floating-card--top">
+                        <div class="floating-label">Project status</div>
+                        <div class="floating-value">In progress</div>
+                        <div class="floating-copy">Concept to implementation</div>
+                        <div class="floating-progress">
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="floating-card floating-card--right">
+                        <div class="floating-label">Portfolio evidence</div>
+                        <div class="floating-value">Demo + README</div>
+                        <div class="floating-copy">Show the problem and your solution</div>
+                    </div>
+
+                    <div class="floating-card floating-card--bottom">
+                        <div class="floating-label">Build philosophy</div>
+                        <div class="floating-value">Learn → Ship</div>
+                        <div class="floating-copy">Create measurable proof</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             METRIC STRIP
+             ===================================================== -->
+
+        <div class="container metric-strip" aria-label="Project builder overview">
+            <div class="metric">
+                <strong>12</strong>
+                <span>Illustrative project ideas</span>
+            </div>
+
+            <div class="metric">
+                <strong>04</strong>
+                <span>Development stages</span>
+            </div>
+
+            <div class="metric">
+                <strong>06</strong>
+                <span>Evidence deliverables</span>
+            </div>
+
+            <div class="metric">
+                <strong>01</strong>
+                <span>Portfolio-ready outcome</span>
+            </div>
+        </div>
+
+        <!-- =====================================================
+             PROJECT BRIEF WORKSPACE
+             ===================================================== -->
+
+        <section class="section" id="project-brief">
+            <div class="container">
+                <div class="section-heading">
+                    <div class="section-heading__main">
+                        <div class="eyebrow">01 / Project definition</div>
+                        <h2 class="section-title">Start with a problem worth solving.</h2>
+                        <p class="section-copy">
+                            A strong portfolio project is more than a technology
+                            demonstration. Define who it helps, what problem it solves,
+                            which skills it proves and what a successful outcome looks like.
+                        </p>
+                    </div>
+
+                    <span class="pill pill--purple">Project brief workspace</span>
+                </div>
+
+                <div class="workspace">
+                    <article class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3 class="panel-title">Create your project brief</h3>
+                                <p class="panel-subtitle">Structure the idea before choosing tools</p>
+                            </div>
+
+                            <span class="pill">Planning form</span>
+                        </div>
+
+                        <div class="panel-body">
+                            <form class="brief-form" action="#" method="get">
+                                <div class="field field--full">
+                                    <label for="project-name">Project name</label>
+                                    <input
+                                        id="project-name"
+                                        name="project-name"
+                                        type="text"
+                                        placeholder="e.g. Intelligent Internship Matching Portal"
+                                    >
+                                    <span class="field-help">Choose a concise name that communicates the product idea.</span>
+                                </div>
+
+                                <div class="field">
+                                    <label for="project-domain">Career domain</label>
+                                    <select id="project-domain" name="project-domain">
+                                        <option value="">Select a domain</option>
+                                        <option>Software engineering</option>
+                                        <option>Artificial intelligence</option>
+                                        <option>Cybersecurity</option>
+                                        <option>Data engineering</option>
+                                        <option>Cloud and infrastructure</option>
+                                        <option>Product and UX</option>
+                                    </select>
+                                </div>
+
+                                <div class="field">
+                                    <label for="project-level">Project complexity</label>
+                                    <select id="project-level" name="project-level">
+                                        <option>Foundation</option>
+                                        <option selected>Intermediate</option>
+                                        <option>Advanced</option>
+                                        <option>Research-oriented</option>
+                                    </select>
+                                </div>
+
+                                <div class="field">
+                                    <label for="project-duration">Target duration</label>
+                                    <select id="project-duration" name="project-duration">
+                                        <option>1–2 weeks</option>
+                                        <option selected>3–4 weeks</option>
+                                        <option>5–8 weeks</option>
+                                        <option>8–12 weeks</option>
+                                    </select>
+                                </div>
+
+                                <div class="field">
+                                    <label for="project-stack">Preferred technology</label>
+                                    <select id="project-stack" name="project-stack">
+                                        <option value="">Choose a stack</option>
+                                        <option>HTML + CSS</option>
+                                        <option>PHP + MySQL</option>
+                                        <option>C++</option>
+                                        <option>Python</option>
+                                        <option>Java</option>
+                                        <option>Cloud-native tools</option>
+                                    </select>
+                                </div>
+
+                                <div class="field field--full">
+                                    <label for="project-problem">Problem statement</label>
+                                    <textarea
+                                        id="project-problem"
+                                        name="project-problem"
+                                        placeholder="Describe the user, their challenge and the outcome your project should deliver."
+                                    ></textarea>
+                                </div>
+
+                                <div class="field field--full">
+                                    <label for="project-proof">Expected portfolio evidence</label>
+                                    <input
+                                        id="project-proof"
+                                        name="project-proof"
+                                        type="text"
+                                        placeholder="e.g. Live demo, source code, architecture diagram and test report"
+                                    >
+                                </div>
+
+                                <button class="button" type="submit">
+                                    Review project brief <span aria-hidden="true">→</span>
+                                </button>
+                            </form>
+                        </div>
+                    </article>
+
+                    <aside class="brief-side">
+                        <div class="brief-side__eyebrow">The project standard</div>
+                        <h3>Build with intent.</h3>
+                        <p>
+                            Every strong project should connect a real problem
+                            to a practical implementation and evidence that another
+                            person can inspect.
+                        </p>
+
+                        <div class="brief-side__list">
+                            <div class="brief-side__item">
+                                <span class="brief-side__number">01</span>
+                                <div>
+                                    <strong>Problem clarity</strong>
+                                    <span>Explain why the project matters</span>
+                                </div>
+                            </div>
+
+                            <div class="brief-side__item">
+                                <span class="brief-side__number">02</span>
+                                <div>
+                                    <strong>Technical depth</strong>
+                                    <span>Demonstrate deliberate decisions</span>
+                                </div>
+                            </div>
+
+                            <div class="brief-side__item">
+                                <span class="brief-side__number">03</span>
+                                <div>
+                                    <strong>Verifiable evidence</strong>
+                                    <span>Make the result easy to review</span>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PROJECT IDEA LIBRARY AND CSS FILTERS
+             ===================================================== -->
+
+        <section class="section" id="project-ideas">
+            <div class="container">
+                <div class="section-heading">
+                    <div class="section-heading__main">
+                        <div class="eyebrow">02 / Project discovery</div>
+                        <h2 class="section-title">Choose a project that proves a skill.</h2>
+                        <p class="section-copy">
+                            Browse practical project directions by technical domain.
+                            Each idea includes a suggested outcome, skill focus and
+                            approximate complexity to help you choose a suitable challenge.
+                        </p>
+                    </div>
+
+                    <span class="pill pill--cyan">CSS-only category filters</span>
+                </div>
+
+                <input class="sr-only" type="radio" name="project-filter" id="filter-all" checked>
+                <input class="sr-only" type="radio" name="project-filter" id="filter-web">
+                <input class="sr-only" type="radio" name="project-filter" id="filter-data">
+                <input class="sr-only" type="radio" name="project-filter" id="filter-systems">
+                <input class="sr-only" type="radio" name="project-filter" id="filter-security">
+
+                <div class="filter-system" aria-label="Filter project ideas">
+                    <label for="filter-all">All projects</label>
+                    <label for="filter-web">Web development</label>
+                    <label for="filter-data">AI &amp; data</label>
+                    <label for="filter-systems">Systems</label>
+                    <label for="filter-security">Security</label>
+                </div>
+
+                <div class="project-grid">
+                    <article class="project-card" data-category="web">
+                        <div class="project-card__top">
+                            <span class="project-icon">W</span>
+                            <span class="project-level">Intermediate</span>
+                        </div>
+                        <h3>Career Roadmap Platform</h3>
+                        <p>Create a structured portal that connects career exploration, skill gaps, learning plans and project milestones.</p>
+                        <div class="project-tags">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>PHP</span>
+                            <span>MySQL</span>
+                        </div>
+                        <div class="project-card__bottom">
+                            <span>3–5 weeks</span>
+                            <a href="#project-stages">View build path ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="web">
+                        <div class="project-card__top">
+                            <span class="project-icon">I</span>
+                            <span class="project-level">Intermediate</span>
+                        </div>
+                        <h3>Internship Matching Portal</h3>
+                        <p>Design a portal where students explore opportunities and recruiters organize listings and candidate information.</p>
+                        <div class="project-tags">
+                            <span>PHP</span>
+                            <span>MySQL</span>
+                            <span>Bootstrap concepts</span>
+                        </div>
+                        <div class="project-card__bottom">
+                            <span>4–6 weeks</span>
+                            <a href="#project-stages">View build path ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="web">
+                        <div class="project-card__top">
+                            <span class="project-icon">D</span>
+                            <span class="project-level">Foundation</span>
+                        </div>
+                        <h3>Developer Portfolio Studio</h3>
+                        <p>Build a responsive portfolio with project case studies, technical writing and a clear professional profile.</p>
+                        <div class="project-tags">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>Responsive design</span>
+                        </div>
+                        <div class="project-card__bottom">
+                            <span>1–2 weeks</span>
+                            <a href="#project-stages">View build path ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="data">
+                        <div class="project-card__top">
+                            <span class="project-icon">A</span>
+                            <span class="project-level">Advanced</span>
+                        </div>
+                        <h3>Research Paper Explorer</h3>
+                        <p>Organize research papers by topic, methods, publication year and technical contribution.</p>
+                        <div class="project-tags">
+                            <span>Python</span>
+                            <span>Data modeling</span>
+                            <span>Search</span>
+                        </div>
+                        <div class="project-card__bottom">
+                            <span>4–7 weeks</span>
+                            <a href="#project-stages">View build path ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="data">
+                        <div class="project-card__top">
+                            <span class="project-icon">M</span>
+                            <span class="project-level">Advanced</span>
+                        </div>
+                        <h3>Machine Learning Model Lab</h3>
+                        <p>Build a reproducible experiment workflow with dataset notes, evaluation metrics and model comparisons.</p>
+                        <div class="project-tags">
+                            <span>Python</span>
+                            <span>ML</span>
+                            <span>Evaluation</span>
+                        </div>
+                        <div class="project-card__bottom">
+                            <span>5–8 weeks</span>
+                            <a href="#project-stages">View build path ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="data">
+                        <div class="project-card__top">
+                            <span class="project-icon">V</span>
+                            <span class="project-level">Intermediate</span>
+                        </div>
+                        <h3>Data Visualization Console</h3>
+                        <p>Transform a public dataset into a clear analytical dashboard with documented questions and insights.</p>
+                        <div class="project-tags">
+                            <span>SQL</span>
+                            <span>Python</span>
+                            <span>Visualization</span>
+                        </div>
+                        <div class="project-card__bottom">
+                            <span>3–5 weeks</span>
+                            <a href="#project-stages">View build path ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="systems">
+                        <div class="project-card__top">
+                            <span class="project-icon">C</span>
+                            <span class="project-level">Advanced</span>
+                        </div>
+                        <h3>Mini Command-Line Shell</h3>
+                        <p>Explore process execution, command parsing, error handling and operating-system interfaces.</p>
+                        <div class="project-tags">
+                            <span>C++</span>
+                            <span>Processes</span>
+                            <span>OS concepts</span>
+                        </div>
+                        <div class="project-card__bottom">
+                            <span>4–6 weeks</span>
+                            <a href="#project-stages">View build path ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="systems">
+                        <div class="project-card__top">
+                            <span class="project-icon">K</span>
+                            <span class="project-level">Advanced</span>
+                        </div>
+                        <h3>Algorithm Benchmark Suite</h3>
+                        <p>Compare algorithm implementations with controlled inputs, runtime measurements and clear analysis.</p>
+                        <div class="project-tags">
+                            <span>C++</span>
+                            <span>Algorithms</span>
+                            <span>Benchmarking</span>
+                        </div>
+                        <div class="project-card__bottom">
+                            <span>3–5 weeks</span>
+                            <a href="#project-stages">View build path ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="systems">
+                        <div class="project-card__top">
+                            <span class="project-icon">S</span>
+                            <span class="project-level">Research</span>
+                        </div>
+                        <h3>Distributed Task Queue</h3>
+                        <p>Prototype task scheduling, worker coordination, retry behavior and system observability.</p>
+                        <div class="project-tags">
+                            <span>Concurrency</span>
+                            <span>Queues</span>
+                            <span>Systems</span>
+                        </div>
+                        <div class="project-card__bottom">
+                            <span>6–9 weeks</span>
+                            <a href="#project-stages">View build path ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="security">
+                        <div class="project-card__top">
+                            <span class="project-icon">T</span>
+                            <span class="project-level">Intermediate</span>
+                        </div>
+                        <h3>Security Awareness Lab</h3>
+                        <p>Create a safe educational environment explaining common web risks and defensive practices.</p>
+                        <div class="project-tags">
+                            <span>Web security</span>
+                            <span>OWASP</span>
+                            <span>Documentation</span>
+                        </div>
+                        <div class="project-card__bottom">
+                            <span>3–4 weeks</span>
+                            <a href="#project-stages">View build path ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="security">
+                        <div class="project-card__top">
+                            <span class="project-icon">L</span>
+                            <span class="project-level">Advanced</span>
+                        </div>
+                        <h3>Log Analysis Workbench</h3>
+                        <p>Parse sample system logs, classify events and build a defensive incident review workflow.</p>
+                        <div class="project-tags">
+                            <span>Python</span>
+                            <span>Logs</span>
+                            <span>Security analysis</span>
+                        </div>
+                        <div class="project-card__bottom">
+                            <span>4–6 weeks</span>
+                            <a href="#project-stages">View build path ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="security">
+                        <div class="project-card__top">
+                            <span class="project-icon">P</span>
+                            <span class="project-level">Foundation</span>
+                        </div>
+                        <h3>Password Strength Education Tool</h3>
+                        <p>Explain password hygiene, threat models and secure account practices using safe example data.</p>
+                        <div class="project-tags">
+                            <span>Security basics</span>
+                            <span>UX</span>
+                            <span>Education</span>
+                        </div>
+                        <div class="project-card__bottom">
+                            <span>1–2 weeks</span>
+                            <a href="#project-stages">View build path ↗</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             DEVELOPMENT STAGES
+             ===================================================== -->
+
+        <section class="section section--compact" id="project-stages">
+            <div class="container">
+                <div class="eyebrow">03 / Execution framework</div>
+                <h2 class="section-title">Move from concept to credible delivery.</h2>
+                <p class="section-copy">
+                    Use a staged workflow so the project remains understandable,
+                    testable and focused on a visible outcome.
+                </p>
+
+                <div class="stage-grid">
+                    <article class="stage-card">
+                        <span class="stage-index">01</span>
+                        <h3>Discover and define</h3>
+                        <p>Identify the user, problem, constraints, project scope and measurable success criteria.</p>
+                        <small>Define the why</small>
+                    </article>
+
+                    <article class="stage-card">
+                        <span class="stage-index">02</span>
+                        <h3>Design the solution</h3>
+                        <p>Map user flows, data structures, architecture, interfaces and the smallest useful release.</p>
+                        <small>Design the how</small>
+                    </article>
+
+                    <article class="stage-card">
+                        <span class="stage-index">03</span>
+                        <h3>Build and validate</h3>
+                        <p>Implement core features, test expected behavior, review edge cases and refine quality.</p>
+                        <small>Make it work</small>
+                    </article>
+
+                    <article class="stage-card">
+                        <span class="stage-index">04</span>
+                        <h3>Document and present</h3>
+                        <p>Prepare a demo, readable source code, setup instructions, screenshots and lessons learned.</p>
+                        <small>Prove the result</small>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PROJECT BLUEPRINT
+             ===================================================== -->
+
+        <section class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <div class="section-heading__main">
+                        <div class="eyebrow">04 / Delivery blueprint</div>
+                        <h2 class="section-title">Know what a finished project should contain.</h2>
+                        <p class="section-copy">
+                            A professional project is easier to review when its structure,
+                            technical choices and evidence are visible.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="blueprint">
+                    <article class="blueprint-main">
+                        <h3>Suggested project deliverables</h3>
+                        <p>Use this blueprint as a quality checklist for your next portfolio project.</p>
+
+                        <div class="blueprint-list">
+                            <div class="blueprint-row">
+                                <span class="blueprint-row__icon">01</span>
+                                <div>
+                                    <strong>Project brief</strong>
+                                    <span>Problem, users, goals and scope</span>
+                                </div>
+                                <em>DEFINE</em>
+                            </div>
+
+                            <div class="blueprint-row">
+                                <span class="blueprint-row__icon">02</span>
+                                <div>
+                                    <strong>Architecture and design</strong>
+                                    <span>Components, data flow and interface map</span>
+                                </div>
+                                <em>DESIGN</em>
+                            </div>
+
+                            <div class="blueprint-row">
+                                <span class="blueprint-row__icon">03</span>
+                                <div>
+                                    <strong>Working implementation</strong>
+                                    <span>Core features and understandable code</span>
+                                </div>
+                                <em>BUILD</em>
+                            </div>
+
+                            <div class="blueprint-row">
+                                <span class="blueprint-row__icon">04</span>
+                                <div>
+                                    <strong>Test evidence</strong>
+                                    <span>Expected behavior and edge-case checks</span>
+                                </div>
+                                <em>VERIFY</em>
+                            </div>
+
+                            <div class="blueprint-row">
+                                <span class="blueprint-row__icon">05</span>
+                                <div>
+                                    <strong>Technical documentation</strong>
+                                    <span>Setup guide, decisions and limitations</span>
+                                </div>
+                                <em>EXPLAIN</em>
+                            </div>
+
+                            <div class="blueprint-row">
+                                <span class="blueprint-row__icon">06</span>
+                                <div>
+                                    <strong>Portfolio presentation</strong>
+                                    <span>Demo, screenshots and concise case study</span>
+                                </div>
+                                <em>SHARE</em>
+                            </div>
+                        </div>
+                    </article>
+
+                    <aside class="blueprint-side">
+                        <span class="pill pill--cyan">Illustrative quality score</span>
+                        <h3>Evidence makes the work visible.</h3>
+                        <p>
+                            The visual score is an example only. A real project review
+                            should assess functionality, reliability, clarity,
+                            technical depth and documentation.
+                        </p>
+
+                        <div class="evidence-score">
+                            <div class="evidence-ring" aria-label="Illustrative 72 percent score"></div>
+                            <div>
+                                <strong>Portfolio readiness</strong>
+                                <span>Example visual indicator</span>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SKILL-TO-PROJECT MATRIX
+             ===================================================== -->
+
+        <section class="section section--compact">
+            <div class="container">
+                <div class="eyebrow">05 / Capability mapping</div>
+                <h2 class="section-title">Connect project work to career skills.</h2>
+                <p class="section-copy">
+                    A project should demonstrate capabilities that matter in the role
+                    you are targeting. This sample matrix shows how project evidence
+                    can connect to technical skills.
+                </p>
+
+                <div class="matrix-wrap" style="margin-top: 25px;">
+                    <table class="matrix">
+                        <thead>
+                            <tr>
+                                <th>Capability</th>
+                                <th>Project activity</th>
+                                <th>Evidence</th>
+                                <th>Depth</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Problem solving</td>
+                                <td>Translate a user problem into requirements</td>
+                                <td>Project brief</td>
+                                <td><span class="level">Core</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Data modeling</td>
+                                <td>Design entities and relationships</td>
+                                <td>Schema diagram</td>
+                                <td><span class="level level--medium">Medium</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Architecture</td>
+                                <td>Separate responsibilities into components</td>
+                                <td>Architecture notes</td>
+                                <td><span class="level level--advanced">Advanced</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Implementation</td>
+                                <td>Build and integrate the main workflow</td>
+                                <td>Working demo</td>
+                                <td><span class="level level--medium">Medium</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Testing</td>
+                                <td>Verify normal and edge-case behavior</td>
+                                <td>Test report</td>
+                                <td><span class="level level--medium">Medium</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Communication</td>
+                                <td>Explain decisions and trade-offs</td>
+                                <td>README and case study</td>
+                                <td><span class="level">Core</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             DELIVERABLE CHECKLIST
+             ===================================================== -->
+
+        <section class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <div class="section-heading__main">
+                        <div class="eyebrow">06 / Portfolio checklist</div>
+                        <h2 class="section-title">Prepare the evidence before you call it done.</h2>
+                        <p class="section-copy">
+                            Use this checklist to review the quality of your project
+                            presentation. Native checkboxes work in the browser, but
+                            this static page does not store completed items.
+                        </p>
+                    </div>
+
+                    <span class="pill pill--green">Review checklist</span>
+                </div>
+
+                <div class="deliverable-layout">
+                    <div class="deliverable-list">
+                        <div class="deliverable-item">
+                            <input id="deliverable-one" type="checkbox">
+                            <label for="deliverable-one">
+                                A clear problem statement
+                                <span>Explain the user, challenge and intended outcome.</span>
+                            </label>
+                        </div>
+
+                        <div class="deliverable-item">
+                            <input id="deliverable-two" type="checkbox">
+                            <label for="deliverable-two">
+                                A concise project overview
+                                <span>Describe the main features and intended audience.</span>
+                            </label>
+                        </div>
+
+                        <div class="deliverable-item">
+                            <input id="deliverable-three" type="checkbox">
+                            <label for="deliverable-three">
+                                Readable source code and folder structure
+                                <span>Use meaningful names and remove unnecessary files.</span>
+                            </label>
+                        </div>
+
+                        <div class="deliverable-item">
+                            <input id="deliverable-four" type="checkbox">
+                            <label for="deliverable-four">
+                                Setup and run instructions
+                                <span>Help another person reproduce the project locally.</span>
+                            </label>
+                        </div>
+
+                        <div class="deliverable-item">
+                            <input id="deliverable-five" type="checkbox">
+                            <label for="deliverable-five">
+                                Screenshots or a working demonstration
+                                <span>Show the important workflows and final interface.</span>
+                            </label>
+                        </div>
+
+                        <div class="deliverable-item">
+                            <input id="deliverable-six" type="checkbox">
+                            <label for="deliverable-six">
+                                Testing notes and known limitations
+                                <span>Be transparent about what works and what remains incomplete.</span>
+                            </label>
+                        </div>
+
+                        <div class="deliverable-item">
+                            <input id="deliverable-seven" type="checkbox">
+                            <label for="deliverable-seven">
+                                A short technical case study
+                                <span>Explain decisions, challenges, trade-offs and lessons learned.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <aside class="portfolio-note">
+                        <span class="pill pill--purple">Portfolio standard</span>
+                        <h3>Make the reviewer’s job easy.</h3>
+                        <p>
+                            A reviewer should understand the problem, run the project,
+                            inspect the code and see what you learned without having
+                            to guess how the pieces fit together.
+                        </p>
+                        <a href="resources.html">Explore learning resources ↗</a>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             QUALITY FRAMEWORK
+             ===================================================== -->
+
+        <section class="section section--compact">
+            <div class="container">
+                <div class="eyebrow">07 / Quality framework</div>
+                <h2 class="section-title">Build like someone else will maintain it.</h2>
+                <p class="section-copy">
+                    Professional quality is not only about visual polish.
+                    It is also about clarity, predictable behavior and thoughtful engineering.
+                </p>
+
+                <div class="quality-grid">
+                    <article class="quality-card">
+                        <span class="quality-card__index">01</span>
+                        <h3>Maintainable structure</h3>
+                        <p>Keep components focused, use meaningful names and make the project easy to navigate.</p>
+                    </article>
+
+                    <article class="quality-card">
+                        <span class="quality-card__index">02</span>
+                        <h3>Reliable behavior</h3>
+                        <p>Test normal flows, invalid inputs, empty states and important boundary conditions.</p>
+                    </article>
+
+                    <article class="quality-card">
+                        <span class="quality-card__index">03</span>
+                        <h3>Accessible experience</h3>
+                        <p>Use semantic HTML, keyboard-friendly controls, readable contrast and responsive layouts.</p>
+                    </article>
+
+                    <article class="quality-card">
+                        <span class="quality-card__index">04</span>
+                        <h3>Technical reasoning</h3>
+                        <p>Document why you selected a design, data structure, architecture or implementation approach.</p>
+                    </article>
+
+                    <article class="quality-card">
+                        <span class="quality-card__index">05</span>
+                        <h3>Reproducible setup</h3>
+                        <p>Write clear installation instructions and document dependencies and configuration.</p>
+                    </article>
+
+                    <article class="quality-card">
+                        <span class="quality-card__index">06</span>
+                        <h3>Honest presentation</h3>
+                        <p>Show real capabilities, label prototypes clearly and explain limitations without exaggeration.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PROJECT REVIEW
+             ===================================================== -->
+
+        <section class="section">
+            <div class="container">
+                <div class="review-panel">
+                    <div>
+                        <div class="eyebrow">08 / Final review</div>
+                        <h3>Can you defend the decisions behind your project?</h3>
+                        <p>
+                            Before publishing, practise explaining the project as if
+                            you were presenting it to an engineering team. A strong
+                            portfolio story connects the problem, your decisions,
+                            the implementation and the result.
+                        </p>
+                    </div>
+
+                    <div class="review-questions">
+                        <div class="review-question">What specific problem does this project solve?</div>
+                        <div class="review-question">Why did you choose this architecture or technology?</div>
+                        <div class="review-question">Which trade-offs did you consider?</div>
+                        <div class="review-question">How did you test and validate the result?</div>
+                        <div class="review-question">What would you improve in the next version?</div>
+                    </div>
+                </div>
+
+                <div class="career-callout">
+                    <div>
+                        <h3>Choose projects based on your career direction.</h3>
+                        <p>
+                            Compare possible career paths and identify the skills
+                            that matter most. Then select a project that gives you
+                            practical evidence of those capabilities.
+                        </p>
+                    </div>
+
+                    <a class="button button--outline" href="career-comparison.html">Compare careers ↗</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             FAQ
+             ===================================================== -->
+
+        <section class="section section--compact">
+            <div class="container">
+                <div class="eyebrow">09 / Frequently asked questions</div>
+                <h2 class="section-title">Build projects with a clear purpose.</h2>
+                <p class="section-copy">
+                    A few practical answers to help you choose, scope and present
+                    portfolio projects with confidence.
+                </p>
+
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>How many projects should I build for my portfolio?</summary>
+                        <div class="faq-answer">
+                            Prioritize a small number of complete, well-documented projects
+                            over a large collection of unfinished demos. The right number
+                            depends on your target role and the depth of evidence each project provides.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Should I copy a tutorial project?</summary>
+                        <div class="faq-answer">
+                            Tutorials can help you learn a workflow, but your portfolio
+                            should show independent decisions. Extend the idea, solve a
+                            different problem, add meaningful features and explain what you changed.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>What makes a project industry relevant?</summary>
+                        <div class="faq-answer">
+                            Clear requirements, thoughtful design, reliable implementation,
+                            testing, documentation and an understandable demonstration all
+                            help make a project credible and useful to review.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Can a front-end-only project still be useful?</summary>
+                        <div class="faq-answer">
+                            Yes. A front-end project can demonstrate layout systems,
+                            responsive design, accessibility, visual hierarchy and CSS
+                            engineering. Be clear about which interactions are visual
+                            prototypes and which are connected to real data.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Does this page automatically create or save a project?</summary>
+                        <div class="faq-answer">
+                            No. This is a standalone HTML and CSS interface. The form,
+                            checkboxes and category filters demonstrate native browser
+                            interactions, but project generation, persistent saving,
+                            accounts and automated analysis require JavaScript and backend services.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             FINAL CALL TO ACTION
+             ===================================================== -->
+
+        <section class="container section--compact">
+            <div class="cta">
+                <div>
+                    <h2>Turn your next idea into proof of capability.</h2>
+                    <p>Plan a meaningful build, deliver a working result and make your technical growth visible.</p>
+                </div>
+
+                <a class="button" href="learning-planner.html">Plan your learning sprint ↗</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a class="footer-brand" href="index.html">
+                        <span class="footer-brand-mark">P</span>
+                        PathPilot
+                    </a>
+
+                    <p class="footer-description">
+                        A structured career planning experience designed to connect
+                        self-discovery, capability building and practical professional growth.
+                    </p>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <a href="index.html">Overview</a>
+                    <a href="careers.html">Career library</a>
+                    <a href="career-comparison.html">Career comparison</a>
+                    <a href="assessment.html">Assessment</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Build</h3>
+                    <a href="skill-gap.html">Skill gap analyzer</a>
+                    <a href="learning-planner.html">Learning planner</a>
+                    <a href="project-builder.html">Project builder</a>
+                    <a href="roadmap.html">Career roadmap</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Account</h3>
+                    <a href="login.html">Sign in</a>
+                    <a href="register.html">Create account</a>
+                    <a href="resources.html">Learning resources</a>
+                    <a href="#main-content">Back to top ↑</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 PathPilot. Personal Career Roadmap Builder.</span>
+
+                <div class="footer-bottom-links">
+                    <a href="#main-content">Back to top</a>
+                    <a href="resources.html">Resources</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

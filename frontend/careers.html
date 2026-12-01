@@ -1,0 +1,1952 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore Careers | PathPilot</title>
+
+    <meta name="description" content="Explore professional career opportunities, discover job roles, understand required skills and plan your future with PathPilot.">
+
+    <style>
+
+        /* ========================================
+           01. GLOBAL DESIGN SYSTEM
+        ======================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary:rgb(255, 230, 0);
+            --primary-dark: black;
+            --primary-light:brown;
+            --dark: green;
+            --text: brown;
+            --muted: #9695a9;
+            --white: #ffffff;
+            --background: lightblue;
+            --border: #eae9f2;
+            --shadow: 0 15px 45px rgba(38, 31, 99, 0.08);
+            --transition: all 0.35s cubic-bezier(.2,.8,.2,1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--white);
+            color: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1240px;
+            margin: auto;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+
+        /* ========================================
+           02. NAVIGATION
+        ======================================== */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(230,228,245,.8);
+        }
+
+        .navbar {
+            width: 88%;
+            max-width: 1240px;
+            min-height: 78px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 850;
+            letter-spacing: -1.2px;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--primary);
+            font-size: 29px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 650;
+            color: var(--text);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-action {
+            padding: 11px 22px;
+            background: var(--primary);
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 9px;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .nav-action:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(103,87,232,.25);
+        }
+
+
+        /* ========================================
+           03. HERO SECTION
+        ======================================== */
+
+        .hero {
+            min-height: 510px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            background:
+                radial-gradient(circle at 85% 15%, rgba(164,146,255,.20), transparent 28%),
+                radial-gradient(circle at 5% 90%, rgba(190,179,255,.17), transparent 30%),
+                linear-gradient(135deg,#fbfaff,#f5f3ff);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border: 1px solid rgba(103,87,232,.10);
+            border-radius: 50%;
+            right: -120px;
+            top: -180px;
+            animation: rotate 25s linear infinite;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 1px solid rgba(103,87,232,.10);
+            border-radius: 50%;
+            right: -65px;
+            top: -120px;
+            animation: rotate 18s linear infinite reverse;
+        }
+
+        .hero-container {
+            width: 88%;
+            max-width: 1240px;
+            margin: auto;
+            padding: 90px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            max-width: 790px;
+            animation: fadeUp .9s ease both;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: white;
+            border: 1px solid #e7e2ff;
+            padding: 8px 15px;
+            border-radius: 30px;
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+            margin-bottom: 23px;
+        }
+
+        .eyebrow span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #7c69f5;
+            box-shadow: 0 0 12px #7c69f5;
+        }
+
+        .hero h1 {
+            font-size: clamp(43px,6vw,68px);
+            line-height: 1.12;
+            letter-spacing: -3px;
+            font-weight: 850;
+            max-width: 780px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg,#6352e8,#a08df8);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero-description {
+            max-width: 630px;
+            color: var(--text);
+            font-size: 16px;
+            line-height: 1.9;
+            margin-top: 23px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .primary-btn,
+        .outline-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 23px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 750;
+            transition: var(--transition);
+        }
+
+        .primary-btn {
+            color: white;
+            background: var(--primary);
+            box-shadow: 0 9px 22px rgba(103,87,232,.23);
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-4px);
+            background: var(--primary-dark);
+            box-shadow: 0 14px 30px rgba(103,87,232,.3);
+        }
+
+        .outline-btn {
+            border: 1px solid #dedbed;
+            background: white;
+        }
+
+        .outline-btn:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-4px);
+        }
+
+
+        /* ========================================
+           04. CAREER STATS
+        ======================================== */
+
+        .stats-strip {
+            border-bottom: 1px solid var(--border);
+            background: white;
+        }
+
+        .stats-container {
+            width: 88%;
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            padding: 35px 0;
+        }
+
+        .stat {
+            text-align: center;
+            border-right: 1px solid var(--border);
+        }
+
+        .stat:last-child {
+            border-right: none;
+        }
+
+        .stat h2 {
+            font-size: 30px;
+            color: var(--primary);
+            font-weight: 850;
+        }
+
+        .stat p {
+            color: var(--text);
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+
+        /* ========================================
+           05. SECTION HEADINGS
+        ======================================== */
+
+        .section-heading {
+            margin-bottom: 40px;
+        }
+
+        .section-tag {
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 850;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(29px,4vw,40px);
+            letter-spacing: -1.5px;
+            line-height: 1.2;
+        }
+
+        .section-heading p {
+            color: var(--text);
+            font-size: 14px;
+            margin-top: 13px;
+            max-width: 650px;
+        }
+
+
+        /* ========================================
+           06. SEARCH AND FILTER SECTION
+        ======================================== */
+
+        .explore-section {
+            background: var(--background);
+            padding: 90px 0 100px;
+        }
+
+        .search-panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            box-shadow: 0 8px 30px rgba(30,25,80,.04);
+            margin-bottom: 27px;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            outline: none;
+            padding: 13px;
+            color: var(--dark);
+            font-size: 14px;
+            background: transparent;
+        }
+
+        .search-input::placeholder {
+            color: #aaa9ba;
+        }
+
+        .search-icon {
+            color: var(--primary);
+            font-size: 21px;
+            padding-left: 10px;
+        }
+
+        .search-btn {
+            border: none;
+            background: var(--primary);
+            color: white;
+            padding: 13px 27px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .filter-heading {
+            font-size: 13px;
+            font-weight: 750;
+            margin-bottom: 15px;
+        }
+
+        .filter-list {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 45px;
+        }
+
+        .filter-chip {
+            padding: 9px 17px;
+            border-radius: 30px;
+            border: 1px solid #e5e3ee;
+            background: white;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 650;
+            transition: var(--transition);
+        }
+
+        .filter-chip:hover,
+        .filter-chip.active {
+            color: white;
+            background: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(103,87,232,.18);
+        }
+
+
+        /* ========================================
+           07. CAREER CARDS
+        ======================================== */
+
+        .career-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 22px;
+        }
+
+        .career-card {
+            position: relative;
+            overflow: hidden;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 28px;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            min-height: 315px;
+        }
+
+        .career-card::before {
+            content: "";
+            position: absolute;
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            background: radial-gradient(circle,rgba(130,111,245,.11),transparent 70%);
+            top: -100px;
+            right: -90px;
+            transition: var(--transition);
+        }
+
+        .career-card:hover {
+            transform: translateY(-9px);
+            border-color: #cfc7ff;
+            box-shadow: 0 20px 50px rgba(43,34,110,.10);
+        }
+
+        .career-card:hover::before {
+            transform: scale(2.2);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .career-icon {
+            width: 53px;
+            height: 53px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f0edff;
+            border-radius: 14px;
+            font-size: 25px;
+            transition: var(--transition);
+        }
+
+        .career-card:hover .career-icon {
+            transform: rotate(-8deg) scale(1.08);
+            background: #e7e1ff;
+        }
+
+        .career-label {
+            color: var(--primary);
+            background: #f1efff;
+            padding: 6px 11px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .career-card h3 {
+            font-size: 19px;
+            margin-top: 23px;
+            margin-bottom: 9px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .career-card > p {
+            color: var(--text);
+            font-size: 12px;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 19px;
+        }
+
+        .skill-list span {
+            background: #f6f6fa;
+            border: 1px solid #efedf5;
+            color: #68677e;
+            font-size: 10px;
+            padding: 5px 9px;
+            border-radius: 5px;
+        }
+
+        .card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 22px;
+        }
+
+        .role-text {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .card-link {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .card-link:hover {
+            letter-spacing: .4px;
+        }
+
+
+        /* ========================================
+           08. FEATURED CAREER PATH
+        ======================================== */
+
+        .featured-section {
+            background: white;
+        }
+
+        .featured-box {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(120deg,#1d1b3c,#30266d 60%,#5143b0);
+            color: white;
+            padding: 60px;
+            border-radius: 23px;
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .featured-box::after {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            right: -90px;
+            top: -180px;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 50%;
+            box-shadow: 0 0 0 35px rgba(255,255,255,.025),
+                        0 0 0 75px rgba(255,255,255,.02);
+            animation: rotate 30s linear infinite;
+        }
+
+        .featured-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .featured-tag {
+            display: inline-block;
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.18);
+            padding: 7px 13px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .featured-content h2 {
+            font-size: clamp(29px,4vw,43px);
+            line-height: 1.2;
+            margin-bottom: 17px;
+            letter-spacing: -1.5px;
+        }
+
+        .featured-content p {
+            color: #d1cdee;
+            font-size: 13px;
+            max-width: 510px;
+            line-height: 1.9;
+        }
+
+        .featured-btn {
+            display: inline-block;
+            margin-top: 25px;
+            background: white;
+            color: #4334bd;
+            padding: 13px 23px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            transition: var(--transition);
+        }
+
+        .featured-btn:hover {
+            background: #e9e5ff;
+            transform: translateY(-4px);
+        }
+
+        .featured-visual {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .orbit {
+            width: 240px;
+            height: 240px;
+            border: 1px solid rgba(255,255,255,.25);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            animation: rotate 22s linear infinite;
+        }
+
+        .orbit-inner {
+            width: 155px;
+            height: 155px;
+            background: rgba(255,255,255,.12);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 65px;
+            animation: rotate 22s linear infinite reverse;
+        }
+
+        .orbit-dot {
+            position: absolute;
+            width: 43px;
+            height: 43px;
+            background: white;
+            color: #5949d5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 13px;
+            font-size: 20px;
+        }
+
+        .dot-one {
+            top: 12px;
+            left: 35px;
+        }
+
+        .dot-two {
+            bottom: 15px;
+            right: 30px;
+        }
+
+
+        /* ========================================
+           09. CAREER DEVELOPMENT PROCESS
+        ======================================== */
+
+        .process-section {
+            background: var(--background);
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 20px;
+        }
+
+        .process-card {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 27px 22px;
+            border-radius: 14px;
+            transition: var(--transition);
+        }
+
+        .process-card:hover {
+            transform: translateY(-7px);
+            box-shadow: var(--shadow);
+        }
+
+        .process-number {
+            font-size: 31px;
+            font-weight: 850;
+            color: #d6d0ff;
+            margin-bottom: 15px;
+        }
+
+        .process-card h3 {
+            font-size: 16px;
+            margin-bottom: 9px;
+        }
+
+        .process-card p {
+            color: var(--text);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+
+        /* ========================================
+           10. CTA
+        ======================================== */
+
+        .cta {
+            padding: 85px 20px;
+            text-align: center;
+            background:
+                radial-gradient(circle at 50% 0%,rgba(255,255,255,.13),transparent 40%),
+                linear-gradient(120deg,#5a49d9,#8170f1);
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: clamp(29px,4vw,42px);
+            letter-spacing: -1px;
+        }
+
+        .cta p {
+            color: #eeebff;
+            font-size: 14px;
+            max-width: 600px;
+            margin: 15px auto 27px;
+            line-height: 1.8;
+        }
+
+        .cta a {
+            display: inline-block;
+            background: white;
+            color: var(--primary);
+            padding: 14px 26px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 800;
+            transition: var(--transition);
+        }
+
+        .cta a:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(30,20,90,.2);
+        }
+
+
+        /* ========================================
+           11. FOOTER
+        ======================================== */
+
+        footer {
+            background: #17172e;
+            color: white;
+            padding: 65px 0 20px;
+        }
+
+        .footer-content {
+            width: 88%;
+            max-width: 1240px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 45px;
+        }
+
+        .footer-brand h2 {
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand h2 span {
+            color: #a395ff;
+        }
+
+        .footer-brand p {
+            max-width: 330px;
+            color: #aaa9c0;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .footer-links h3 {
+            font-size: 14px;
+            margin-bottom: 17px;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #aaa9c0;
+            font-size: 12px;
+            margin-bottom: 11px;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(4px);
+        }
+
+        .copyright {
+            width: 88%;
+            max-width: 1240px;
+            margin: auto;
+            border-top: 1px solid #35354d;
+            padding-top: 20px;
+            text-align: center;
+            color: #9695aa;
+            font-size: 11px;
+        }
+
+
+        /* ========================================
+           12. ANIMATION KEYFRAMES
+        ======================================== */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+
+        /* ========================================
+           13. ACCESSIBILITY
+        ======================================== */
+
+        a:focus-visible,
+        input:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #a395ff;
+            outline-offset: 4px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+
+
+        /* ========================================
+           14. RESPONSIVE DESIGN
+        ======================================== */
+
+        @media (max-width: 1050px) {
+
+            .career-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .process-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .featured-box {
+                padding: 45px;
+            }
+
+        }
+
+        @media (max-width: 768px) {
+
+            .navbar {
+                width: 92%;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                padding: 15px 0;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                gap: 18px;
+                flex-wrap: wrap;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .hero-container {
+                width: 92%;
+                padding: 75px 0;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .featured-box {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 40px 25px;
+            }
+
+            .featured-content p {
+                margin: auto;
+            }
+
+            .featured-visual {
+                margin-top: 20px;
+            }
+
+            .stats-container {
+                width: 95%;
+            }
+
+        }
+
+        @media (max-width: 520px) {
+
+            .container {
+                width: 92%;
+            }
+
+            .hero h1 {
+                font-size: 41px;
+            }
+
+            .hero-description {
+                font-size: 14px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons a {
+                width: 100%;
+            }
+
+            .career-grid,
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .stat {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                padding-bottom: 18px;
+            }
+
+            .stat:last-child {
+                border-bottom: none;
+            }
+
+            .search-panel {
+                flex-wrap: wrap;
+            }
+
+            .search-input {
+                width: 75%;
+            }
+
+            .search-btn {
+                width: 100%;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .section-padding {
+                padding: 70px 0;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ========================================
+         NAVIGATION
+    ======================================== -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                <span>✦</span> PathPilot
+            </a>
+
+            <ul class="nav-links">
+
+                <li><a href="index.html">Home</a></li>
+
+                <li><a href="careers.html" class="active">Careers</a></li>
+
+                <li><a href="assessment.html">Assessment</a></li>
+
+                <li><a href="roadmap.html">Roadmap</a></li>
+
+                <li>
+                    <a href="resources.html">Resources</a>
+                </li>
+                <li>
+                    <a href="career-comparison.html">Compare</a>
+                </li>
+                <li>
+                    <a href="skill-gap.html">Skill Gap</a>
+                </li>
+                <li>
+                    <a href="learning-planner.html">Planner</a>
+                </li>
+                <li>
+                    <a href="project-builder.html">Projects</a>
+                </li>
+
+            </ul>
+
+            <a href="login.html" class="nav-action">
+                Get Started →
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ========================================
+         HERO
+    ======================================== -->
+
+    <section class="hero">
+
+        <div class="hero-container">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span></span>
+                    CAREER DISCOVERY PLATFORM
+                </div>
+
+                <h1>
+                    Explore Possibilities.
+                    <span>Discover Your Career.</span>
+                </h1>
+
+                <p class="hero-description">
+
+                    Your future deserves a clear direction.
+                    Explore professional fields, understand
+                    industry requirements, discover essential
+                    skills and find the career path that matches
+                    your ambitions.
+
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#explore" class="primary-btn">
+                        Explore Career Fields ↗
+                    </a>
+
+                    <a href="assessment.html" class="outline-btn">
+                        Discover Your Strengths →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================
+         CAREER STATISTICS
+    ======================================== -->
+
+    <section class="stats-strip">
+
+        <div class="stats-container">
+
+            <div class="stat">
+
+                <h2>08+</h2>
+
+                <p>Career Domains</p>
+
+            </div>
+
+            <div class="stat">
+
+                <h2>40+</h2>
+
+                <p>Professional Skills</p>
+
+            </div>
+
+            <div class="stat">
+
+                <h2>01</h2>
+
+                <p>Your Future Direction</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================
+         CAREER EXPLORATION
+    ======================================== -->
+
+    <section class="explore-section" id="explore">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <div class="section-tag">
+                    EXPLORE CAREER OPPORTUNITIES
+                </div>
+
+                <h2>
+                    Find the Career That Matches Your Ambition
+                </h2>
+
+                <p>
+                    Discover different professional domains,
+                    explore their opportunities and understand
+                    the skills needed to build a successful career.
+                </p>
+
+            </div>
+
+
+            <!-- SEARCH BAR -->
+
+            <div class="search-panel">
+
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="search"
+                    class="search-input"
+                    placeholder="Explore careers, industries, skills..."
+                    aria-label="Search career fields"
+                >
+
+                <button class="search-btn" type="button">
+                    Search Careers
+                </button>
+
+            </div>
+
+
+            <!-- CATEGORY FILTER LINKS -->
+
+            <h3 class="filter-heading">
+                Explore by Category
+            </h3>
+
+            <div class="filter-list">
+
+                <a href="#technology" class="filter-chip active">
+                    All Careers
+                </a>
+
+                <a href="#technology" class="filter-chip">
+                    Technology
+                </a>
+
+                <a href="#ai" class="filter-chip">
+                    Artificial Intelligence
+                </a>
+
+                <a href="#business" class="filter-chip">
+                    Business
+                </a>
+
+                <a href="#design" class="filter-chip">
+                    Design
+                </a>
+
+                <a href="#science" class="filter-chip">
+                    Science
+                </a>
+
+                <a href="#engineering" class="filter-chip">
+                    Engineering
+                </a>
+
+            </div>
+
+
+            <!-- CAREER CARDS -->
+
+            <div class="career-grid">
+
+
+                <!-- SOFTWARE DEVELOPMENT -->
+
+                <article class="career-card" id="technology">
+
+                    <div class="card-top">
+
+                        <div class="career-icon">💻</div>
+
+                        <span class="career-label">
+                            TECHNOLOGY
+                        </span>
+
+                    </div>
+
+                    <h3>Software Engineering</h3>
+
+                    <p>
+                        Design, develop and maintain software
+                        applications, scalable systems and
+                        modern digital solutions.
+                    </p>
+
+                    <div class="skill-list">
+
+                        <span>C++</span>
+                        <span>Java</span>
+                        <span>Data Structures</span>
+                        <span>System Design</span>
+
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <span class="role-text">
+                            Software Developer
+                        </span>
+
+                        <a href="roadmap.html" class="card-link">
+                            Explore Path →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ARTIFICIAL INTELLIGENCE -->
+
+                <article class="career-card" id="ai">
+
+                    <div class="card-top">
+
+                        <div class="career-icon">🤖</div>
+
+                        <span class="career-label">
+                            EMERGING TECH
+                        </span>
+
+                    </div>
+
+                    <h3>Artificial Intelligence</h3>
+
+                    <p>
+                        Develop intelligent systems using
+                        machine learning, neural networks
+                        and advanced computational models.
+                    </p>
+
+                    <div class="skill-list">
+
+                        <span>Machine Learning</span>
+                        <span>Deep Learning</span>
+                        <span>Mathematics</span>
+                        <span>AI Systems</span>
+
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <span class="role-text">
+                            AI Engineer
+                        </span>
+
+                        <a href="roadmap.html" class="card-link">
+                            Explore Path →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- DATA SCIENCE -->
+
+                <article class="career-card" id="data">
+
+                    <div class="card-top">
+
+                        <div class="career-icon">📊</div>
+
+                        <span class="career-label">
+                            DATA & ANALYTICS
+                        </span>
+
+                    </div>
+
+                    <h3>Data Science</h3>
+
+                    <p>
+                        Analyze complex datasets, discover
+                        meaningful patterns and transform
+                        information into valuable insights.
+                    </p>
+
+                    <div class="skill-list">
+
+                        <span>Statistics</span>
+                        <span>SQL</span>
+                        <span>Data Analysis</span>
+                        <span>Visualization</span>
+
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <span class="role-text">
+                            Data Scientist
+                        </span>
+
+                        <a href="roadmap.html" class="card-link">
+                            Explore Path →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- CYBERSECURITY -->
+
+                <article class="career-card" id="security">
+
+                    <div class="card-top">
+
+                        <div class="career-icon">🔐</div>
+
+                        <span class="career-label">
+                            TECHNOLOGY
+                        </span>
+
+                    </div>
+
+                    <h3>Cybersecurity</h3>
+
+                    <p>
+                        Protect digital infrastructure,
+                        identify vulnerabilities and
+                        secure applications and networks.
+                    </p>
+
+                    <div class="skill-list">
+
+                        <span>Networking</span>
+                        <span>Linux</span>
+                        <span>Cryptography</span>
+                        <span>Security</span>
+
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <span class="role-text">
+                            Security Engineer
+                        </span>
+
+                        <a href="roadmap.html" class="card-link">
+                            Explore Path →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- BUSINESS -->
+
+                <article class="career-card" id="business">
+
+                    <div class="card-top">
+
+                        <div class="career-icon">📈</div>
+
+                        <span class="career-label">
+                            BUSINESS
+                        </span>
+
+                    </div>
+
+                    <h3>Business & Finance</h3>
+
+                    <p>
+                        Understand financial systems,
+                        business strategies and
+                        organizational decision-making.
+                    </p>
+
+                    <div class="skill-list">
+
+                        <span>Finance</span>
+                        <span>Analytics</span>
+                        <span>Management</span>
+                        <span>Strategy</span>
+
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <span class="role-text">
+                            Business Analyst
+                        </span>
+
+                        <a href="roadmap.html" class="card-link">
+                            Explore Path →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- DESIGN -->
+
+                <article class="career-card" id="design">
+
+                    <div class="card-top">
+
+                        <div class="career-icon">🎨</div>
+
+                        <span class="career-label">
+                            CREATIVE TECH
+                        </span>
+
+                    </div>
+
+                    <h3>UI/UX Design</h3>
+
+                    <p>
+                        Create intuitive digital experiences
+                        through user research, visual design
+                        and interaction principles.
+                    </p>
+
+                    <div class="skill-list">
+
+                        <span>Figma</span>
+                        <span>Prototyping</span>
+                        <span>Wireframing</span>
+                        <span>Design Systems</span>
+
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <span class="role-text">
+                            UI/UX Designer
+                        </span>
+
+                        <a href="roadmap.html" class="card-link">
+                            Explore Path →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- SCIENCE -->
+
+                <article class="career-card" id="science">
+
+                    <div class="card-top">
+
+                        <div class="career-icon">🔬</div>
+
+                        <span class="career-label">
+                            RESEARCH
+                        </span>
+
+                    </div>
+
+                    <h3>Science & Research</h3>
+
+                    <p>
+                        Investigate scientific challenges,
+                        develop new technologies and
+                        contribute to advanced research.
+                    </p>
+
+                    <div class="skill-list">
+
+                        <span>Research</span>
+                        <span>Mathematics</span>
+                        <span>Scientific Methods</span>
+                        <span>Analysis</span>
+
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <span class="role-text">
+                            Research Scientist
+                        </span>
+
+                        <a href="roadmap.html" class="card-link">
+                            Explore Path →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ENGINEERING -->
+
+                <article class="career-card" id="engineering">
+
+                    <div class="card-top">
+
+                        <div class="career-icon">⚙️</div>
+
+                        <span class="career-label">
+                            ENGINEERING
+                        </span>
+
+                    </div>
+
+                    <h3>Engineering & Robotics</h3>
+
+                    <p>
+                        Design intelligent machines,
+                        automation systems and advanced
+                        engineering technologies.
+                    </p>
+
+                    <div class="skill-list">
+
+                        <span>Robotics</span>
+                        <span>Electronics</span>
+                        <span>Automation</span>
+                        <span>Control Systems</span>
+
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <span class="role-text">
+                            Robotics Engineer
+                        </span>
+
+                        <a href="roadmap.html" class="card-link">
+                            Explore Path →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================
+         FEATURED CAREER
+    ======================================== -->
+
+    <section class="featured-section section-padding">
+
+        <div class="container">
+
+            <div class="featured-box">
+
+                <div class="featured-content">
+
+                    <span class="featured-tag">
+                        FEATURED CAREER PATH
+                    </span>
+
+                    <h2>
+                        Build Your Future in Artificial Intelligence
+                    </h2>
+
+                    <p>
+                        Explore the world of intelligent computing.
+                        Understand programming fundamentals,
+                        mathematics, machine learning and
+                        advanced AI technologies through
+                        a structured learning journey.
+                    </p>
+
+                    <a href="roadmap.html" class="featured-btn">
+                        Explore AI Roadmap →
+                    </a>
+
+                </div>
+
+
+                <div class="featured-visual">
+
+                    <div class="orbit">
+
+                        <div class="orbit-inner">
+                            🤖
+                        </div>
+
+                        <div class="orbit-dot dot-one">
+                            ⚡
+                        </div>
+
+                        <div class="orbit-dot dot-two">
+                            🧠
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================
+         CAREER DEVELOPMENT PROCESS
+    ======================================== -->
+
+    <section class="process-section section-padding">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <div class="section-tag">
+                    YOUR CAREER JOURNEY
+                </div>
+
+                <h2>From Career Discovery to Professional Growth</h2>
+
+                <p>
+                    A structured approach to understanding
+                    your goals and preparing for your
+                    professional future.
+                </p>
+
+            </div>
+
+
+            <div class="process-grid">
+
+                <div class="process-card">
+
+                    <div class="process-number">01</div>
+
+                    <h3>Discover Interests</h3>
+
+                    <p>
+                        Understand your interests,
+                        personality and professional ambitions.
+                    </p>
+
+                </div>
+
+
+                <div class="process-card">
+
+                    <div class="process-number">02</div>
+
+                    <h3>Assess Your Skills</h3>
+
+                    <p>
+                        Identify your existing strengths
+                        and areas that require improvement.
+                    </p>
+
+                </div>
+
+
+                <div class="process-card">
+
+                    <div class="process-number">03</div>
+
+                    <h3>Choose Your Direction</h3>
+
+                    <p>
+                        Compare career options and
+                        identify your preferred professional field.
+                    </p>
+
+                </div>
+
+
+                <div class="process-card">
+
+                    <div class="process-number">04</div>
+
+                    <h3>Build Your Roadmap</h3>
+
+                    <p>
+                        Create a learning strategy and
+                        work towards measurable milestones.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================
+         CTA
+    ======================================== -->
+
+    <section class="cta">
+
+        <h2>Your Future Is Worth Planning.</h2>
+
+        <p>
+            Don't leave your career direction to chance.
+            Discover your potential, explore opportunities
+            and create a clear path towards your goals.
+        </p>
+
+        <a href="assessment.html">
+            Start Career Assessment →
+        </a>
+
+    </section>
+
+
+    <!-- ========================================
+         FOOTER
+    ======================================== -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <h2><span>✦</span> PathPilot</h2>
+
+                <p>
+                    Navigate Your Future.
+
+                    Discover your potential, explore
+                    opportunities and build a structured
+                    roadmap towards professional success.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Platform</h3>
+
+                <a href="index.html">Home</a>
+
+                <a href="careers.html">Explore Careers</a>
+
+                <a href="assessment.html">Assessment</a>
+
+                <a href="roadmap.html">Career Roadmap</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Resources</h3>
+
+                <a href="resources.html">Learning Resources</a>
+
+                <a href="roadmap.html">Skill Development</a>
+
+                <a href="careers.html">Career Fields</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Account</h3>
+
+                <a href="login.html">Login</a>
+
+                <a href="register.html">Register</a>
+
+                <a href="contact.html">Contact Us</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+
+            © 2026 PathPilot. All Rights Reserved.
+
+            Designed to help you navigate your future.
+
+        </div>
+
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/careers.js"></script>
+</body>
+
+</html>
